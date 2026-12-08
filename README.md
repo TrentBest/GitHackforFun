@@ -46,7 +46,7 @@ These are architectural directions, not claims that every integration is present
 
 The existing application is a WPF desktop project targeting .NET Framework 4.8.1. It references CommunityToolkit.Mvvm, HelixToolkit.Wpf.SharpDX, FSM_API 1.0.11, and FSM_Bridge.Helix 0.0.1.
 
-The prototype contains early application, board, player, and tile FSM scaffolding, plus a Helix 3D viewport and grid-generation code. However:
+The prototype contains early application, board, player, and tile FSM scaffolding, plus a Helix 3D viewport and grid-generation code. A new platform-neutral `GitHackforFun.Core` project now contains deterministic board generation, adjacency counts, flagging, reveal/flood reveal, and win/loss rules, with an MSTest project covering those behaviors. The WPF prototype remains incomplete:
 
 - Several FSM callbacks still throw `NotImplementedException`.
 - The board-generation flow is incomplete.
@@ -71,7 +71,7 @@ The repository follows the Workshop's Sith branch policy:
 - Dependency work targets the dependency's active development source until its release and validation are complete.
 - No package publication, deployment, or release is implied by this project direction.
 
-The next engineering milestone is to establish a small, testable vertical slice: deterministic Minesweeper rules and board generation, covered by tests, with the FSM lifecycle and 3D presentation kept as separate responsibilities. Only after that is reliable should we add player interaction, persistence, and multiplayer.
+The first engineering slice now exists as a standalone, testable domain core. Next: execute the test suite on a .NET-enabled Windows runner, connect the tested model to the WPF presentation, and reconcile the old FSM integration against current development-source contracts. Only after a complete single-player session is verified should we add persistence or multiplayer.
 
 ## The point
 
