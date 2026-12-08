@@ -21,9 +21,9 @@ public class MinesweeperSessionTests
         var session = MinesweeperSession.Create(new BoardConfiguration(8, 8, 10), 17);
         var game = session.Game;
         var sessionId = session.SessionId;
-        var initialCells = game.GetCells().ToArray();
-        var safeCell = initialCells.First(cell => !cell.IsMine);
+        var safeCell = game.GetCells().First(cell => !cell.IsMine);
         game.Reveal(safeCell.Row, safeCell.Column);
+        var stateAfterReveal = game.GetCells().Select(cell => cell.State).ToArray();
 
         session.SetPresentation(PresentationMode.Spatial3D);
         session.SetPresentation(PresentationMode.FirstPerson);
@@ -33,11 +33,8 @@ public class MinesweeperSessionTests
         Assert.AreEqual(sessionId, session.SessionId);
         Assert.AreEqual(PresentationMode.Flat2D, session.Presentation);
         CollectionAssert.AreEqual(
-            game.GetCells().Select(cell => cell.State).ToArray(),
-            initialCells.Select(cell =>
-                cell.Row == safeCell.Row && cell.Column == safeCell.Column
-                    ? CellState.Revealed
-                    : CellState.Hidden).ToArray());
+            stateAfterReveal,
+            game.GetCells().Select(cell => cell.State).ToArray());
     }
 
     [TestMethod]
