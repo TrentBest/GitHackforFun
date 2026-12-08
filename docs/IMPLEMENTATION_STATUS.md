@@ -96,7 +96,7 @@ Implemented in the core:
 - Safe reveal and zero-cell flood reveal.
 - Win/loss evaluation and mine exposure after loss.
 
-Tests authored for deterministic generation, mine counts, adjacency, flagging, safe reveal, flood reveal, win/loss, invalid configuration, and invalid coordinates. These tests have **not** yet been run. This environment has no .NET SDK installed, so no build or test success is claimed.
+Eleven test methods authored for deterministic generation, mine counts, adjacency, flagging, safe reveal, flood reveal, win/loss, flag-count consistency after loss, invalid configuration, and invalid coordinates. These tests have **not** yet been run. This environment has no .NET SDK installed, so no build or test success is claimed.
 
 ### Next slice — Align FSM ownership
 - Inspect current FSM_API development contracts before changing integration.
