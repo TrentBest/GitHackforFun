@@ -1,0 +1,114 @@
+using GitHackforFun.Core.Minesweeper;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+namespace GitHackforFun.Core.Tests;
+
+[TestClass]
+public class MinesweeperGameTests
+{
+    [TestMethod]
+    public void SameSeedProducesSameMineLayout()
+    {
+        var configuration = new BoardConfiguration(12, 9, 17);
+        var first = MinesweeperGame.Create(configuration, 2026);
+        var second = MinesweeperGame.Create(configuration, 2026);
+
+        CollectionAssert.AreEqual(
+            first.GetCells().Select(cell => cell.IsMine).ToArray(),
+            second.GetCells().Select(cell => cell.IsMine).ToArray());
+    }
+
+    [TestMethod]
+    public void BoardContainsExactlyConfiguredMineCount()
+    {
+        var game = MinesweeperGame.Create(new BoardConfiguration(8, 8, 11), 42);
+
+        Assert.AreEqual(11, game.GetCells().Count(cell => cell.IsMine));
+    }
+
+    [TestMethod]
+    public void AdjacentCountsMatchNeighboringMines()
+    {
+        var game = MinesweeperGame.Create(new BoardConfiguration(7, 5, 8), 73);
+        var cells = game.GetCells();
+
+        foreach (var cell in cells.Where(cell => !cell.IsMine))
+        {
+            var expected = cells.Count(other =>
+                other.IsMine &&
+                Math.Abs(other.Row - cell.Row) <= 1 &&
+                Math.Abs(other.Column - cell.Column) <= 1);
+            Assert.AreEqual(expected, cell.AdjacentMines, $"Incorrect count at ({cell.Row}, {cell.Column}).");
+        }
+    }
+
+    [TestMethod]
+    public void FlagCanBeAddedAndRemovedAndPreventsReveal()
+    {
+        var game = MinesweeperGame.Create(new BoardConfiguration(5, 5, 4), 9);
+
+        Assert.IsTrue(game.ToggleFlag(0, 0));
+        Assert.AreEqual(CellState.Flagged, game.GetCell(0, 0).State);
+        Assert.AreEqual(1, game.FlagCount);
+        Assert.AreEqual(0, game.Reveal(0, 0).Count);
+
+        Assert.IsTrue(game.ToggleFlag(0, 0));
+        Assert.AreEqual(CellState.Hidden, game.GetCell(0, 0).State);
+        Assert.AreEqual(0, game.FlagCount);
+    }
+
+    [TestMethod]
+    public void RevealingMineLosesAndExposesMines()
+    {
+        var game = MinesweeperGame.Create(new BoardConfiguration(6, 6, 7), 123);
+        var mine = game.GetCells().First(cell => cell.IsMine);
+
+        game.Reveal(mine.Row, mine.Column);
+
+        Assert.AreEqual(GameStatus.Lost, game.Status);
+        Assert.IsTrue(game.GetCells().Where(cell => cell.IsMine).All(cell => cell.State == CellState.Revealed));
+        Assert.AreEqual(0, game.Reveal(0, 0).Count);
+    }
+
+    [TestMethod]
+    public void RevealingSafeCellNeverRevealsMine()
+    {
+        var game = MinesweeperGame.Create(new BoardConfiguration(6, 6, 7), 321);
+        var safe = game.GetCells().First(cell => !cell.IsMine);
+
+        game.Reveal(safe.Row, safe.Column);
+
+        Assert.AreEqual(GameStatus.InProgress, game.Status);
+        Assert.IsTrue(game.GetCell(safe.Row, safe.Column).State == CellState.Revealed);
+        Assert.IsTrue(game.GetCells().Where(cell => cell.IsMine).All(cell => cell.State == CellState.Hidden));
+    }
+
+    [TestMethod]
+    public void RevealingAllSafeCellsWins()
+    {
+        var game = MinesweeperGame.Create(new BoardConfiguration(6, 6, 5), 777);
+
+        foreach (var cell in game.GetCells().Where(cell => !cell.IsMine).ToArray())
+            game.Reveal(cell.Row, cell.Column);
+
+        Assert.AreEqual(GameStatus.Won, game.Status);
+        Assert.AreEqual(0, game.RemainingSafeCells);
+        Assert.IsFalse(game.ToggleFlag(0, 0));
+    }
+
+    [TestMethod]
+    public void InvalidBoardConfigurationIsRejected()
+    {
+        Assert.ThrowsException<ArgumentOutOfRangeException>(() => new BoardConfiguration(0, 4, 1));
+        Assert.ThrowsException<ArgumentOutOfRangeException>(() => new BoardConfiguration(4, 4, 16));
+    }
+
+    [TestMethod]
+    public void CoordinatesOutsideBoardAreRejected()
+    {
+        var game = MinesweeperGame.Create(new BoardConfiguration(3, 3, 1), 1);
+
+        Assert.ThrowsException<ArgumentOutOfRangeException>(() => game.GetCell(-1, 0));
+        Assert.ThrowsException<ArgumentOutOfRangeException>(() => game.Reveal(3, 0));
+    }
+}
