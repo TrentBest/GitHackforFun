@@ -1,0 +1,110 @@
+# GitHackforFun — Implementation Status
+
+> Snapshot reviewed against the repository's `development` branch on 2026-12-07. This is a source inspection, not a successful build or runtime test.
+
+## Repository baseline
+
+- Repository: `TrentBest/GitHackforFun`
+- Default branch: `master`
+- Active implementation branch: `development`
+- Existing additional branch: `FSM_AbstractionBuildout` (review before any manual cleanup; not deleted)
+- Solution: `GitHackforFun.sln`
+- Project: `FSM_WPF_MinesweeperFun/FSM_WPF_MinesweeperFun.csproj`
+- Application type: WPF desktop executable
+- Target framework: `net481`
+- Nullable reference types: disabled
+- Implicit usings: enabled
+- Language version: latest
+
+## Existing dependencies
+
+| Dependency | Current project reference | Assessment |
+|---|---|---|
+| CommunityToolkit.Mvvm | 8.4.0 | Present in the project |
+| HelixToolkit.Wpf.SharpDX | 2.27.3 | Present; viewport and geometry types are used |
+| TheSingularityWorkshop.FSM_API | 1.0.11 | Historical NuGet reference; migration target requires source/API verification |
+| TheSingularityWorkshop.FSM_Bridge.Helix | 0.0.1 | Historical NuGet reference; current source repository/package identity not yet verified |
+
+Do not upgrade or replace these references by guessing package IDs or APIs. Inspect the current development source and dependency publication state first.
+
+## Source evidence
+
+| Area | Observed implementation | Status |
+|---|---|---|
+| WPF shell | `App.xaml`, `MainWindow.xaml`, code-behind | Present |
+| 3D viewport | Helix `Viewport3DX`, lights, grid geometry binding | Partial |
+| App lifecycle | Initialization, Running, Shutdown FSM definition | Partial |
+| Board lifecycle | MineField definition and generation states | Partial / inconsistent identifiers |
+| Player | Player FSM definition is an empty state placeholder | Incomplete |
+| Tile | Unrevealed, Flagged, Revealed states are declared | Incomplete |
+| Board interaction | BoardFSM methods throw `NotImplementedException` | Incomplete |
+| Player interaction | PlayerFSM methods and transition conditions throw `NotImplementedException` | Incomplete |
+| Tile behavior | TileFSM methods throw `NotImplementedException` | Incomplete |
+| Cell state context | Minefield context classes exist | Needs behavior and ownership review |
+| Multiplayer | No transport or replicated-state implementation found in the inspected source | Not implemented |
+| Tests | No test project appears in the inspected solution/tree | Not present in current solution |
+| Pages experience | No Pages experience source found in the inspected tree | Not present in current solution |
+
+## Corrected architectural facts
+
+The old README described a four-state client model and round-robin peer authority. That is an aspiration from the prototype's design, not a capability of the current code. The inspected project does not contain a peer transport, message protocol, replication model, authority handoff, or multiplayer recovery implementation.
+
+The old README also referred to an `FSM_Helix` package. The current project file instead references `TheSingularityWorkshop.FSM_Bridge.Helix` version `0.0.1`. The current source identity and compatibility of that package still need verification.
+
+## Engineering risks to resolve
+
+1. The application creates a MineField instance with a context type that must be checked against the FSM definition's actual name and state lifecycle.
+2. The factory defines `MineFIeld` with a capitalization mismatch against the existence check for `MineField`.
+3. The MineField transition predicates compare against empty state strings and are marked as unfinished.
+4. The application update loop and Running state's update callback both call `FSM_API.Interaction.Update("Update")`; determine whether this creates duplicate updates.
+5. The initialization completion check depends on processing-group counts; verify that the group is created and drained as intended.
+6. The player and tile abstractions are incomplete and currently contain placeholder behavior.
+7. The WPF view model and Helix geometry lifecycle need to be inspected as a separate rendering concern.
+8. No automated tests currently protect the rules or lifecycle.
+
+These are review findings, not a complete diagnosis of runtime behavior.
+
+## Recommended next implementation slice
+
+### Slice A — Establish a trustworthy rules core
+- Add a test project compatible with the chosen target framework.
+- Define board configuration and deterministic generation (inject a seed or random source).
+- Implement mine placement, adjacency counts, reveal, flood reveal, flag/unflag, and win/loss evaluation.
+- Test boundary sizes, first-click policy, repeated actions, and terminal-state behavior.
+- Keep this layer independent of WPF, Helix, and FSM callbacks.
+
+### Slice B — Align FSM ownership
+- Inspect current FSM_API development contracts before changing integration.
+- Define which FSM owns application/session lifecycle, board lifecycle, and player intent.
+- Keep tile state as simple data unless independent lifecycle behavior is justified.
+- Remove duplicate update ownership and document the single update boundary.
+- Add lifecycle tests or reproducible integration checks.
+
+### Slice C — Make the first game visible
+- Bind the tested board model to the 3D presentation.
+- Add selectable cells, clear visual states, camera controls, and feedback.
+- Ensure the view reflects model state and does not calculate game rules.
+- Demonstrate a complete single-player session before starting multiplayer.
+
+### Slice D — Ecosystem integration
+- Verify the correct current packages and source branches.
+- Decide whether WPF remains the initial host or whether AnyApp becomes the launch boundary.
+- Use FSM_UserIO / GUI for their actual input and UI responsibilities.
+- Use Renderer / Visualize for the supported visualization responsibilities.
+- Coordinate the public-facing narrative and Pages experience with StoryBuilder.
+- Keep optional CreatorNetwork audio/assets separate from core game behavior.
+
+## Verification log
+
+- [x] Repository and branch inventory inspected.
+- [x] Solution, project file, README, and principal FSM source inspected.
+- [x] Documentation claims compared with implementation evidence.
+- [ ] Local restore/build.
+- [ ] Automated rules tests.
+- [ ] WPF runtime smoke test.
+- [ ] Current FSM_API development-source compatibility review.
+- [ ] Current Helix bridge identity/compatibility review.
+- [ ] StoryBuilder Pages experience implementation.
+- [ ] Pages deployment verification.
+
+No build, test, deployment, or release success is claimed by this status document.
