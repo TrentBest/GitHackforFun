@@ -6,105 +6,75 @@
 </p>
 
 # GitHackforFun
+
 [![Sith Policy](assets/sith-policy.svg)](https://github.com/TrentBest/GitHackforFun/actions/workflows/sith-policy.yml)
-**3D Minesweeper: Because P2P State Shouldn't Be a Mess** 💥
 
-Welcome, fellow explorer\! This isn't just a 3D Minesweeper game; it's a testament to the **architectural imperative** of a **peer-to-peer** game loop. We've taken the core of our **FSM\_API**, the concept that state shouldn't be a mess, and applied it to a multiplayer, 3D environment using a new `FSM_Helix` package.
+**Make software development an adventure.**  
+*Explore. Experiment. Build. Share.*
 
-This project is a foundational stepping stone for building future complex, 3D applications and game prototypes. It showcases a sophisticated architecture that can scale to high player numbers by dynamically expanding the game board and delegating authority to a round-robin system.
+GitHackforFun began as an ambitious FSM-driven 3D Minesweeper experiment. The repository preserves that prototype, but the opportunity has grown: turn it into a playful, hands-on workshop where people learn software concepts by exploring and building real interactive experiences.
 
------
+This is not intended to be another static tutorial or a thin GitHub dashboard. The long-term product is an interactive environment for learning, experimenting with, and sharing software—grounded in real implementations from **The Singularity Workshop**.
 
-### **The Core Architecture: FSM-Driven P2P**
+## The experience we're building
 
-Our solution re-imagines the game's control flow using our FSM\_API to manage a decentralized peer-to-peer system. Each client can exist in one of four distinct application states:
+- **Explore** — enter an interactive workshop and discover projects, systems, and challenges.
+- **Learn by doing** — solve small challenges that teach state machines, architecture, testing, collaboration, and version control.
+- **Build** — create and extend experiences using reusable Workshop capabilities.
+- **Play together** — evolve toward collaborative challenges and synchronized experiences, with authority and trust boundaries designed explicitly.
+- **Share** — preserve projects, progress, and playable demonstrations so others can learn from them.
 
-  * `Disconnected`: The initial state when a player enters a new match name or first launches the app.
-  * `Client`: The player is connected to a match and receives updates, but they do not have network authority for the current frame.
-  * `Client-RoundRobinAuthoritative`: The player's client is the arbiter of all updates for the current frame. They process local actions and broadcast the authoritative state to the group.
-  * `Authoritative`: This state is an abstraction of the `Client-RoundRobinAuthoritative` state, representing the current authority.
+The first playable game remains **3D Minesweeper**. It is the initial proving ground for deterministic game rules, FSM composition, 3D presentation, and eventually collaborative play—not evidence that those features are already complete.
 
-This round-robin system ensures a distributed, fault-tolerant game loop, while the FSM\_API guarantees that each client remains in a predictable, consistent state.
+## Technology direction
 
------
+GitHackforFun should reuse the Workshop rather than create parallel infrastructure. The intended responsibilities are:
 
-### **Game Flow and FSM State Management**
+| Capability | Workshop technology | Intended role |
+|---|---|---|
+| State and behavior | [FSM_API](https://github.com/TrentBest/FSM_API) | Deterministic game, interaction, and workflow state |
+| Runtime hosting | [FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution) and FSM_COS | Host and compose runtime behavior at explicit boundaries |
+| User interaction | FSM_UserIO and GUI family | Input, interaction surfaces, and application experience |
+| Visual presentation | Renderer and [Visualize](https://github.com/TrentBest/TheSingularityWorkshop.Visualize) | Render and explain live system state |
+| Local execution | [AnyApp](https://github.com/TrentBest/AnyApp) | Local-first desktop hosting and capability discovery |
+| Narrative and experience design | [StoryBuilder](https://github.com/TrentBest/StoryBuilder) | Coherent worlds, onboarding, progression, and Pages storytelling |
+| Audio and creator assets | [CreatorNetwork](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork) | Optional authored sound, music, and presentation assets |
 
-When a player launches the app, a simple, collapsible UI appears, allowing them to enter a name, a match name, and a player color (which is randomly assigned if not set).
+These are architectural directions, not claims that every integration is present today. Package references and APIs must be verified against each dependency's active development source before migration. GitHackforFun must not invent substitute APIs or publish against unverified packages.
 
-#### **Player-Driven State Transitions**
+## Current implementation: honest status
 
-The game's primary flow is managed by an FSM that follows player actions:
+The existing application is a WPF desktop project targeting .NET Framework 4.8.1. It references CommunityToolkit.Mvvm, HelixToolkit.Wpf.SharpDX, FSM_API 1.0.11, and FSM_Bridge.Helix 0.0.1.
 
-  * A user starts the app and is immediately put into the `Disconnected` state.
-  * The system tries to find or create a game with the name "Default." If found, the client joins and transitions to the `Client` state. If no match is found, the client creates one and transitions to the `Client-RoundRobinAuthoritative` state.
-  * If a user changes the match name in the UI, their client broadcasts a disconnect message to the current group and re-enters the `Disconnected` state, seeking a new match.
+The prototype contains early application, board, player, and tile FSM scaffolding, plus a Helix 3D viewport and grid-generation code. However:
 
-#### **State Diagram: Player Client States**
+- Several FSM callbacks still throw `NotImplementedException`.
+- The board-generation flow is incomplete.
+- The visible viewport is not yet a complete Minesweeper game.
+- No working peer-to-peer transport, replicated game state, or round-robin authority handoff is implemented.
+- The current package references are historical and have not yet been reconciled with the Workshop's current development-branch architecture.
 
-```mermaid
-stateDiagram-v2
-    direction LR
-    Disconnected --> Client : MatchFound
-    Disconnected --> ClientRoundRobinAuthoritative : MatchCreated
-    ClientRoundRobinAuthoritative --> Disconnected : MatchNameChange
-    Client --> Disconnected : MatchNameChange
-```
+See [Implementation Status](docs/IMPLEMENTATION_STATUS.md) for the evidence-based inventory and next engineering steps.
 
-#### **State Transition Table: Player Client States**
+## Product and architecture documents
 
-| Current State                   | Event/Trigger              | Next State                      | Action                                                                                                 |
-|---------------------------------|----------------------------|---------------------------------|--------------------------------------------------------------------------------------------------------|
-| Disconnected                    | `MatchFound(MatchName)`    | Client                          | Joins the match, syncs board state, and awaits the next authoritative frame.                           |
-| Disconnected                    | `NoMatchFound(MatchName)`  | Client-RoundRobinAuthoritative  | Creates a new match, sets the initial board size, and becomes the first authoritative client.            |
-| Client                          | `MatchNameChanged(NewName)`| Disconnected                    | Sends a disconnect broadcast, asyncs search for a new match, and enters a disconnected state.            |
-| Client-RoundRobinAuthoritative  | `MatchNameChanged(NewName)`| Disconnected                    | Sends a disconnect broadcast, asyncs search for a new match, and enters a disconnected state.            |
+- [Product Vision](docs/PRODUCT_VISION.md) — the experience, audience, principles, and staged product direction.
+- [Implementation Status](docs/IMPLEMENTATION_STATUS.md) — what exists, what is incomplete, and what must be verified.
+- [StoryBuilder Experience Brief](docs/STORYBUILDER_EXPERIENCE_BRIEF.md) — the proposed cinematic GitHackforFun Pages experience and narrative handoff.
 
------
+## Development approach
 
-### **The Game Loop: A P2P Round Robin**
+The repository follows the Workshop's Sith branch policy:
 
-Game actions, such as revealing a tile or placing a flag, are an integral part of this FSM-driven peer-to-peer loop.
+- `development` is the active integration and implementation branch.
+- `master` represents the published state.
+- Dependency work targets the dependency's active development source until its release and validation are complete.
+- No package publication, deployment, or release is implied by this project direction.
 
-1.  A player initiates an action on a cell they are "standing" on.
-2.  Their client sends this action to the current `Authoritative` client.
-3.  The `Authoritative` client processes the request and then broadcasts the new game state to all other `Client`s in the match.
-4.  The `Authoritative` client then passes authority to the next client in the round-robin queue, transitioning that client to the `Client-RoundRobinAuthoritative` state.
+The next engineering milestone is to establish a small, testable vertical slice: deterministic Minesweeper rules and board generation, covered by tests, with the FSM lifecycle and 3D presentation kept as separate responsibilities. Only after that is reliable should we add player interaction, persistence, and multiplayer.
 
-#### **Sequence Diagram: Authoritative Update**
+## The point
 
-```mermaid
-sequenceDiagram
-    participant P1 as Player A (Client)
-    participant P2 as Player B (Authoritative)
-    participant Pn as Player N (Client)
-    P1->>P2: Player A's action (e.g., reveal tile)
-    P2-->>P1: Acknowledgment
-    P2-->>Pn: Broadcast new game state
-    P2->>Pn: Hand over authority
-    Pn-->>P2: Acknowledgment
-    loop every round
-        Note over Pn: Pn is now the authoritative client
-        Pn->>P1: Broadcast new game state
-        Pn->>P2: Broadcast new game state
-        Pn->>...: Broadcast new game state
-    end
-```
+Make the hard parts of software approachable by making them tangible and fun. A player should be able to enter, experiment, understand what happened, and leave having learned something real.
 
------
-
-### **Brought to you by:**
-
-**The Singularity Workshop** - Tools for the curious, the bold, and the systemically inclined.
-
-<a href="https://www.patreon.com/TheSingularityWorkshop" target="_blank">
-    <img src="Branding/TheSingularityWorkshop.png" alt="Support The Singularity Workshop on Patreon" height="200" style="display: block;">
-</a>
-
-Because state shouldn't be a mess.
-
-  * **API NuGet Package**: [https://www.nuget.org/packages/TheSingularityWorkshop.FSM\_API](https://www.nuget.org/packages/TheSingularityWorkshop.FSM_API)
-  
-  * **FSM\_API Repository**: [https://github.com/TrentBest/FSM\_API](https://github.com/TrentBest/FSM_API)
-  
-  * **💖 Support the Project**: [**Donate via PayPal**](https://www.paypal.com/donate/?hosted_button_id=3Z7263LCQMV9J)
+**AI elbow grease and Jazz hands.**
