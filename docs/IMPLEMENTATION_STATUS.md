@@ -18,7 +18,9 @@
 
 ## Repository governance findings
 
-The current branch inventory is `development`, `master`, and `FSM_AbstractionBuildout`. The Sith Policy workflow requires exactly `development` and `master`, so the extra branch makes the current policy result non-compliant. The extra branch is flagged for owner review; it has **not** been deleted.
+The current branch inventory is `development`, `master`, and `FSM_AbstractionBuildout`. The Sith Policy workflow requires exactly `development` and `master`, so the extra branch makes the current policy result non-compliant.
+
+The stale branch was compared against `development`: it is **39 commits behind and 0 commits ahead**, with its last commit dated 2025-09-23. No unique commits are present on that branch relative to current development. It is therefore a strong candidate for manual deletion. It has **not** been deleted; branch removal remains an owner action.
 
 The policy workflow also contained a branch-boundary defect: when evaluating `development`, it attempted to push the checked-out development HEAD to `master` while refreshing the evidence badge. That push was rejected as non-fast-forward in the observed run. The workflow has now been corrected to write evidence back to the branch being evaluated (and to the default branch for delete-event reconciliation). This prevents a development commit from becoming an implicit master publication. The follow-up policy run is pending; the extra branch still needs manual review.
 
