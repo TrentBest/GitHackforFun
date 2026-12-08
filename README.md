@@ -53,8 +53,8 @@ These are ownership boundaries and intended integrations, not blanket claims tha
 
 The repository contains:
 - A legacy WPF/Helix 3D prototype targeting .NET Framework 4.8.1. It is not the required future host and may be retired once the replacement path is proven.
-- A platform-neutral GitHackforFun.Core Minesweeper rules project with seeded generation, adjacency, flagging, reveal/flood reveal, and win/loss behavior.
-- Eleven MSTest methods authored for the core rules. Test execution has not yet been verified.
+- A platform-neutral GitHackforFun.Core Minesweeper rules project with seeded generation, adjacency, flagging, reveal/flood reveal, win/loss behavior, and a MinesweeperSession that keeps one live game instance while switching between flat 2D, spatial 3D, and first-person presentation modes.
+- Fourteen MSTest methods authored for the core rules and presentation-session continuity. Test execution has not yet been verified.
 - Documentation describing the target experience and implementation boundaries.
 
 The legacy WPF FSM scaffolding is incomplete; several callbacks still throw NotImplementedException. No working multiplayer transport, replicated match state, or authority recovery exists. No AnyApp, WebApp, or MyVR integration is yet verified. The current development branch has no GitHackforFun Pages workflow. See [Implementation Status](docs/IMPLEMENTATION_STATUS.md) for the source-backed inventory.
