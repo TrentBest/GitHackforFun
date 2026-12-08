@@ -147,6 +147,8 @@ public sealed class MinesweeperGame
             {
                 if (_mines[r, c] && _states[r, c] != CellState.Revealed)
                 {
+                    if (_states[r, c] == CellState.Flagged)
+                        FlagCount--;
                     _states[r, c] = CellState.Revealed;
                     changed.Add(Snapshot(r, c));
                 }
