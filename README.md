@@ -1,81 +1,79 @@
-<!-- The Singularity Workshop moniker -->
-<p align="center">
-  <a href="https://github.com/TrentBest">
-    <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop — animated workshop moniker" width="720" />
-  </a>
-</p>
-
 # GitHackforFun
 
 [![Sith Policy](assets/sith-policy.svg)](https://github.com/TrentBest/GitHackforFun/actions/workflows/sith-policy.yml)
 
-**Make software development an adventure.**  
-*Explore. Experiment. Build. Share.*
+**One mine. One model. Many worlds.**  
+*Survey. Unfold. Explore. Compete. Understand. Reuse.*
 
-GitHackforFun began as an ambitious FSM-driven 3D Minesweeper experiment. The repository preserves that prototype, but the opportunity has grown: turn it into a playful, hands-on workshop where people learn software concepts by exploring and building real interactive experiences.
+GitHackforFun is becoming a multi-host game and technology showcase built around one memorable idea: begin with familiar 2D Minesweeper, unfold that same board into a 3D minefield, then evolve the mine into a team capture-the-flag arena. The point is not just to play. It is to let future developers see how The Singularity Workshop composes reusable technology—and how they can reuse it.
 
-This is not intended to be another static tutorial or a thin GitHub dashboard. The long-term product is an interactive environment for learning, experimenting with, and sharing software—grounded in real implementations from **The Singularity Workshop**.
+## The story: The Hollow Signal
 
-## The experience we're building
+A remote mining settlement beneath a fractured moon has gone silent. A survey network still pulses from its sealed extraction field. The player enters as a survey specialist, learns the mine through a 2D safety map, and then watches that same map unfold into a place. In the later team mode, two recovery crews race across the hazardous field to restore the opposing beacon.
 
-- **Explore** — enter an interactive workshop and discover projects, systems, and challenges.
-- **Learn by doing** — solve small challenges that teach state machines, architecture, testing, collaboration, and version control.
-- **Build** — create and extend experiences using reusable Workshop capabilities.
-- **Play together** — evolve toward collaborative challenges and synchronized experiences, with authority and trust boundaries designed explicitly.
-- **Share** — preserve projects, progress, and playable demonstrations so others can learn from them.
+StoryBuilder coordinates the narrative and Pages experience. Fiction supplies purpose; it does not stand in for unimplemented behavior.
 
-The first playable game remains **3D Minesweeper**. It is the initial proving ground for deterministic game rules, FSM composition, 3D presentation, and eventually collaborative play—not evidence that those features are already complete.
+## The signature experience
 
-## Technology direction
+1. **Survey in 2D.** Play Minesweeper with real board rules, reveal/flag actions, and visible state.
+2. **Unfold into 3D.** Transform the same cells and session into spatial terrain. Lerp positions/scales, slerp orientations where appropriate, and coordinate camera/pivot to make the board appear to rotate into the third dimension.
+3. **Explore in first person.** Traverse the mine and interact with its spatial representation.
+4. **Compete in teams.** Capture the opposing beacon across the minefield. Hazards create meaningful route choices; team play remains planned until networking and recovery are implemented.
+5. **Inspect the technology.** Trace an action from input through FSM_API orchestration, domain behavior, presentation, host, and visualization. Follow links to the owning Workshop repositories and learn how to reuse each piece.
 
-GitHackforFun should reuse the Workshop rather than create parallel infrastructure. The intended responsibilities are:
+The essential continuity is one in-memory session. A dimensional shift must not generate a new board or lose cell identity, seed, hazards, reveals, or flags. No save system is required to demonstrate this.
 
-| Capability | Workshop technology | Intended role |
+## One experience, three host targets
+
+| Host | Intended role | Status |
 |---|---|---|
-| State and behavior | [FSM_API](https://github.com/TrentBest/FSM_API) | Deterministic game, interaction, and workflow state |
-| Runtime hosting and composition | [FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution) and [FSM_COS](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS) | Host and compose runtime behavior at explicit boundaries |
-| User interaction | [FSM_UserIO](https://github.com/TrentBest/FSM_UserIO) and [GUI](https://github.com/TrentBest/TheSingularityWorkshop.GUI) | Input, interaction surfaces, and application experience |
-| Visual presentation | [Renderer](https://github.com/TrentBest/TheSingularityWorkshop.Renderer) and [Visualize](https://github.com/TrentBest/TheSingularityWorkshop.Visualize) | Render and explain live system state |
-| Local execution | [AnyApp](https://github.com/TrentBest/AnyApp) | Local-first desktop hosting and capability discovery |
-| Identity and entitlements | [Profiles](https://github.com/TrentBest/TheSingularityWorkshop.Profiles) | Reuse the Workshop's profile and access model where appropriate |
-| Narrative and experience design | [StoryBuilder](https://github.com/TrentBest/StoryBuilder) | Coherent worlds, onboarding, progression, and Pages storytelling |
-| Audio and creator assets | [CreatorNetwork](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork) | Optional authored sound, music, and presentation assets |
+| [AnyApp](https://github.com/TrentBest/AnyApp) | Local-first desktop hosting | Target; integration not yet verified |
+| WebApp / public Pages | Browser-hosted experience and public showcase | Target; no GitHackforFun Pages workflow currently present on development |
+| MyVR | Immersive spatial presentation and interaction | Target; integration not yet verified |
 
-These are architectural directions, not claims that every integration is present today. Package references and APIs must be verified against each dependency's active development source before migration. GitHackforFun must not invent substitute APIs or publish against unverified packages.
+The game/domain model remains host-neutral. Each host provides its own lifecycle, input, and rendering adapter; no host gets a forked Minesweeper engine. CiAi is the intended governed automation path for CI and eventual Pages delivery, using its approved reusable workflow contract. No deployment is being initiated here.
 
-## Current implementation: honest status
+## Workshop technology boundaries
 
-The existing application is a WPF desktop project targeting .NET Framework 4.8.1. It references CommunityToolkit.Mvvm, HelixToolkit.Wpf.SharpDX, FSM_API 1.0.11, and FSM_Bridge.Helix 0.0.1.
+| Capability | Owning technology | GitHackforFun consumes it for |
+|---|---|---|
+| State and behavior | [FSM_API](https://github.com/TrentBest/FSM_API) | Meaningful session, mode, and interaction transitions |
+| Runtime composition | [FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution), [FSM_COS](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS) | Runtime hosting and composition at verified boundaries |
+| Input and UI | [FSM_UserIO](https://github.com/TrentBest/FSM_UserIO), [GUI](https://github.com/TrentBest/TheSingularityWorkshop.GUI) | Device-independent intent and user-facing surfaces |
+| Rendering and visualization | [Renderer](https://github.com/TrentBest/TheSingularityWorkshop.Renderer), [Visualize](https://github.com/TrentBest/TheSingularityWorkshop.Visualize) | Spatial presentation and live explanation |
+| Local host | [AnyApp](https://github.com/TrentBest/AnyApp) | Desktop launch and local capabilities |
+| Browser / immersive hosts | WebApp and MyVR | Browser and VR host adapters |
+| Narrative | [StoryBuilder](https://github.com/TrentBest/StoryBuilder) | The Hollow Signal, onboarding, progression, Pages composition |
+| Governed automation | [CiAi](https://github.com/TrentBest/TheSingularityWorkshop.CiAi) | Approved CI and Pages workflow |
+| Optional authored assets | [CreatorNetwork](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork) | Audio and creator assets where available |
 
-The prototype contains early application, board, player, and tile FSM scaffolding, plus a Helix 3D viewport and grid-generation code. A new platform-neutral `GitHackforFun.Core` project now contains deterministic board generation, adjacency counts, flagging, reveal/flood reveal, and win/loss rules, with an MSTest project covering those behaviors. The WPF prototype remains incomplete:
+These are ownership boundaries and intended integrations, not blanket claims that every dependency is already connected. Inspect each active development contract before integration; do not invent APIs or silently substitute published packages for unreleased development source.
 
-- Several FSM callbacks still throw `NotImplementedException`.
-- The board-generation flow is incomplete.
-- The visible viewport is not yet a complete Minesweeper game.
-- No working peer-to-peer transport, replicated game state, or round-robin authority handoff is implemented.
-- The current package references are historical and have not yet been reconciled with the Workshop's current development-branch architecture.
+## Current implementation truth
 
-See [Implementation Status](docs/IMPLEMENTATION_STATUS.md) for the evidence-based inventory and next engineering steps.
+The repository contains:
+- A legacy WPF/Helix 3D prototype targeting .NET Framework 4.8.1. It is not the required future host and may be retired once the replacement path is proven.
+- A platform-neutral GitHackforFun.Core Minesweeper rules project with seeded generation, adjacency, flagging, reveal/flood reveal, and win/loss behavior.
+- Eleven MSTest methods authored for the core rules. Test execution has not yet been verified.
+- Documentation describing the target experience and implementation boundaries.
 
-## Product and architecture documents
+The legacy WPF FSM scaffolding is incomplete; several callbacks still throw NotImplementedException. No working multiplayer transport, replicated match state, or authority recovery exists. No AnyApp, WebApp, or MyVR integration is yet verified. The current development branch has no GitHackforFun Pages workflow. See [Implementation Status](docs/IMPLEMENTATION_STATUS.md) for the source-backed inventory.
 
-- [Product Vision](docs/PRODUCT_VISION.md) — the experience, audience, principles, and staged product direction.
-- [Implementation Status](docs/IMPLEMENTATION_STATUS.md) — what exists, what is incomplete, and what must be verified.
-- [StoryBuilder Experience Brief](docs/STORYBUILDER_EXPERIENCE_BRIEF.md) — the proposed cinematic GitHackforFun Pages experience and narrative handoff.
+## Architecture and coordination
 
-## Development approach
+- [Product Vision](docs/PRODUCT_VISION.md)
+- [Experience Architecture](docs/EXPERIENCE_ARCHITECTURE.md)
+- [Implementation Status](docs/IMPLEMENTATION_STATUS.md)
+- [StoryBuilder Experience Brief](docs/STORYBUILDER_EXPERIENCE_BRIEF.md)
+- [StoryBuilder coordination issue #36](https://github.com/TrentBest/StoryBuilder/issues/36)
 
-The repository follows the Workshop's Sith branch policy:
+GitHackforFun owns game rules and game-specific composition. StoryBuilder owns story and Pages composition. Renderer, Visualize, GUI, FSM_UserIO, AnyApp, WebApp, MyVR, FSM_API, and CiAi retain their own domains.
 
-- `development` is the active integration and implementation branch.
-- `master` represents the published state.
-- Dependency work targets the dependency's active development source until its release and validation are complete.
-- No package publication, deployment, or release is implied by this project direction.
+## Development and governance
 
-The first engineering slice now exists as a standalone, testable domain core. Next: execute the test suite on a .NET-enabled Windows runner, connect the tested model to the WPF presentation, and reconcile the old FSM integration against current development-source contracts. Only after a complete single-player session is verified should we add persistence or multiplayer.
-
-## The point
-
-Make the hard parts of software approachable by making them tangible and fun. A player should be able to enter, experiment, understand what happened, and leave having learned something real.
+- Work on development; master remains the published reference.
+- The extra FSM_AbstractionBuildout branch is 39 commits behind and 0 ahead of development; it is a strong manual-cleanup candidate, but has not been deleted.
+- Do not publish packages, release, deploy Pages, delete branches, or change secrets as part of this work without explicit authorization.
+- Validate behavior before promoting a capability from planned to implemented/verified.
 
 **AI elbow grease and Jazz hands.**
