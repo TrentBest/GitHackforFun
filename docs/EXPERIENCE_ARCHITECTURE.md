@@ -116,3 +116,14 @@ No persistence requirement is needed for the dimensional reveal. Preserve the cu
 - Multiplayer claims are withheld until synchronization and recovery tests pass.
 - AnyApp, WebApp, and MyVR each have independent host smoke-test evidence.
 - Pages accurately distinguishes verified features from planned features.
+
+
+## Host integration evidence reviewed — 2026-12-08
+
+The host repositories are real, but their current evidence must not be overstated:
+
+- **AnyApp** has a desktop-host architecture and a static Host Deck Pages showcase. Its documented target composes Experiences through FSM_COS and receives a RuntimeAssembly, but its README still tracks the RuntimeAssembly-to-FSM_Execution handoff as incomplete. Its current Pages workflow is a useful CiAi governance example: pinned checkout and artifact actions, a pinned CiAi repository-contract workflow, and deployment gated behind an explicit workflow_dispatch input defaulting to false. GitHackforFun must not copy AnyApp-specific page markers.
+- **WebApp** is explicitly the browser-facing manifestation of AnyApp/FSM_COS, not a separate application runtime. Its README says the current development prototype still creates a page FSM and 100 actor FSM contexts and advances them through a private heartbeat; that is transitional and not the intended canonical composition path. Its Pages portal is a static architecture explanation, not proof of a fully hosted GitHackforFun Experience.
+- **MyVR** has a portable core and an Android/OpenXR frame-and-stereo-view milestone. Its README explicitly says this is not yet a rendered VR Experience: no primary-stereo swapchain/projection-layer scene rendering, live controller/hand input, canonical Experience resolver, or Moniker-to-Workshop transition is implemented. The Pages preview is an authored browser orientation, not a headset session.
+
+Consequently, the GitHackforFun integration should be staged against each host's real boundary and current maturity. AnyApp, WebApp, and MyVR are not interchangeable render targets; each has a distinct host contract. Keep the shared game domain independent and add one adapter at a time with host-specific smoke-test evidence.
