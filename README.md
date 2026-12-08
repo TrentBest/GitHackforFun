@@ -77,3 +77,6 @@ GitHackforFun owns game rules and game-specific composition. StoryBuilder owns s
 - Validate behavior before promoting a capability from planned to implemented/verified.
 
 **AI elbow grease and Jazz hands.**
+
+
+The default Minesweeper rules guarantee a safe first accepted reveal while preserving the configured mine count. Scenarios that explicitly need unprotected opening behavior can disable this rule through the core/session factory.
