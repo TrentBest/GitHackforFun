@@ -136,3 +136,41 @@ Eleven test methods authored for deterministic generation, mine counts, adjacenc
 - [ ] Pages deployment verification.
 
 No build, test, deployment, or release success is claimed by this status document.
+
+
+## Updated product direction — 2026-12-08
+
+The product direction has changed materially. WPF/Helix is no longer the required host and may be retired once a replacement vertical slice is verified. Unity is not a required dependency. The intended experience is one live, host-neutral game session with multiple presentations and hosts:
+
+- 2D Minesweeper survey.
+- A dimensional transition that unfolds the same cells/session into 3D.
+- FPS traversal of that same minefield.
+- A later team capture-the-flag mode with opposing objectives across the field.
+- A technology observatory that traces real input, FSM_API orchestration, domain changes, presentation, and host responsibilities to reusable source.
+
+The story concept is **The Hollow Signal**: a remote mining settlement has gone silent; the player surveys its hazardous field, descends into the same map as a 3D mine, and later helps one of two recovery crews retrieve the opposing beacon. StoryBuilder issue [#36](https://github.com/TrentBest/StoryBuilder/issues/36) has been updated with this direction.
+
+### Architecture decisions
+
+- The domain session is the source of truth; changing mode or host must not generate a new board.
+- Preserve session identity, cell IDs, seed, hazards, reveals, flags, and terminal state through the 2D-to-3D transition.
+- Lerp is appropriate for position and scale; quaternion slerp is appropriate for orientation interpolation where needed. Renderer should own the visual treatment of the pivot, camera, depth, easing, and reduced-motion alternative.
+- Capture-the-flag remains planned until multiplayer transport, authority, replication, conflict handling, reconnect, and recovery are implemented and tested.
+- AnyApp, WebApp, and MyVR are intended hosts, not yet verified integrations.
+- No persistence is required to demonstrate mode continuity; keep the current session in memory.
+
+See [Experience Architecture](EXPERIENCE_ARCHITECTURE.md) for the detailed contracts and implementation sequence.
+
+### CiAi / Pages inspection
+
+The GitHackforFun development branch currently contains only the Sith Policy workflow; it does not yet contain a Pages workflow or Pages source. AnyApp's development Pages workflow provides a current example of the governed pattern: pinned checkout/action commits, a validation/build job, the pinned CiAi repository-contract workflow, and a separate deployment job gated behind an explicit workflow_dispatch input with default false. CiAi's own development branch provides the reusable Pages deployment workflow.
+
+Do not copy AnyApp's site-specific validation markers or assume GitHackforFun already has a Pages integration. When the actual experience source is ready, adapt the approved pinned workflow contract, validate the output, and keep publication behind an explicit human dispatch. No deployment has been performed.
+
+### Current evidence boundary
+
+- The platform-neutral Minesweeper core and eleven MSTest methods are present; tests have not been executed.
+- A complete 2D playable presentation is not yet verified.
+- The dimensional transition, FPS traversal, capture-the-flag, and technology observatory are design targets.
+- AnyApp, WebApp, and MyVR adapters are not yet verified.
+- StoryBuilder coordination issue #36 is updated; no Pages implementation or deployment is claimed.
