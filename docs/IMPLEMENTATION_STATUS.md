@@ -41,6 +41,7 @@ Do not upgrade or replace these references by guessing package IDs or APIs. Insp
 | Player interaction | PlayerFSM methods and transition conditions throw `NotImplementedException` | Incomplete |
 | Tile behavior | TileFSM methods throw `NotImplementedException` | Incomplete |
 | Cell state context | Minefield context classes exist | Needs behavior and ownership review |
+| Domain rules core | `src/GitHackforFun.Core/Minesweeper/MinesweeperGame.cs` | Implemented; test execution pending |
 | Multiplayer | No transport or replicated-state implementation found in the inspected source | Not implemented |
 | Tests | No test project appears in the inspected solution/tree | Not present in current solution |
 | Pages experience | No Pages experience source found in the inspected tree | Not present in current solution |
@@ -64,16 +65,21 @@ The old README also referred to an `FSM_Helix` package. The current project file
 
 These are review findings, not a complete diagnosis of runtime behavior.
 
-## Recommended next implementation slice
+## First implementation slice
 
-### Slice A — Establish a trustworthy rules core
-- Add a test project compatible with the chosen target framework.
-- Define board configuration and deterministic generation (inject a seed or random source).
-- Implement mine placement, adjacency counts, reveal, flood reveal, flag/unflag, and win/loss evaluation.
-- Test boundary sizes, first-click policy, repeated actions, and terminal-state behavior.
-- Keep this layer independent of WPF, Helix, and FSM callbacks.
+A separate `netstandard2.0` core project and `net8.0` MSTest project have now been added to the solution.
 
-### Slice B — Align FSM ownership
+Implemented in the core:
+- Validated board configuration and deterministic seeded mine placement.
+- Adjacent-mine counts.
+- Immutable cell snapshots.
+- Flag/unflag behavior and illegal-action rejection.
+- Safe reveal and zero-cell flood reveal.
+- Win/loss evaluation and mine exposure after loss.
+
+Tests authored for deterministic generation, mine counts, adjacency, flagging, safe reveal, flood reveal, win/loss, invalid configuration, and invalid coordinates. These tests have **not** yet been run. This environment has no .NET SDK installed, so no build or test success is claimed.
+
+### Next slice — Align FSM ownership
 - Inspect current FSM_API development contracts before changing integration.
 - Define which FSM owns application/session lifecycle, board lifecycle, and player intent.
 - Keep tile state as simple data unless independent lifecycle behavior is justified.
@@ -100,7 +106,7 @@ These are review findings, not a complete diagnosis of runtime behavior.
 - [x] Solution, project file, README, and principal FSM source inspected.
 - [x] Documentation claims compared with implementation evidence.
 - [ ] Local restore/build.
-- [ ] Automated rules tests.
+- [ ] Execute the new automated rules tests.
 - [ ] WPF runtime smoke test.
 - [ ] Current FSM_API development-source compatibility review.
 - [ ] Current Helix bridge identity/compatibility review.
