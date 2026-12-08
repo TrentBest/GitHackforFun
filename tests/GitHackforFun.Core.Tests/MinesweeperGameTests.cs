@@ -71,6 +71,23 @@ public class MinesweeperGameTests
     }
 
     [TestMethod]
+    public void LossClearsFlagsOnMinesThatBecomeRevealed()
+    {
+        var game = MinesweeperGame.Create(new BoardConfiguration(7, 7, 9), 987);
+        var mines = game.GetCells().Where(cell => cell.IsMine).ToArray();
+        var flaggedMine = mines[0];
+        var detonatedMine = mines[1];
+
+        Assert.IsTrue(game.ToggleFlag(flaggedMine.Row, flaggedMine.Column));
+        Assert.AreEqual(1, game.FlagCount);
+
+        game.Reveal(detonatedMine.Row, detonatedMine.Column);
+
+        Assert.AreEqual(CellState.Revealed, game.GetCell(flaggedMine.Row, flaggedMine.Column).State);
+        Assert.AreEqual(0, game.FlagCount);
+    }
+
+    [TestMethod]
     public void RevealingSafeCellNeverRevealsMine()
     {
         var game = MinesweeperGame.Create(new BoardConfiguration(6, 6, 7), 321);
