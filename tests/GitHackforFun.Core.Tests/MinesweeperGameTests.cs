@@ -60,7 +60,7 @@ public class MinesweeperGameTests
     [TestMethod]
     public void RevealingMineLosesAndExposesMines()
     {
-        var game = MinesweeperGame.Create(new BoardConfiguration(6, 6, 7), 123);
+        var game = MinesweeperGame.Create(new BoardConfiguration(6, 6, 7), 123, ensureFirstRevealSafe: false);
         var mine = game.GetCells().First(cell => cell.IsMine);
 
         game.Reveal(mine.Row, mine.Column);
@@ -73,7 +73,7 @@ public class MinesweeperGameTests
     [TestMethod]
     public void LossClearsFlagsOnMinesThatBecomeRevealed()
     {
-        var game = MinesweeperGame.Create(new BoardConfiguration(7, 7, 9), 987);
+        var game = MinesweeperGame.Create(new BoardConfiguration(7, 7, 9), 987, ensureFirstRevealSafe: false);
         var mines = game.GetCells().Where(cell => cell.IsMine).ToArray();
         var flaggedMine = mines[0];
         var detonatedMine = mines[1];
@@ -85,6 +85,22 @@ public class MinesweeperGameTests
 
         Assert.AreEqual(CellState.Revealed, game.GetCell(flaggedMine.Row, flaggedMine.Column).State);
         Assert.AreEqual(0, game.FlagCount);
+    }
+
+    [TestMethod]
+    public void FirstRevealRelocatesMineAndPreservesMineCount()
+    {
+        var game = MinesweeperGame.Create(new BoardConfiguration(8, 8, 10), 20261208);
+        var originalMineCount = game.GetCells().Count(cell => cell.IsMine);
+        var firstCell = game.GetCells().First(cell => cell.IsMine);
+
+        var changed = game.Reveal(firstCell.Row, firstCell.Column);
+
+        Assert.IsTrue(changed.Any(cell => cell.Row == firstCell.Row && cell.Column == firstCell.Column));
+        Assert.IsFalse(game.GetCell(firstCell.Row, firstCell.Column).IsMine);
+        Assert.AreEqual(CellState.Revealed, game.GetCell(firstCell.Row, firstCell.Column).State);
+        Assert.AreEqual(originalMineCount, game.GetCells().Count(cell => cell.IsMine));
+        Assert.AreEqual(GameStatus.InProgress, game.Status);
     }
 
     [TestMethod]
