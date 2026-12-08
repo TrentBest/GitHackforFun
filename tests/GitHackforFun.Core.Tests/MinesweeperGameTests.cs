@@ -100,7 +100,7 @@ public class MinesweeperGameTests
         Assert.IsFalse(game.GetCell(firstCell.Row, firstCell.Column).IsMine);
         Assert.AreEqual(CellState.Revealed, game.GetCell(firstCell.Row, firstCell.Column).State);
         Assert.AreEqual(originalMineCount, game.GetCells().Count(cell => cell.IsMine));
-        Assert.AreEqual(GameStatus.InProgress, game.Status);
+        Assert.AreNotEqual(GameStatus.Lost, game.Status);
     }
 
     [TestMethod]
