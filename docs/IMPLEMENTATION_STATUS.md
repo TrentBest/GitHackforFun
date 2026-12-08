@@ -169,8 +169,15 @@ Do not copy AnyApp's site-specific validation markers or assume GitHackforFun al
 
 ### Current evidence boundary
 
-- The platform-neutral Minesweeper core and eleven MSTest methods are present; tests have not been executed.
+- The platform-neutral Minesweeper core, a presentation-independent MinesweeperSession, and fourteen MSTest methods are present; tests have not been executed.
 - A complete 2D playable presentation is not yet verified.
 - The dimensional transition, FPS traversal, capture-the-flag, and technology observatory are design targets.
 - AnyApp, WebApp, and MyVR adapters are not yet verified.
 - StoryBuilder coordination issue #36 is updated; no Pages implementation or deployment is claimed.
+
+
+## Shared-session implementation slice — 2026-12-08
+
+Added `MinesweeperSession` and `PresentationMode` to the platform-neutral core. A session owns one game instance and stable session ID; its presentation can be selected as Flat2D, Spatial3D, or FirstPerson without regenerating the board. The session deliberately does not perform animation or host-specific rendering. The host/presentation layer owns lerp/slerp, camera/pivot motion, easing, and input gating.
+
+Added three session tests for initial presentation, preserving the same game/session and cell state across presentation changes, and rejecting undefined presentation values. The suite now contains **fourteen authored test methods** (eleven Minesweeper rules tests plus three session tests). Tests remain unexecuted; no build success is claimed.
