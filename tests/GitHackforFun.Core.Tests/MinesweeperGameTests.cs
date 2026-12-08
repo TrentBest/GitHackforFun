@@ -84,6 +84,19 @@ public class MinesweeperGameTests
     }
 
     [TestMethod]
+    public void RevealingZeroCellExpandsIntoSafeNeighbors()
+    {
+        var game = MinesweeperGame.Create(new BoardConfiguration(8, 8, 1), 2026);
+        var zero = game.GetCells().First(cell => !cell.IsMine && cell.AdjacentMines == 0);
+
+        var revealed = game.Reveal(zero.Row, zero.Column);
+
+        Assert.IsTrue(revealed.Count > 1, "A zero cell should reveal its connected safe region.");
+        Assert.IsTrue(revealed.All(cell => !cell.IsMine));
+        Assert.IsTrue(revealed.All(cell => cell.State == CellState.Revealed));
+    }
+
+    [TestMethod]
     public void RevealingAllSafeCellsWins()
     {
         var game = MinesweeperGame.Create(new BoardConfiguration(6, 6, 5), 777);
