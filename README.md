@@ -33,10 +33,11 @@ GitHackforFun should reuse the Workshop rather than create parallel infrastructu
 | Capability | Workshop technology | Intended role |
 |---|---|---|
 | State and behavior | [FSM_API](https://github.com/TrentBest/FSM_API) | Deterministic game, interaction, and workflow state |
-| Runtime hosting | [FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution) and FSM_COS | Host and compose runtime behavior at explicit boundaries |
-| User interaction | FSM_UserIO and GUI family | Input, interaction surfaces, and application experience |
-| Visual presentation | Renderer and [Visualize](https://github.com/TrentBest/TheSingularityWorkshop.Visualize) | Render and explain live system state |
+| Runtime hosting and composition | [FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution) and [FSM_COS](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS) | Host and compose runtime behavior at explicit boundaries |
+| User interaction | [FSM_UserIO](https://github.com/TrentBest/FSM_UserIO) and [GUI](https://github.com/TrentBest/TheSingularityWorkshop.GUI) | Input, interaction surfaces, and application experience |
+| Visual presentation | [Renderer](https://github.com/TrentBest/TheSingularityWorkshop.Renderer) and [Visualize](https://github.com/TrentBest/TheSingularityWorkshop.Visualize) | Render and explain live system state |
 | Local execution | [AnyApp](https://github.com/TrentBest/AnyApp) | Local-first desktop hosting and capability discovery |
+| Identity and entitlements | [Profiles](https://github.com/TrentBest/TheSingularityWorkshop.Profiles) | Reuse the Workshop's profile and access model where appropriate |
 | Narrative and experience design | [StoryBuilder](https://github.com/TrentBest/StoryBuilder) | Coherent worlds, onboarding, progression, and Pages storytelling |
 | Audio and creator assets | [CreatorNetwork](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork) | Optional authored sound, music, and presentation assets |
 
