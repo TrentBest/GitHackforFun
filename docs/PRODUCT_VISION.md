@@ -2,134 +2,97 @@
 
 ## One sentence
 
-GitHackforFun is an interactive software playground where people learn, experiment, build, and collaborate by playing with real software systems.
+GitHackforFun is a reusable, multi-host interactive game and learning experience that turns Minesweeper into a gateway for understanding how The Singularity Workshop composes real software systems.
 
-## Why this project exists
+## The memorable moment
 
-The original repository explored 3D Minesweeper as a way to exercise FSM_API and a peer-to-peer game loop. The implementation never reached the behavior described by its early documentation. Rather than discard the experiment or preserve claims that are no longer true, this project will use it as the first small game inside a much larger, coherent learning-and-creation experience.
+A player begins with a familiar 2D Minesweeper board. They learn its rules, see the game state change, and discover that the board is not a collection of UI buttons: it is a domain model being presented through a view.
 
-The Workshop now has a broader technology ecosystem: state-machine foundations, runtime composition, user interaction, GUI surfaces, rendering and visualization, local execution, narrative tooling, creator assets, and autonomous development workflows. GitHackforFun can make those capabilities understandable through direct experience.
+Then they switch dimensions. The same board unfolds into a navigable 3D minefield. Cells lift, rotate, and settle into depth; the camera follows the transformation; hazards and revealed information remain the same. The player has not loaded a different game or copied the board into a second implementation. They have changed the presentation and interaction mode of the same world.
+
+Then the purpose changes again. Two teams enter from opposite sides. The opposing team's capture flag is beyond the minefield. Players now have a reason to cross the terrain, coordinate, take risks, and use the information they learned in the puzzle phase. The board that was once an abstract puzzle is now a tactical landscape.
+
+That is the showcase: **one model, many experiences, composed from reusable technology.**
+
+## The story: The Hollow Signal
+
+A remote mining settlement has gone silent beneath a fractured moon. Its survey network still emits a faint signal from the old extraction field. The mine's original safety map survives, but the terrain has shifted and two recovery crews disagree about which beacon should be brought online first.
+
+The player first enters as a survey specialist. The 2D tactical map is the comprehensible way to understand the field: identify hazards, reveal routes, and learn how the system records knowledge. When the player chooses to descend, the map unfolds into the mine itself. Later, two recovery crews compete to retrieve the other side's beacon.
+
+StoryBuilder owns narrative continuity and presentation. GitHackforFun owns game rules, world-state contracts, and game-specific mode composition. Fiction must never be presented as evidence of an unimplemented technical capability.
 
 ## Product promise
 
 A participant should be able to:
+1. Play a complete 2D Minesweeper session.
+2. Inspect how an action changes actual game state.
+3. Switch to a 3D presentation without losing the board, seed, revealed cells, flags, or progress.
+4. Explore the same minefield as navigable terrain.
+5. Understand how FSM_API and the Workshop compose lifecycle, behavior, input, rendering, hosting, and visualization.
+6. Find the owning repository and source for each capability.
+7. Reuse the patterns and contracts in their own application.
+8. Eventually play team-based capture-the-flag over that same minefield.
 
-1. Enter a welcoming, explorable workshop.
-2. Discover a challenge with a clear goal and an understandable reason to care.
-3. Interact with a working example, not a static mockup.
-4. See how their actions change the system.
-5. Inspect the underlying concepts and implementation.
-6. Extend the example safely.
-7. Save, share, or replay the result.
-
-The product should reward curiosity, experimentation, and understanding—not merely clicks, points, or speed.
+No save system is required to prove this vision. The essential continuity is in-memory continuity of the same live session while changing its presentation and mode.
 
 ## Experience pillars
 
-### 1. Play is the interface
+### One domain, multiple views
+Minesweeper rules and board state are independent of 2D, 3D, FPS, desktop, browser, or VR presentation. Host-specific projects adapt input and output; they do not fork game rules.
 
-Use approachable challenges, visible feedback, and progressive discovery. The interface may feel like a game world, but the underlying behavior must be real and inspectable.
+### The transition teaches composition
+The 2D-to-3D transformation interpolates the same cell identities from planar coordinates into spatial transforms, with an intentional pivot, depth layout, camera motion, easing, and reduced-motion alternative. Position and scale can use linear interpolation (lerp); orientation should use quaternion spherical interpolation (slerp) where appropriate. This is a presentation transition, not a mutation of board rules.
 
-### 2. Learning is grounded in implementation
+### Learning is grounded in implementation
+A challenge that teaches finite-state machines must use actual state transitions. A visualization must read real runtime state. A diagram must link to the source that implements the shown responsibility.
 
-A challenge that teaches finite-state machines must use actual state transitions. A challenge that teaches version control must accurately represent Git concepts. Never imply that a simulated operation changed a real repository.
+### Reuse is the product
+A player should follow a visible capability from the game into the Workshop repository that owns it, understand the contract, and reuse the composition pattern. GitHackforFun consumes the Workshop; it does not reimplement FSM_API, Renderer, GUI, UserIO, AnyApp, WebApp, MyVR, or StoryBuilder.
 
-### 3. Small systems compose into larger ones
+### Multiple hosts, one experience contract
+- **AnyApp:** local-first desktop execution and local capability access.
+- **WebApp:** browser-hosted experience and public Pages entry.
+- **MyVR:** immersive presentation and spatial interaction.
 
-Build focused experiences with clear contracts. Reuse Workshop packages only where their verified responsibilities fit. GitHackforFun is a consumer and demonstrator of the stack, not a place to reimplement FSM_API, Renderer, GUI, or StoryBuilder.
+These are target integrations, not claims that all three hosts are already wired. Shared domain and experience contracts remain host-neutral; each adapter must be verified against its host's current development source.
 
-### 4. Local-first, collaboration-ready
+### Multiplayer is an earned capability
+Capture-the-flag is a planned second major mode. Do not claim team play until transport, session membership, authoritative commands, synchronization, conflict handling, disconnect/reconnect, and recovery are implemented and tested.
 
-A useful first experience should work locally and should not require a hosted service. Design data and authority boundaries so collaboration can be added deliberately. Multiplayer is a capability to earn through tested synchronization and recovery, not a marketing label.
+## Architecture contract
 
-### 5. Narrative gives the experience purpose
+- **Domain:** board configuration, seeded generation, cells, hazards, reveals, flags, terminal rules, team objectives, and match state.
+- **FSM composition:** session lifecycle, mode changes, player intent, match phases, and coordination across bounded components. FSMs orchestrate meaningful behavior; ordinary values and collections remain ordinary data.
+- **Input:** host-independent player intents mapped from keyboard, pointer, controller, or VR interaction.
+- **Presentation:** 2D board, 3D terrain, and FPS world are projections of the same domain state.
+- **Transition:** a presentation transform maps cell identity from 2D layout to 3D world layout; animation never creates a second board.
+- **Hosts:** AnyApp, WebApp, and MyVR adapters provide lifecycle, input, rendering surface, and platform capabilities without owning game rules.
+- **Observability:** expose state transitions and component boundaries so a player can inspect how the experience is composed.
+- **Narrative:** StoryBuilder supplies fictional framing, onboarding, and continuity without owning game mechanics.
 
-Use StoryBuilder to make onboarding, challenges, characters, places, and progression coherent. Keep implementation facts separate from fictional framing. Narrative can explain a real capability; it must never disguise an unfinished one.
+See [Experience Architecture](EXPERIENCE_ARCHITECTURE.md) for mode flow, ownership boundaries, and implementation plan.
 
-## First flagship: 3D Minesweeper
+## Product sequence
 
-Minesweeper remains the first game because its rules are compact and its edge cases are rich enough to prove useful architecture:
-
-- Deterministic board generation with a testable random seed.
-- Explicit tile states and legal transitions.
-- Neighbor counting and safe reveal behavior.
-- Flood reveal for zero-adjacent-mine regions.
-- Flagging and unflagging.
-- Win and loss conditions.
-- Restart and difficulty configuration.
-- A presentation layer that reflects game state without owning game rules.
-
-The first milestone should be a deterministic, tested rules engine. The WPF/Helix viewport should consume that model. FSM integration should orchestrate meaningful lifecycle and interaction behavior without forcing every data value into an FSM.
-
-### Multiplayer comes later
-
-The original README described round-robin peer authority, but the current source does not implement transport, replication, conflict handling, peer membership, or authority transfer. Do not restore those claims until there is a working protocol and tests for:
-
-- Membership and disconnect/reconnect.
-- Authoritative command validation.
-- State versioning and synchronization.
-- Duplicate and out-of-order messages.
-- Host/authority loss and recovery.
-- Deterministic replay or reconciliation.
-
-## Product areas (staged, not all current)
-
-1. **Workshop Hub** — discovery, onboarding, challenge selection, progress.
-2. **Game Lab** — Minesweeper and future small, self-contained games.
-3. **State Lab** — interactive FSM experiments and state-transition visualizations.
-4. **Git Lab** — safe, clearly labeled exercises for commits, branches, diffs, reviews, and merge conflicts.
-5. **Build Lab** — guided exercises that compose real Workshop capabilities.
-6. **Co-op Lab** — collaborative challenges after synchronization and authority are proven.
-7. **Showcase Gallery** — shareable experiences with source, evidence, and clear capability status.
+1. Truth and foundations — retire legacy host assumptions, preserve useful domain work, and document the multi-host target.
+2. Playable 2D Minesweeper — complete and test domain rules and a clean 2D presentation.
+3. FSM composition and observability — use verified FSM_API development contracts to orchestrate session/game lifecycle and expose real transitions.
+4. 2D-to-3D reveal — transform the same board into spatial terrain with identity and state preserved.
+5. FPS traversal and objectives — add movement, interaction, hazard feedback, and a solo traversal objective.
+6. Team capture-the-flag — add team sessions, opposing flags, synchronized match state, and authority/recovery.
+7. Host adapters — bring the same experience to AnyApp, WebApp, and MyVR through verified integration contracts.
+8. StoryBuilder showcase — deliver cinematic narrative and technology tour once showcased behavior is real and verifiable.
 
 ## Non-goals and guardrails
 
-- Not a replacement for GitHub.
-- Not a generic AI chatbot with a game skin.
-- Not a second implementation of the Workshop's core packages.
-- Not a fake multiplayer demo.
-- Not a browser-only dependency for the first local application.
-- No autonomous publication, deployment, branch deletion, or package release.
-- No dependency on unreleased package APIs until the source contract is inspected and validated.
-
-## Delivery sequence
-
-### Phase 0 — Truth and foundations
-- Align documentation with the current source.
-- Record the actual dependency and runtime state.
-- Identify abandoned or incomplete prototype paths.
-- Establish the branch and validation baseline.
-
-### Phase 1 — First playable rules slice
-- Extract or implement a deterministic Minesweeper domain model.
-- Add unit tests for generation, adjacency, reveal, flagging, and terminal states.
-- Keep UI and rendering out of the rules engine.
-
-### Phase 2 — FSM and presentation integration
-- Integrate against verified FSM_API development contracts.
-- Model application/session lifecycle and player interaction.
-- Render the board through the selected supported Workshop presentation path.
-- Add an interactive diagnostic view of relevant state transitions.
-
-### Phase 3 — Local experience
-- Add difficulty selection, restart, progression, accessibility, and local save.
-- Establish the local host and packaging strategy with AnyApp where appropriate.
-
-### Phase 4 — Git learning challenges
-- Build safe exercises around real Git concepts.
-- Use disposable local repositories or explicitly isolated sandboxes.
-- Make every simulated action visibly distinct from a real remote write.
-
-### Phase 5 — Collaboration
-- Specify protocol and authority model.
-- Add synchronization and failure-recovery tests before marketing multiplayer.
-
-### Phase 6 — Showcase and ecosystem expansion
-- Coordinate a cinematic Pages experience with StoryBuilder.
-- Use Renderer/Visualize for genuine interactive evidence.
-- Add CreatorNetwork assets only where they improve the experience.
-- Keep each package within its own domain.
+- No requirement to preserve WPF or Unity dependencies. They may be retired when the replacement path is verified.
+- No parallel game-rule implementations per host or mode.
+- No unnecessary save/persistence system; preserve the live session through mode changes.
+- No fake multiplayer, fake network state, fake FSM visualization, or simulated remote repository writes presented as real.
+- No dependency on unreleased package APIs until the exact source contract is inspected and validated.
+- No autonomous package publication, release, Pages deployment, or branch deletion.
 
 ## Definition of done
 
-A feature is complete only when its behavior is implemented, tests or reproducible verification exist, documentation describes the actual behavior, and the showcase demonstrates that same behavior. Roadmap items and visual mockups must be labeled as such.
+A feature is complete only when behavior is implemented, tests or reproducible verification exist, documentation describes actual behavior, and the showcase demonstrates that same behavior. Planned hosts and multiplayer must be clearly distinguished from verified integrations.
