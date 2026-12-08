@@ -11,7 +11,10 @@ public sealed class BoardConfiguration
     {
         if (width <= 0) throw new ArgumentOutOfRangeException(nameof(width), "Width must be positive.");
         if (height <= 0) throw new ArgumentOutOfRangeException(nameof(height), "Height must be positive.");
-        if (mineCount <= 0 || (long)mineCount >= (long)width * height)
+        var cellCount = (long)width * height;
+        if (cellCount > int.MaxValue)
+            throw new ArgumentOutOfRangeException(nameof(width), "Board area must fit within the supported cell index range.");
+        if (mineCount <= 0 || mineCount >= cellCount)
             throw new ArgumentOutOfRangeException(nameof(mineCount), "Mine count must be positive and smaller than the board.");
 
         Width = width;
