@@ -70,10 +70,15 @@ public sealed class MinesweeperGame
     private readonly int[,] _adjacentMines;
     private readonly CellState[,] _states;
     private int _revealedSafeCells;
+    private readonly Random _random;
+    private readonly bool _ensureFirstRevealSafe;
+    private bool _hasRevealed;
 
-    private MinesweeperGame(BoardConfiguration configuration, int seed)
+    private MinesweeperGame(BoardConfiguration configuration, int seed, bool ensureFirstRevealSafe)
     {
         Configuration = configuration;
+        _random = new Random(seed);
+        _ensureFirstRevealSafe = ensureFirstRevealSafe;
         _mines = new bool[configuration.Height, configuration.Width];
         _adjacentMines = new int[configuration.Height, configuration.Width];
         _states = new CellState[configuration.Height, configuration.Width];
@@ -86,10 +91,10 @@ public sealed class MinesweeperGame
     public int FlagCount { get; private set; }
     public int RemainingSafeCells => Configuration.Width * Configuration.Height - Configuration.MineCount - _revealedSafeCells;
 
-    public static MinesweeperGame Create(BoardConfiguration configuration, int seed)
+    public static MinesweeperGame Create(BoardConfiguration configuration, int seed, bool ensureFirstRevealSafe = true)
     {
         if (configuration is null) throw new ArgumentNullException(nameof(configuration));
-        return new MinesweeperGame(configuration, seed);
+        return new MinesweeperGame(configuration, seed, ensureFirstRevealSafe);
     }
 
     public CellSnapshot GetCell(int row, int column)
@@ -137,6 +142,13 @@ public sealed class MinesweeperGame
         ValidateCoordinates(row, column);
         if (Status != GameStatus.InProgress || _states[row, column] != CellState.Hidden)
             return Array.Empty<CellSnapshot>();
+
+        if (!_hasRevealed)
+        {
+            _hasRevealed = true;
+            if (_ensureFirstRevealSafe && _mines[row, column])
+                RelocateFirstRevealMine(row, column);
+        }
 
         var changed = new List<CellSnapshot>();
         if (_mines[row, column])
@@ -195,16 +207,32 @@ public sealed class MinesweeperGame
     {
         var total = Configuration.Width * Configuration.Height;
         var positions = Enumerable.Range(0, total).ToArray();
-        var random = new Random(seed);
 
         // Partial Fisher-Yates shuffle: select unique mine locations without retry loops.
         for (var index = 0; index < Configuration.MineCount; index++)
         {
-            var selected = random.Next(index, total);
+            var selected = _random.Next(index, total);
             (positions[index], positions[selected]) = (positions[selected], positions[index]);
             var position = positions[index];
             _mines[position / Configuration.Width, position % Configuration.Width] = true;
         }
+    }
+
+    private void RelocateFirstRevealMine(int row, int column)
+    {
+        var safePositions = new List<int>();
+        for (var r = 0; r < Configuration.Height; r++)
+        for (var c = 0; c < Configuration.Width; c++)
+        {
+            if ((r != row || c != column) && !_mines[r, c])
+                safePositions.Add(r * Configuration.Width + c);
+        }
+
+        // The board configuration guarantees at least one safe destination.
+        var destination = safePositions[_random.Next(safePositions.Count)];
+        _mines[row, column] = false;
+        _mines[destination / Configuration.Width, destination % Configuration.Width] = true;
+        CalculateAdjacentCounts();
     }
 
     private void CalculateAdjacentCounts()
