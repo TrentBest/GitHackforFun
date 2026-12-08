@@ -181,3 +181,12 @@ Do not copy AnyApp's site-specific validation markers or assume GitHackforFun al
 Added `MinesweeperSession` and `PresentationMode` to the platform-neutral core. A session owns one game instance and stable session ID; its presentation can be selected as Flat2D, Spatial3D, or FirstPerson without regenerating the board. The session deliberately does not perform animation or host-specific rendering. The host/presentation layer owns lerp/slerp, camera/pivot motion, easing, and input gating.
 
 Added three session tests for initial presentation, preserving the same game/session and cell state across presentation changes, and rejecting undefined presentation values. The suite now contains **fourteen authored test methods** (eleven Minesweeper rules tests plus three session tests). Tests remain unexecuted; no build success is claimed.
+
+
+### Host maturity details reviewed — 2026-12-08
+
+- **AnyApp:** its development README describes the native desktop host and a static Host Deck showcase. The README tracks the RuntimeAssembly-to-FSM_Execution handoff as incomplete. The existing Pages workflow is a strong CiAi pattern reference, not a workflow already installed in GitHackforFun.
+- **WebApp:** its development README defines the browser manifestation of AnyApp/FSM_COS. It explicitly identifies its current page FSM + 100 actor FSM private-heartbeat implementation as transitional rather than the target canonical composition path. Its static Pages portal is not proof of a fully hosted GitHackforFun experience.
+- **MyVR:** its development README documents a portable core and Android/OpenXR frame/stereo-view milestone, but explicitly says scene rendering, live controller/hand input, canonical Experience resolution, and a full rendered VR Experience remain incomplete. Its browser Pages preview is not a headset session.
+
+These findings reinforce the adapter-first plan. Do not claim any of the three hosts is already running GitHackforFun.
