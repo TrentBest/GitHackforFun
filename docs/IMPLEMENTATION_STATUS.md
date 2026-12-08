@@ -190,3 +190,8 @@ Added three session tests for initial presentation, preserving the same game/ses
 - **MyVR:** its development README documents a portable core and Android/OpenXR frame/stereo-view milestone, but explicitly says scene rendering, live controller/hand input, canonical Experience resolution, and a full rendered VR Experience remain incomplete. Its browser Pages preview is not a headset session.
 
 These findings reinforce the adapter-first plan. Do not claim any of the three hosts is already running GitHackforFun.
+
+
+### Opening-move rule — 2026-12-08
+
+The core game now guarantees a safe first accepted reveal by relocating the selected mine to a randomly chosen safe destination and recalculating adjacent counts. The configured mine total is preserved. Callers can opt out with `ensureFirstRevealSafe: false` for explicit no-protection scenarios and deterministic loss-path tests. The session factory exposes the same option. A regression test covers relocation, reveal, status, and mine-count preservation. The full suite now contains 15 authored test methods; execution remains pending a .NET 10 runner.
