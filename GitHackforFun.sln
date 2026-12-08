@@ -4,9 +4,9 @@ VisualStudioVersion = 17.14.36429.23 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FSM_WPF_MinesweeperFun", "FSM_WPF_MinesweeperFun\FSM_WPF_MinesweeperFun.csproj", "{427ED43E-816E-40E2-80C7-5A877E2A13EF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GitHackforFun.Core", "src\GitHackforFun.Core\GitHackforFun.Core.csproj", "{B6F5BDA8-6D1B-4E34-92A4-7E25B4F48E01}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GitHackforFun.Core", "src\GitHackforFun.Core\GitHackforFun.Core.csproj", "{B6F5BDA8-6D1B-4E34-92A4-7E25B4F48E01}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GitHackforFun.Core.Tests", "tests\GitHackforFun.Core.Tests\GitHackforFun.Core.Tests.csproj", "{C9A7A15B-AB1D-4B92-88C5-77B4F3B5A1E2}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GitHackforFun.Core.Tests", "tests\GitHackforFun.Core.Tests\GitHackforFun.Core.Tests.csproj", "{C9A7A15B-AB1D-4B92-88C5-77B4F3B5A1E2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
