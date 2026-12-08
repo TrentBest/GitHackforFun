@@ -86,7 +86,7 @@ These are review findings, not a complete diagnosis of runtime behavior.
 
 ## First implementation slice
 
-A separate `netstandard2.0` core project and `net8.0` MSTest project have now been added to the solution.
+A separate `netstandard2.0` core project and `net10.0` MSTest project have now been added to the solution.
 
 Implemented in the core:
 - Validated board configuration and deterministic seeded mine placement.
