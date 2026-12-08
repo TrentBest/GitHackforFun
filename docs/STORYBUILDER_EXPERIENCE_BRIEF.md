@@ -1,57 +1,83 @@
-# StoryBuilder Handoff — GitHackforFun Pages Experience
+# StoryBuilder Handoff — GitHackforFun: The Hollow Signal
 
 ## Assignment
 
-Create a memorable public Pages experience for GitHackforFun that introduces the project as an interactive software playground. StoryBuilder owns narrative composition and cross-experience continuity; it should coordinate the experience rather than implement GitHackforFun's game logic or Workshop package behavior.
+Compose a memorable, cinematic public experience for [GitHackforFun](https://github.com/TrentBest/GitHackforFun). This is not a generic repository landing page. It is a playable story and guided tour of how The Singularity Workshop composes reusable technology.
 
-Source repository: https://github.com/TrentBest/GitHackforFun  
-Working branch: `development`  
+Source: https://github.com/TrentBest/GitHackforFun  
+Working branch: development  
 Product vision: [PRODUCT_VISION.md](PRODUCT_VISION.md)  
+Experience architecture: [EXPERIENCE_ARCHITECTURE.md](EXPERIENCE_ARCHITECTURE.md)  
 Implementation evidence: [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)
 
-## Narrative concept: The Git Workshop
+## Narrative: The Hollow Signal
 
-The visitor arrives at a quiet, futuristic workshop. A short cinematic sequence establishes the premise: software is not a wall of code; it is a world of systems, choices, and consequences that can be explored.
+A remote mining settlement beneath a fractured moon has gone silent. A survey network still pulses from the sealed extraction field. Its safety map survives, but the terrain has shifted. Two recovery crews are sent to restore the beacons and recover the opposing team's signal core.
 
-The visitor is then invited into a compact interactive hub with distinct stations:
+The visitor enters as a survey specialist:
 
-1. **The Game Bench** — introduce 3D Minesweeper as the first game prototype. Be explicit about what is playable today versus planned.
-2. **The State Observatory** — show how finite-state machines represent behavior. A live, small state-transition demonstration is preferable to a static diagram.
-3. **The Git Foundry** — teach repository concepts through safe, guided, clearly labeled simulations. Never imply a simulation performed a remote GitHub write.
-4. **The Build Lab** — explain how Workshop capabilities fit together, with verified package responsibilities and links to source.
-5. **The Co-op Gate** — present multiplayer as a future research direction until protocol, synchronization, authority, and recovery are implemented.
+1. **The Map Room — 2D Minesweeper.** Learn the familiar rules. Reveal safe cells, mark hazards, and watch actual domain state change. The board is the live source of truth, not a static illustration.
+2. **The Unfolding — 2D to 3D.** Activate a dimensional shift. The same cell identities and game state unfold into a spatial mine. Camera and cell transforms move together. The familiar map becomes a place.
+3. **The Mine — FPS traversal.** Walk the mine and experience how the same cells now have spatial presence.
+4. **The Beacon Run — team capture-the-flag.** Two crews enter from opposite sides. The opposing beacon is across the hazardous field. Route knowledge, scouting, and teamwork now have a purpose.
+5. **The Workshop Observatory — technology tour.** Inspect how FSM_API, runtime composition, input, rendering, hosting, and visualization participate. Each capability links to its owning repository and a reuse-oriented explanation.
 
-The hub should feel like a place to explore, not a conventional documentation landing page.
+Capture-the-flag is a planned milestone until real networking, synchronization, authority, and recovery are verified. Do not stage fake players or claim multiplayer is live before it is.
 
-## Interaction and presentation direction
+## The reveal must be technically honest
 
-- Cinematic opening, then visitor-controlled exploration.
-- Strong visual hierarchy, readable diegetic labels, and concise explanations.
-- Keyboard and mouse interaction where supported; provide visible controls and an accessible alternative.
-- Every station should reveal real source-backed information.
-- Avoid generic dashboard grids and fake terminal output.
-- Use animation to explain actual state changes, not as decoration that obscures function.
-- Keep load time, mobile fallback, reduced-motion behavior, and keyboard accessibility in scope.
-- Include a clear path back to the hub and direct links to source/documentation.
+The 2D-to-3D effect is a presentation transition over one persistent in-memory session:
+- Cell IDs and domain state remain stable.
+- Planar positions map to 3D world transforms.
+- Position and scale interpolation may use lerp; orientation interpolation should use quaternion slerp where appropriate.
+- A designed pivot, depth arrangement, camera move, and easing curve make the board appear to unfold/rotate into the third dimension.
+- Reduced-motion and instant-switch alternatives preserve accessibility.
+- No second board is generated when changing views.
 
-## Technical boundaries
+## Visitor journey and information architecture
 
-- StoryBuilder coordinates narrative, continuity, and the experience brief.
-- GitHackforFun owns its game/domain implementation.
-- Renderer owns rendering responsibilities; Visualize complements it with visualization capabilities.
-- GUI and FSM_UserIO own their respective UI/input domains.
-- Do not duplicate Workshop packages inside GitHackforFun.
-- Do not claim multiplayer, remote Git operations, or AI autonomy until those capabilities are implemented and verified.
-- No package publishing, deployment, or branch deletion is authorized by this handoff.
+- **Cold open:** distant mining settlement, intermittent beacon, concise invitation.
+- **Map Room:** interactive 2D Minesweeper and clear controls.
+- **Unfolding:** deliberate player-triggered dimensional transition.
+- **Mine:** spatial traversal and mode controls.
+- **Beacon Run:** future team objective, clearly labeled until implemented.
+- **Observatory:** interactive architecture view showing real state flow and repository ownership.
+- **Exit / Learn More:** source links, implementation status, and focused reuse paths.
 
-## Required deliverables
+Visitors can leave the story at any time and enter the technology tour directly.
 
-1. A short narrative outline and visitor journey.
-2. A station-by-station content map tied to verified implementation status.
-3. A proposed Pages information architecture and asset list.
-4. An implementation plan identifying which repository owns each technical task.
-5. A verification checklist for the finished Pages experience.
+## Technology ownership boundaries
 
-## Definition of done
+- GitHackforFun owns Minesweeper rules, mine/world state, game modes, and game-specific composition.
+- FSM_API owns FSM abstractions and APIs; use verified development-source contracts.
+- FSM_Execution / FSM_COS own their respective runtime and composition responsibilities.
+- FSM_UserIO and GUI own input and UI responsibilities.
+- Renderer owns rendering; Visualize complements with visualization.
+- AnyApp owns local host/launcher integration.
+- WebApp owns browser host integration.
+- MyVR owns immersive host integration.
+- CiAi owns the authorized autonomous development/build/deployment pipeline. Use its existing approved, pinned workflow contract; do not invent a workflow or bypass governance.
+- StoryBuilder owns narrative, visitor journey, cross-experience continuity, and Pages composition—not game logic or host adapters.
+- CreatorNetwork may provide authored audio/SFX where available; assets must not block core play.
 
-A visitor can understand the project's promise, explore at least one meaningful interactive demonstration, distinguish implemented behavior from planned capabilities, and reach the source code. The experience must be a genuine GitHackforFun introduction, not a generic StoryBuilder template.
+Each station distinguishes implemented, verified, in-progress, and planned capabilities. Link technology explanations to owning repositories and, where practical, source files or tests.
+
+## Pages and host strategy
+
+The public Pages experience is the browser-facing introduction and WebApp-hosted entry point. AnyApp and MyVR should host the same experience contract through their own adapters. Shared narrative and content should be reusable; a Pages deployment does not prove AnyApp/MyVR integration.
+
+CiAi should own governed Pages workflow. Before implementation, inspect the approved reusable workflow, required pins/variables, and repository configuration. Do not copy secrets or approval values into docs or commits. No deployment is authorized by this handoff.
+
+## Deliverables
+
+1. Cinematic outline and visitor journey for The Hollow Signal.
+2. Story beats, characters/factions, location names, and in-world copy.
+3. Pages information architecture and asset plan.
+4. Technical ownership map for every station and host.
+5. Content contract for implemented/verified/planned status labels.
+6. Reduced-motion, keyboard, pointer, mobile, performance, and accessibility checklist.
+7. Staged integration plan coordinated with GitHackforFun, CiAi, AnyApp, WebApp, MyVR, Renderer, Visualize, FSM_API, FSM_UserIO, GUI, and FSM_Execution/COS as applicable.
+
+## Boundaries
+
+No package publishing, release, Pages deployment, branch deletion, secret changes, or unapproved workflow bypass. StoryBuilder coordinates story and Pages composition; domain and host implementation remain in their owning repositories.
