@@ -27,6 +27,19 @@
 
 Do not upgrade or replace these references by guessing package IDs or APIs. Inspect the current development source and dependency publication state first.
 
+### FSM_API migration target confirmed
+
+The current `FSM_API` repository's `development` branch documents the 2.0 development entry point as `FsmApi`, with the concise consumer surface:
+
+```csharp
+using FSM_API;
+
+FsmApi.Create.CreateFiniteStateMachine();
+FsmApi.Interact.Update("Update");
+```
+
+The legacy WPF code currently calls `FSM_API.Create` and `FSM_API.Interaction` directly. The 2.0 development surface renames the public entry point and exposes the concise interaction module as `Interact`. The development API is not the published 1.x package contract, and FSM_API's own README states that 2.0 is not published. GitHackforFun must integrate against the exact development source revision and tests rather than silently upgrading the NuGet reference or assuming compatibility. The development project currently targets `netstandard2.0` among its supported frameworks, which is compatible in principle with this application's `net481` target; the actual project-reference/build path still needs validation.
+
 ## Source evidence
 
 | Area | Observed implementation | Status |
@@ -43,7 +56,7 @@ Do not upgrade or replace these references by guessing package IDs or APIs. Insp
 | Cell state context | Minefield context classes exist | Needs behavior and ownership review |
 | Domain rules core | `src/GitHackforFun.Core/Minesweeper/MinesweeperGame.cs` | Implemented; test execution pending |
 | Multiplayer | No transport or replicated-state implementation found in the inspected source | Not implemented |
-| Tests | No test project appears in the inspected solution/tree | Not present in current solution |
+| Tests | `GitHackforFun.Core.Tests` MSTest project is registered in the solution | Present; execution pending |
 | Pages experience | No Pages experience source found in the inspected tree | Not present in current solution |
 
 ## Corrected architectural facts
@@ -61,7 +74,7 @@ The old README also referred to an `FSM_Helix` package. The current project file
 5. The initialization completion check depends on processing-group counts; verify that the group is created and drained as intended.
 6. The player and tile abstractions are incomplete and currently contain placeholder behavior.
 7. The WPF view model and Helix geometry lifecycle need to be inspected as a separate rendering concern.
-8. No automated tests currently protect the rules or lifecycle.
+8. The new domain-rule tests have not yet been executed; the legacy WPF/FSM lifecycle still has no automated integration coverage.
 
 These are review findings, not a complete diagnosis of runtime behavior.
 
@@ -108,7 +121,8 @@ Tests authored for deterministic generation, mine counts, adjacency, flagging, s
 - [ ] Local restore/build.
 - [ ] Execute the new automated rules tests.
 - [ ] WPF runtime smoke test.
-- [ ] Current FSM_API development-source compatibility review.
+- [x] Current FSM_API 2.0 development public entry-point and target-framework contract inspected.
+- [ ] Integrate against an exact, validated FSM_API development source revision.
 - [ ] Current Helix bridge identity/compatibility review.
 - [ ] StoryBuilder Pages experience implementation.
 - [ ] Pages deployment verification.
