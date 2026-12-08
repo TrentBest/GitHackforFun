@@ -1,6 +1,6 @@
 # GitHackforFun
 
-[![Sith Policy](assets/sith-policy.svg)](https://github.com/TrentBest/GitHackforFun/actions/workflows/sith-policy.yml)
+[![Core Tests](https://github.com/TrentBest/GitHackforFun/actions/workflows/core-tests.yml/badge.svg?branch=development)](https://github.com/TrentBest/GitHackforFun/actions/workflows/core-tests.yml) [![Sith Policy](assets/sith-policy.svg)](https://github.com/TrentBest/GitHackforFun/actions/workflows/sith-policy.yml)
 
 **One mine. One model. Many worlds.**  
 *Survey. Unfold. Explore. Compete. Understand. Reuse.*
@@ -54,7 +54,7 @@ These are ownership boundaries and intended integrations, not blanket claims tha
 The repository contains:
 - A legacy WPF/Helix 3D prototype targeting .NET Framework 4.8.1. It is not the required future host and may be retired once the replacement path is proven.
 - A platform-neutral GitHackforFun.Core Minesweeper rules project with seeded generation, adjacency, flagging, reveal/flood reveal, a safe first accepted reveal that preserves mine count, win/loss behavior, and a MinesweeperSession that keeps one live game instance while switching between flat 2D, spatial 3D, and first-person presentation modes.
-- Fifteen MSTest methods authored for the core rules and presentation-session continuity. The core test project has a pinned .NET 10 GitHub Actions workflow; its first run is pending.
+- Fifteen MSTest methods authored for the core rules and presentation-session continuity. The core test project has a pinned .NET 10 GitHub Actions workflow; its first run is executing on the current development commit.
 - Documentation describing the target experience and implementation boundaries.
 
 The legacy WPF FSM scaffolding is incomplete; several callbacks still throw NotImplementedException. No working multiplayer transport, replicated match state, or authority recovery exists. No AnyApp, WebApp, or MyVR integration is yet verified. The current development branch has no GitHackforFun Pages workflow. See [Implementation Status](docs/IMPLEMENTATION_STATUS.md) for the source-backed inventory.
