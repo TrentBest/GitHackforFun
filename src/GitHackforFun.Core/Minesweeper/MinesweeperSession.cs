@@ -18,8 +18,8 @@ public sealed class MinesweeperSession
     public MinesweeperGame Game { get; }
     public PresentationMode Presentation { get; private set; } = PresentationMode.Flat2D;
 
-    public static MinesweeperSession Create(BoardConfiguration configuration, int seed) =>
-        new(MinesweeperGame.Create(configuration, seed));
+    public static MinesweeperSession Create(BoardConfiguration configuration, int seed, bool ensureFirstRevealSafe = true) =>
+        new(MinesweeperGame.Create(configuration, seed, ensureFirstRevealSafe));
 
     /// <summary>
     /// Selects the presentation of the existing game. Animation, interpolation, camera motion,
