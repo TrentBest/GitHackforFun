@@ -51,7 +51,7 @@ public sealed class MinesweeperIntentRequest
 }
 
 /// <summary>
-/// Translates device-neutral Minesweeper actions into FSM_UserIO semantic intent.
+/// Translates GUI command identities or device-neutral application actions into FSM_UserIO semantic intent.
 /// Physical keyboard, pointer, touch, voice, and controller adapters remain host-owned.
 /// </summary>
 public static class MinesweeperIntentAdapter
@@ -70,5 +70,19 @@ public static class MinesweeperIntentAdapter
         };
 
         return new MinesweeperIntentRequest(intent, cell);
+    }
+
+    /// <summary>Translates the command ID declared by GUI.Core into the matching FSM_UserIO request.</summary>
+    public static MinesweeperIntentRequest TranslateCommand(string commandId, int row, int column)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(commandId);
+        var action = commandId switch
+        {
+            MinesweeperIntentNames.RevealCell => MinesweeperInputAction.RevealCell,
+            MinesweeperIntentNames.ToggleFlag => MinesweeperInputAction.ToggleFlag,
+            _ => throw new ArgumentException($"Unsupported Minesweeper GUI command '{commandId}'.", nameof(commandId))
+        };
+
+        return Translate(action, row, column);
     }
 }

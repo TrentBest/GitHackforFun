@@ -28,6 +28,23 @@ public sealed class MinesweeperIntentAdapterTests
     }
 
     [TestMethod]
+    public void GuiCommandIdTranslatesToTheMatchingUserIoIntent()
+    {
+        var request = MinesweeperIntentAdapter.TranslateCommand(MinesweeperIntentNames.ToggleFlag, 1, 4);
+
+        Assert.AreEqual(MinesweeperIntentNames.ToggleFlag, request.Intent.Name);
+        Assert.AreEqual(1, request.Cell.Row);
+        Assert.AreEqual(4, request.Cell.Column);
+    }
+
+    [TestMethod]
+    public void UnknownGuiCommandIsRejected()
+    {
+        Assert.ThrowsException<ArgumentException>(
+            () => MinesweeperIntentAdapter.TranslateCommand("unknown.command", 0, 0));
+    }
+
+    [TestMethod]
     public void IntentRemainsIndependentOfCellCoordinates()
     {
         var first = MinesweeperIntentAdapter.Translate(MinesweeperInputAction.RevealCell, 0, 0);
