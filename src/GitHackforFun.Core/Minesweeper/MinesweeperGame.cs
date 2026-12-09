@@ -70,7 +70,9 @@ public sealed class MinesweeperGame
     private readonly int[,] _adjacentMines;
     private readonly CellState[,] _states;
     private int _revealedSafeCells;
-    private readonly Random _random;
+    private Random _random;
+    private readonly int _seed;
+    private readonly bool[,] _initialMines;
     private readonly bool _ensureFirstRevealSafe;
     private bool _hasRevealed;
     private long _revision;
@@ -78,6 +80,7 @@ public sealed class MinesweeperGame
     private MinesweeperGame(BoardConfiguration configuration, int seed, bool ensureFirstRevealSafe)
     {
         Configuration = configuration;
+        _seed = seed;
         _random = new Random(seed);
         _ensureFirstRevealSafe = ensureFirstRevealSafe;
         _mines = new bool[configuration.Height, configuration.Width];
@@ -85,6 +88,7 @@ public sealed class MinesweeperGame
         _states = new CellState[configuration.Height, configuration.Width];
         PlaceMines(seed);
         CalculateAdjacentCounts();
+        _initialMines = (bool[,])_mines.Clone();
     }
 
     public BoardConfiguration Configuration { get; }
@@ -134,6 +138,24 @@ public sealed class MinesweeperGame
 
         _revision++;
         return true;
+    }
+
+    /// <summary>
+    /// Restores the original seeded mine layout and clears all player progress.
+    /// The game instance and its monotonic revision remain continuous.
+    /// </summary>
+    public void Reset()
+    {
+        Array.Copy(_initialMines, _mines, _mines.Length);
+        Array.Clear(_adjacentMines, 0, _adjacentMines.Length);
+        Array.Clear(_states, 0, _states.Length);
+        _random = new Random(_seed);
+        _revealedSafeCells = 0;
+        FlagCount = 0;
+        Status = GameStatus.InProgress;
+        _hasRevealed = false;
+        CalculateAdjacentCounts();
+        _revision++;
     }
 
     /// <summary>
