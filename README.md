@@ -54,16 +54,18 @@ These are ownership boundaries and intended integrations, not blanket claims tha
 The repository contains:
 - A legacy WPF/Helix 3D prototype targeting .NET Framework 4.8.1. It is not the required future host and may be retired once the replacement path is proven.
 - A platform-neutral GitHackforFun.Core Minesweeper rules project with seeded generation, adjacency, flagging, reveal/flood reveal, a safe first accepted reveal that preserves mine count, win/loss behavior, and a MinesweeperSession that keeps one live game instance while switching between flat 2D, spatial 3D, and first-person presentation modes.
-- Fifteen MSTest methods authored for the core rules and presentation-session continuity. The core test project has a pinned .NET 10 GitHub Actions workflow; its first run is executing on the current development commit.
-- Documentation describing the target experience and implementation boundaries.
+- A GitHackforFun.UserIO adapter that consumes the published FSM_UserIO Alpha 1 SemanticIntent contract and maps reveal/flag intent to a validated board-cell address. Host input capture, authorization, and dispatch remain separate.
+- Twenty authored MSTest methods: fifteen core rules/session tests and five FSM_UserIO adapter tests. The pinned .NET 10 GitHub Actions workflow executes the host-neutral test project; the latest run for this expanded suite must pass before this count is called verified.
+- Documentation describing the target experience, reusable technology ownership, integration boundaries, and evidence limits.
 
-The legacy WPF FSM scaffolding is incomplete; several callbacks still throw NotImplementedException. No working multiplayer transport, replicated match state, or authority recovery exists. No AnyApp, WebApp, or MyVR integration is yet verified. The current development branch has no GitHackforFun Pages workflow. See [Implementation Status](docs/IMPLEMENTATION_STATUS.md) for the source-backed inventory.
+The legacy WPF FSM scaffolding is incomplete; several callbacks still throw NotImplementedException. No working multiplayer transport, replicated match state, or authority recovery exists. No AnyApp, WebApp, or MyVR integration is yet verified. The current development branch has no GitHackforFun Pages workflow. See [Implementation Status](docs/IMPLEMENTATION_STATUS.md) and [Workshop Integration](docs/WORKSHOP_INTEGRATION.md) for the source-backed inventory.
 
 ## Architecture and coordination
 
 - [Product Vision](docs/PRODUCT_VISION.md)
 - [Experience Architecture](docs/EXPERIENCE_ARCHITECTURE.md)
 - [Implementation Status](docs/IMPLEMENTATION_STATUS.md)
+- [Workshop Integration Contract](docs/WORKSHOP_INTEGRATION.md)
 - [StoryBuilder Experience Brief](docs/STORYBUILDER_EXPERIENCE_BRIEF.md)
 - [StoryBuilder coordination issue #36](https://github.com/TrentBest/StoryBuilder/issues/36)
 
@@ -77,6 +79,3 @@ GitHackforFun owns game rules and game-specific composition. StoryBuilder owns s
 - Validate behavior before promoting a capability from planned to implemented/verified.
 
 **AI elbow grease and Jazz hands.**
-
-
-The default Minesweeper rules guarantee a safe first accepted reveal while preserving the configured mine count. Scenarios that explicitly need unprotected opening behavior can disable this rule through the core/session factory.

@@ -8,21 +8,22 @@ Source: https://github.com/TrentBest/GitHackforFun
 Working branch: development  
 Product vision: [PRODUCT_VISION.md](PRODUCT_VISION.md)  
 Experience architecture: [EXPERIENCE_ARCHITECTURE.md](EXPERIENCE_ARCHITECTURE.md)  
-Implementation evidence: [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)
+Implementation evidence: [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)  
+Workshop integration contract: [WORKSHOP_INTEGRATION.md](WORKSHOP_INTEGRATION.md)
 
 ## Narrative: The Hollow Signal
 
-A remote mining settlement beneath a fractured moon has gone silent. A survey network still pulses from the sealed extraction field. Its safety map survives, but the terrain has shifted. Two recovery crews are sent to restore the beacons and recover the opposing team's signal core.
+A remote mining settlement beneath a fractured moon has gone silent. A survey network still pulses from its sealed extraction field. Its safety map survives, but the terrain has shifted. Two recovery crews are sent to restore the beacons and recover the opposing team's signal core.
 
 The visitor enters as a survey specialist:
 
 1. **The Map Room — 2D Minesweeper.** Learn the familiar rules. Reveal safe cells, mark hazards, and watch actual domain state change. The board is the live source of truth, not a static illustration.
-2. **The Unfolding — 2D to 3D.** Activate a dimensional shift. The same cell identities and game state unfold into a spatial mine. Camera and cell transforms move together. The familiar map becomes a place.
+2. **The Unfolding — 2D to 3D.** Activate a dimensional shift. The same cell identities and game state unfold into a spatial mine. Camera and cell transforms move together. Lerp positions/scales; use quaternion slerp for orientations where appropriate; coordinate pivot, camera, easing, and reduced-motion behavior.
 3. **The Mine — FPS traversal.** Walk the mine and experience how the same cells now have spatial presence.
 4. **The Beacon Run — team capture-the-flag.** Two crews enter from opposite sides. The opposing beacon is across the hazardous field. Route knowledge, scouting, and teamwork now have a purpose.
 5. **The Workshop Observatory — technology tour.** Inspect how FSM_API, runtime composition, input, rendering, hosting, and visualization participate. Each capability links to its owning repository and a reuse-oriented explanation.
 
-Capture-the-flag is a planned milestone until real networking, synchronization, authority, and recovery are verified. Do not stage fake players or claim multiplayer is live before it is.
+Capture-the-flag is a planned milestone until real networking, synchronization, authority, and recovery are verified. Do not stage fake players or claim multiplayer is live before it.
 
 ## The reveal must be technically honest
 
@@ -51,8 +52,10 @@ Visitors can leave the story at any time and enter the technology tour directly.
 - GitHackforFun owns Minesweeper rules, mine/world state, game modes, and game-specific composition.
 - FSM_API owns FSM abstractions and APIs; use verified development-source contracts.
 - FSM_Execution / FSM_COS own their respective runtime and composition responsibilities.
-- FSM_UserIO and GUI own input and UI responsibilities.
-- Renderer owns rendering; Visualize complements with visualization.
+- FSM_UserIO owns source-neutral semantic intent and interaction contracts. GitHackforFun now has a narrow consumer adapter using the published Alpha 1 SemanticIntent contract; physical input capture, host policy, authorization, and dispatch remain outside that package.
+- GUI owns the neutral semantic GUI model and its adapters; GitHackforFun should project game state into that model rather than inventing a parallel UI tree.
+- Renderer owns observer-relative representation and rendering-computation policy; GitHackforFun must not build a parallel renderer.
+- Visualize owns scene/frame visualization backends; its static SVG backend is a CPU artifact path, not a presented surface or GPU renderer.
 - AnyApp owns local host/launcher integration.
 - WebApp owns browser host integration.
 - MyVR owns immersive host integration.

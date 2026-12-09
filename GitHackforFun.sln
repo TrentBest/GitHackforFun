@@ -6,6 +6,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FSM_WPF_MinesweeperFun", "F
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GitHackforFun.Core", "src\GitHackforFun.Core\GitHackforFun.Core.csproj", "{B6F5BDA8-6D1B-4E34-92A4-7E25B4F48E01}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GitHackforFun.UserIO", "src\GitHackforFun.UserIO\GitHackforFun.UserIO.csproj", "{A2F4D0A6-1F27-4D6E-9C91-5C17F8A24E30}"
+EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GitHackforFun.Core.Tests", "tests\GitHackforFun.Core.Tests\GitHackforFun.Core.Tests.csproj", "{C9A7A15B-AB1D-4B92-88C5-77B4F3B5A1E2}"
 EndProject
 Global
@@ -22,6 +24,10 @@ Global
 		{B6F5BDA8-6D1B-4E34-92A4-7E25B4F48E01}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B6F5BDA8-6D1B-4E34-92A4-7E25B4F48E01}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B6F5BDA8-6D1B-4E34-92A4-7E25B4F48E01}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A2F4D0A6-1F27-4D6E-9C91-5C17F8A24E30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A2F4D0A6-1F27-4D6E-9C91-5C17F8A24E30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A2F4D0A6-1F27-4D6E-9C91-5C17F8A24E30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A2F4D0A6-1F27-4D6E-9C91-5C17F8A24E30}.Release|Any CPU.Build.0 = Release|Any CPU
 		{C9A7A15B-AB1D-4B92-88C5-77B4F3B5A1E2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{C9A7A15B-AB1D-4B92-88C5-77B4F3B5A1E2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C9A7A15B-AB1D-4B92-88C5-77B4F3B5A1E2}.Release|Any CPU.ActiveCfg = Release|Any CPU
