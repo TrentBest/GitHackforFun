@@ -214,3 +214,14 @@ The new GitHackforFun.UserIO project consumes the published TheSingularityWorksh
 See [Workshop Integration Contract](WORKSHOP_INTEGRATION.md) for verified ownership boundaries and the next source-integration sequence. FSM_API orchestration, GUI.Core projection, Renderer/Visualize presentation, host adapters, playable 2D UI, 2D-to-3D animation, FPS traversal, CTF, and Pages remain unverified/planned.
 
 The separate Sith Policy run [48222412729](https://github.com/TrentBest/GitHackforFun/actions/runs/48222412729) fails because the branch inventory remains `development`, `master`, and `FSM_AbstractionBuildout`. The latter is still 39 commits behind and 0 ahead according to the prior comparison. No branch was deleted, and `master` remains untouched.
+
+
+## Evidence correction — GUI.Core integration — 2026-12-09
+
+The current GUI projection is implemented in GitHackforFun.GUI and consumes the actual TheSingularityWorkshop.GUI/src/Core project at pinned development revision 00dd7ab242056d9837fc7a9658b11b3624091977. The workflow checks out that public source repository into _dependencies and builds against GUI.Core; local sibling-source checkouts are supported through WorkshopSourceRoot.
+
+MinesweeperGuiProjection projects the live session ID, presentation mode, game status, remaining-safe-cell count, flag count, and stable row/column cell identities into an immutable GuiNode tree. It declares Reveal and Flag command IDs using the FSM_UserIO adapter's semantic names. It does not render widgets or execute commands.
+
+GitHub Actions [Core Tests run 48223426880](https://github.com/TrentBest/GitHackforFun/actions/runs/48223426880), on development commit [67bfe6f](https://github.com/TrentBest/GitHackforFun/commit/67bfe6fb874a92316592e854ce4b9650a9de14ac), built GitHackforFun.Core, GitHackforFun.UserIO, GUI.Core, GitHackforFun.GUI, and the tests, then passed **23/23 tests**. The 23 tests comprise 12 game-rule, 3 session-continuity, 5 FSM_UserIO adapter, and 3 GUI projection tests.
+
+FSM_API orchestration, Renderer/Visualize presentation, a real platform GUI renderer/host, physical input dispatch, playable 2D game UI, 2D-to-3D animation, FPS traversal, CTF, host adapters, and Pages remain unverified/planned. The GUI tree is a neutral model, not a rendered game.

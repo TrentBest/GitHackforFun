@@ -73,6 +73,6 @@ A green domain test does not prove a host integration. A GUI tree is not a rende
 
 ## Verification
 
-The FSM_UserIO consumer slice is verified by [Core Tests run 48222768422](https://github.com/TrentBest/GitHackforFun/actions/runs/48222768422) on the documented development commit: **20/20 tests passed**.
+The FSM_UserIO and GUI.Core consumer slices are verified by [Core Tests run 48223426880](https://github.com/TrentBest/GitHackforFun/actions/runs/48223426880) on development commit [67bfe6f](https://github.com/TrentBest/GitHackforFun/commit/67bfe6fb874a92316592e854ce4b9650a9de14ac): **23/23 tests passed**.
 
-GUI.Core source integration is pinned in CI to [TheSingularityWorkshop.GUI development commit 00dd7ab](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/00dd7ab242056d9837fc7a9658b11b3624091977). Its three new projection tests are authored; their first run is pending. The suite will contain 23 tests after the GUI projection is included.
+The run checked out [TheSingularityWorkshop.GUI development commit 00dd7ab](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/00dd7ab242056d9837fc7a9658b11b3624091977) as a pinned source dependency, built GUI.Core and GitHackforFun.GUI, and passed all three GUI projection tests. The neutral GUI tree remains a model; a platform renderer and live host surface are not yet connected.
