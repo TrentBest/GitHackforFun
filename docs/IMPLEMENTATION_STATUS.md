@@ -1,6 +1,6 @@
 # GitHackforFun — Implementation Status
 
-> Snapshot reviewed against the repository's `development` branch on 2026-12-07. This is a source inspection, not a successful build or runtime test.
+> Historical snapshot originally reviewed on 2026-12-07; later evidence corrections below supersede earlier status statements. Current branch/policy inventory last checked on 2026-12-09.
 
 ## Repository baseline
 
@@ -20,7 +20,7 @@
 
 The current branch inventory is `development`, `master`, and `FSM_AbstractionBuildout`. The Sith Policy workflow requires exactly `development` and `master`, so the extra branch makes the current policy result non-compliant.
 
-The stale branch was compared against `development`: it is **39 commits behind and 0 commits ahead**, with its last commit dated 2025-09-23. No unique commits are present on that branch relative to current development. It is therefore a strong candidate for manual deletion. It has **not** been deleted; branch removal remains an owner action.
+The stale branch was compared against `development`: it is **97 commits behind and 0 commits ahead**, with its last commit dated 2025-09-23. No unique commits are present on that branch relative to current development. It is therefore a strong candidate for manual deletion. It has **not** been deleted; branch removal remains an owner action.
 
 The policy workflow also contained a branch-boundary defect: when evaluating `development`, it attempted to push the checked-out development HEAD to `master` while refreshing the evidence badge. That push was rejected as non-fast-forward in the observed run. The workflow has now been corrected to write evidence back to the branch being evaluated (and to the default branch for delete-event reconciliation). This prevents a development commit from becoming an implicit master publication. The follow-up policy run is pending; the extra branch still needs manual review.
 
@@ -213,7 +213,7 @@ The new GitHackforFun.UserIO project consumes the published TheSingularityWorksh
 
 See [Workshop Integration Contract](WORKSHOP_INTEGRATION.md) for verified ownership boundaries and the next source-integration sequence. FSM_API orchestration, GUI.Core projection, Renderer/Visualize presentation, host adapters, playable 2D UI, 2D-to-3D animation, FPS traversal, CTF, and Pages remain unverified/planned.
 
-The separate Sith Policy run [48222412729](https://github.com/TrentBest/GitHackforFun/actions/runs/48222412729) fails because the branch inventory remains `development`, `master`, and `FSM_AbstractionBuildout`. The latter is still 39 commits behind and 0 ahead according to the prior comparison. No branch was deleted, and `master` remains untouched.
+The separate Sith Policy run [48222412729](https://github.com/TrentBest/GitHackforFun/actions/runs/48222412729) fails because the branch inventory remains `development`, `master`, and `FSM_AbstractionBuildout`. The latter is still 97 commits behind and 0 ahead according to the prior comparison. No branch was deleted, and `master` remains untouched.
 
 
 ## Evidence correction — GUI.Core integration — 2026-12-09
@@ -252,3 +252,14 @@ The FSM_UserIO path now extends beyond translating an action. MinesweeperIntentA
 GitHub Actions [Core Tests run 48225785851](https://github.com/TrentBest/GitHackforFun/actions/runs/48225785851), on commit [dc6a24c](https://github.com/TrentBest/GitHackforFun/commit/dc6a24c9942c1b90ed082c3284ae8a7c066c33d2), passed **32/32 tests**: 16 game/session/revision, seven intent translation, six dispatcher/authorization, and three GUI.Core projection tests.
 
 The actual bounded command path is now: GUI.Core command ID → FSM_UserIO SemanticIntent + CellAddress → host-supplied authorizer → MinesweeperIntentDispatcher → MinesweeperGame mutation → revisioned GUI/Renderer projections. Physical keyboard/pointer/touch/voice/controller capture and identity authentication remain host-owned.
+
+
+## Latest verification and regression follow-up — 2026-12-09
+
+The latest completed Actions runs before the adjacency follow-up passed:
+- [Core Tests run 48226113310](https://github.com/TrentBest/GitHackforFun/actions/runs/48226113310): 32/32 core, GUI, and UserIO tests passed.
+- [Renderer Visualize Integration run 48226113231](https://github.com/TrentBest/GitHackforFun/actions/runs/48226113231): 2/2 integration tests passed.
+
+A subsequent domain review found an invariant worth enforcing after safe-first-reveal mine relocation: every current mine cell must report zero adjacent-mine count, and every safe cell's count must match the relocated layout. `CalculateAdjacentCounts` now clears the count for mine cells before continuing, and the first-reveal regression test checks the full board after relocation. This adds a 33rd core test method. The new fix/test commits have been pushed to `development`; their CI run is pending, so this regression is authored but not yet verified.
+
+The latest Sith Policy run [48226113232](https://github.com/TrentBest/GitHackforFun/actions/runs/48226113232) still fails because the repository contains three branches: `development`, `master`, and `FSM_AbstractionBuildout`. The extra branch is 97 commits behind and 0 ahead. It has not been deleted; cleanup remains a manual owner action. No Pages workflow or deployment was introduced.
