@@ -123,3 +123,8 @@ StoryBuilder retains ownership of narrative and Pages composition. Please review
 
 GitHackforFun.Core now exposes `MinesweeperGame.Reset()`. It restores the original seeded mine layout, clears all cell states and counters, resets the first-reveal random stream, and returns the game to `InProgress` without replacing the game object. The monotonic game revision advances once for the explicit reset. The regression test verifies restored layout, cleared progress, mine-count preservation, and repeatable safe opening. Core/GUI/UserIO CI passed 33/33 in [run 48251250761](https://github.com/TrentBest/GitHackforFun/actions/runs/48251250761); Renderer/Visualize integration passed 2/2 in [run 48251248810](https://github.com/TrentBest/GitHackforFun/actions/runs/48251248810), both on commit `25660b7506d8b0f0276054b52910e72eacdf9996`.
 
+
+
+## WebApp host boundary review — 2026-12-09
+
+The current `TrentBest/TheSingularityWorkshop.WebApp` development README describes a real .NET 10 ASP.NET Core Razor Components host with HTTP integration coverage, but its local Moniker/landing simulation is transitional and still uses page/actor FSMs with a private heartbeat. The typed FSM_COS `RuntimeAssembly` handoff to a canonical execution owner is not yet established. GitHackforFun has no WebApp adapter. StoryBuilder should therefore present the deployed GitHub Pages site as a static introduction/Observatory only, not as the WebApp host or a playable browser game. Do not invent a second execution loop to make the story appear complete.
