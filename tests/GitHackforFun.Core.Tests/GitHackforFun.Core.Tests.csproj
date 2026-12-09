@@ -14,5 +14,6 @@
   <ItemGroup>
     <ProjectReference Include="../../src/GitHackforFun.Core/GitHackforFun.Core.csproj" />
     <ProjectReference Include="../../src/GitHackforFun.UserIO/GitHackforFun.UserIO.csproj" />
+    <ProjectReference Include="../../src/GitHackforFun.GUI/GitHackforFun.GUI.csproj" />
   </ItemGroup>
 </Project>
