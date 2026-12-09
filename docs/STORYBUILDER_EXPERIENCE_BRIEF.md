@@ -98,3 +98,10 @@ The current implementation can demonstrate a real, bounded pipeline:
 6. Visualize emits a deterministic CPU-side SVG artifact. The backend explicitly reports WasPresented=false and no GPU execution time.
 
 StoryBuilder may present this chain as an implemented technology demonstration, with a clear gap marker before physical host input/dispatch and after the SVG artifact where a real presentation backend should eventually appear. Do not depict this as a live game surface or GPU render. The Renderer/Visualize integration test run 48224893477 passed 2/2; the Core/GUI/UserIO run 48224893399 passed 24/24.
+
+
+## Verified command-dispatch boundary — 2026-12-09
+
+The GUI.Core projection declares Reveal and Flag command IDs. MinesweeperIntentAdapter.TranslateCommand maps those IDs to the published FSM_UserIO SemanticIntent contract plus a validated CellAddress. MinesweeperIntentDispatcher validates the command/board target, invokes the host-supplied IMinesweeperIntentAuthorizer, and applies the action to the same MinesweeperSession only after approval.
+
+This proves the semantic-command-to-domain-dispatch boundary. It does not prove a physical keyboard/pointer/touch/voice/controller adapter or identity authentication; the host must supply those. The dispatcher has no permissive default policy. The expanded Core Tests run 48225785851 passed 32/32 tests.

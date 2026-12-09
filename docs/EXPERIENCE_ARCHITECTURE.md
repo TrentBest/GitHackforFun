@@ -60,7 +60,7 @@ A convincing visual may combine rotation, depth offsets, staggered cell motion, 
 
 A player action can be traced as:
 
-Input device -> host input adapter -> player intent -> game/session coordinator -> domain command -> domain state change -> presentation projection -> Renderer/GUI output -> observability explanation.
+Physical device (host-owned) -> GUI command ID -> FSM_UserIO SemanticIntent + CellAddress -> host-supplied authorizer -> MinesweeperIntentDispatcher -> game/session domain mutation -> revisioned GUI/Renderer projection -> observability explanation.
 
 FSM_API should orchestrate meaningful lifecycle and interaction transitions at the correct boundaries. The observatory should show actual transition names, current state, and source links. Do not invent a generic event bus or assume specific APIs; integrate only after inspecting current development contracts and tests.
 
@@ -136,3 +136,10 @@ Each accepted game mutation advances MinesweeperGame.Revision exactly once; reje
 For the first visualization proof, RendererComputationMachine uses an FSM_API-backed Renderer context to select Interactive representation for the board view. GitHackforFun.Visualization then creates a RenderFrame carrying the session ID and game revision. The existing RendererFrameAdapter maps it to a VisualizerFrame while retaining source provenance, and Visualize's SvgVisualizerBackend produces a deterministic CPU SVG artifact from the registered logical geometry/material resources.
 
 This is a contract and data-flow proof, not a finished renderer: the SVG backend reports WasPresented=false and no GPU execution time. Observer-distance policy, adaptive representations, GPU/window/browser/headset presentation, and host input remain future integration work. The pinned source revisions and test evidence are recorded in [Workshop Integration](WORKSHOP_INTEGRATION.md).
+
+
+## Verified semantic command path — 2026-12-09
+
+The GUI.Core tree declares Reveal/Flag command IDs. MinesweeperIntentAdapter.TranslateCommand converts those IDs into FSM_UserIO SemanticIntent plus a typed CellAddress. MinesweeperIntentDispatcher validates the action and board bounds, invokes a host-supplied IMinesweeperIntentAuthorizer, and only then mutates the authoritative session. The result includes the updated game revision and changed cell snapshots.
+
+The dispatcher does not capture physical input or authenticate a caller. Those remain host responsibilities. The test suite proves authorized, denied, unsupported, out-of-bounds, and illegal actions without silently mutating the board.

@@ -243,3 +243,12 @@ GitHub Actions [Renderer Visualize Integration run 48224893477](https://github.c
 The core/GUI/UserIO workflow [48224893399](https://github.com/TrentBest/GitHackforFun/actions/runs/48224893399) passed **24/24 tests**: 16 game/session/revision, five FSM_UserIO, and three GUI.Core projection tests.
 
 This proves a source-pinned Renderer → Visualize CPU artifact path and an FSM_API-backed Renderer representation transition. It does not prove observer-distance policy integration, GPU rendering, a presented window/browser/headset surface, physical input dispatch, a complete playable 2D UI, 2D-to-3D animation, FPS traversal, CTF, host integration, or Pages deployment.
+
+
+## Evidence correction — semantic intent dispatch — 2026-12-09
+
+The FSM_UserIO path now extends beyond translating an action. MinesweeperIntentAdapter.TranslateCommand accepts the command IDs declared by GUI.Core and produces the matching SemanticIntent plus validated CellAddress. MinesweeperIntentDispatcher validates the command and board bounds, invokes the host-supplied IMinesweeperIntentAuthorizer, and only then applies the domain action to the same live MinesweeperSession. It returns an immutable dispatch result with status, changed cells, and game revision. No permissive default authorizer or physical input adapter is supplied.
+
+GitHub Actions [Core Tests run 48225785851](https://github.com/TrentBest/GitHackforFun/actions/runs/48225785851), on commit [dc6a24c](https://github.com/TrentBest/GitHackforFun/commit/dc6a24c9942c1b90ed082c3284ae8a7c066c33d2), passed **32/32 tests**: 16 game/session/revision, seven intent translation, six dispatcher/authorization, and three GUI.Core projection tests.
+
+The actual bounded command path is now: GUI.Core command ID → FSM_UserIO SemanticIntent + CellAddress → host-supplied authorizer → MinesweeperIntentDispatcher → MinesweeperGame mutation → revisioned GUI/Renderer projections. Physical keyboard/pointer/touch/voice/controller capture and identity authentication remain host-owned.

@@ -10,16 +10,16 @@ This document records what is actually connected, what the current source contra
 
 The GitHackforFun.UserIO project references the published package TheSingularityWorkshop.FSM_UserIO 0.1.0-alpha.1 and consumes its actual SemanticIntent contract.
 
-MinesweeperIntentAdapter translates the application's device-neutral actions RevealCell and ToggleFlag into application-owned semantic names. It pairs each intent with a validated CellAddress so the target cell remains structured domain data rather than being smuggled into a string or misused as a global protocol identity.
+MinesweeperIntentAdapter translates device-neutral actions and GUI.Core command IDs into application-owned semantic names. It pairs each intent with a validated CellAddress so the target cell remains structured domain data rather than being smuggled into a string or misused as a global protocol identity.
 
-The adapter deliberately does not:
+MinesweeperIntentDispatcher then validates the command and board bounds, asks the host-supplied IMinesweeperIntentAuthorizer, and only after approval applies Reveal or ToggleFlag to the same MinesweeperSession. Its immutable result reports Applied, Denied, Unsupported, or Rejected, the resulting game revision, and changed cells. There is no permissive default authorizer.
+
+The adapter and dispatcher deliberately do not:
 - subscribe to keyboard, pointer, touch, voice, or controller events;
-- infer or authenticate the source of an intent;
-- authorize the requested action;
-- dispatch a command or mutate MinesweeperGame;
+- authenticate the caller or provide a default authorization policy;
 - claim that the published Alpha 1 package contains the additional development-only FSM_UserIO contracts.
 
-The eventual host adapter will collect physical input, translate it to this request, apply host policy, and only then call the domain operation. This keeps capability, intent, authorization, and execution separate.
+The host must supply physical input capture and a real authorization implementation. This keeps capability, intent, authorization, dispatch, and domain mutation separate.
 
 ## Implemented consumer boundary: GUI.Core
 
@@ -46,7 +46,7 @@ This proves the frame-contract path and preserves session/revision provenance. T
 | Technology | Owns | GitHackforFun integration state |
 |---|---|---|
 | GitHackforFun.Core | Board rules, cell identity/state, session continuity, mutation revision | Implemented; 16 game/session/revision tests |
-| FSM_UserIO | Source-neutral semantic intent and interaction contracts | Consumer adapter implemented against published SemanticIntent Alpha 1; five adapter tests |
+| FSM_UserIO | Source-neutral semantic intent and interaction contracts | Adapter consumes published SemanticIntent Alpha 1; GUI command translation plus explicit host-authorized dispatcher; seven translation and six dispatch tests |
 | GUI.Core / GUI adapters | Neutral semantic GUI tree and platform manifestations | GUI.Core source project consumed by GitHackforFun.GUI; three projection tests; no platform renderer/host surface yet |
 | FSM_API | FSM definitions, runtime interaction, state transitions | Used through RendererComputationMachine for an FSM-backed Interactive representation; direct core-session orchestration remains unconnected |
 | FSM_Execution / FSM_COS | Runtime execution and composition | Host/composition targets; no GitHackforFun runtime assembly yet |
@@ -58,7 +58,7 @@ This proves the frame-contract path and preserves session/revision provenance. T
 
 ## Why the boundaries matter
 
-- FSM_UserIO describes semantic intent; it does not grant permission or execute game actions.
+- FSM_UserIO describes semantic intent; it does not grant permission. The application dispatcher invokes an explicit host-supplied authorizer before mutating game state.
 - GUI describes controls and semantic presentation; it should not become a second game model.
 - FSM_API should own reusable state-machine behavior, not duplicate board rules.
 - Renderer chooses observer-appropriate representations and computational work; it is not a UI framework or GPU backend.
@@ -68,7 +68,7 @@ This proves the frame-contract path and preserves session/revision provenance. T
 
 ## Next integration sequence
 
-1. Connect a real host input adapter to MinesweeperIntentAdapter and test policy-approved reveal/flag operations against the same session.
+1. Connect a real host input adapter and identity-aware authorizer to TranslateCommand/Dispatch; the current dispatcher has an interface but no host identity provider or physical input source.
 2. Integrate FSM_API into the game/session lifecycle at meaningful boundaries; do not duplicate board rules or create an FSM per cell. The published 1.x package and unpublished 2.0 development source are not interchangeable.
 3. Extend the Renderer integration from the explicit Interactive board view to observer-relative representation policy, near/distant/aggregate decisions, and 3D transforms where justified.
 4. Replace the static SVG artifact path with a real platform presentation backend only through the owning host/renderer domains. Keep the SVG path as a deterministic CPU diagnostic.
@@ -82,7 +82,7 @@ A green domain test does not prove a host integration. A GUI tree is not a rende
 
 ## Verification
 
-The FSM_UserIO and GUI.Core consumer slices are verified by [Core Tests run 48224893399](https://github.com/TrentBest/GitHackforFun/actions/runs/48224893399) on commit [b0bfab0](https://github.com/TrentBest/GitHackforFun/commit/b0bfab056ccd383fa1f9eea8184f9bc19d1848ec): **24/24 tests passed**. The run includes 16 game/session/revision tests, five FSM_UserIO adapter tests, and three GUI.Core projection tests. GUI.Core is pinned to [development commit 00dd7ab](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/00dd7ab242056d9837fc7a9658b11b3624091977).
+The FSM_UserIO and GUI.Core consumer slices are verified by [Core Tests run 48225785851](https://github.com/TrentBest/GitHackforFun/actions/runs/48225785851) on commit [dc6a24c](https://github.com/TrentBest/GitHackforFun/commit/dc6a24c9942c1b90ed082c3284ae8a7c066c33d2): **32/32 tests passed**. The run includes 16 game/session/revision tests, seven FSM_UserIO adapter/translation tests, six dispatcher/authorization tests, and three GUI.Core projection tests. GUI.Core is pinned to [development commit 00dd7ab](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/00dd7ab242056d9837fc7a9658b11b3624091977).
 
 The Renderer/Visualize source integration is verified by [Renderer Visualize Integration run 48224893477](https://github.com/TrentBest/GitHackforFun/actions/runs/48224893477): **2/2 tests passed**. Exact source pins: Renderer 8f03ae72bd0deb313fa2609cff9ff17acb6db81f; Visualize 69a75030f6bef8b08aa670fa81489840e696793f; FSM_API deda57c20bf747ea7647a6f8a4e2ad0841729c1f; ProtocolAi fe471d2fd13f43a511cad41ddb7e4a7997670fe8; MicroBundleDomain 45a355251591ad2c679cbaa019e3ad5e322f7409.
 
