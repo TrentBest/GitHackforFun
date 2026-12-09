@@ -20,6 +20,7 @@ public sealed class MinesweeperGuiProjectionTests
         Assert.AreEqual("Screen", screen.Kind);
         Assert.AreEqual(session.SessionId.ToString("D"), screen.Properties["sessionId"]);
         Assert.AreEqual("Flat2D", screen.Properties["presentation"]);
+        Assert.AreEqual(session.Game.Revision.ToString(), screen.Properties["gameRevision"]);
         Assert.AreEqual(12, board.Children.Count);
         Assert.AreEqual(MinesweeperIntentNames.RevealCell, cell.Find("cell-0-0-reveal").Properties["onClickCommand"]);
         Assert.AreEqual(MinesweeperIntentNames.ToggleFlag, cell.Find("cell-0-0-flag").Properties["onClickCommand"]);

@@ -73,6 +73,7 @@ public sealed class MinesweeperGame
     private readonly Random _random;
     private readonly bool _ensureFirstRevealSafe;
     private bool _hasRevealed;
+    private long _revision;
 
     private MinesweeperGame(BoardConfiguration configuration, int seed, bool ensureFirstRevealSafe)
     {
@@ -89,6 +90,7 @@ public sealed class MinesweeperGame
     public BoardConfiguration Configuration { get; }
     public GameStatus Status { get; private set; } = GameStatus.InProgress;
     public int FlagCount { get; private set; }
+    public long Revision => _revision;
     public int RemainingSafeCells => Configuration.Width * Configuration.Height - Configuration.MineCount - _revealedSafeCells;
 
     public static MinesweeperGame Create(BoardConfiguration configuration, int seed, bool ensureFirstRevealSafe = true)
@@ -130,6 +132,7 @@ public sealed class MinesweeperGame
             FlagCount++;
         }
 
+        _revision++;
         return true;
     }
 
@@ -150,6 +153,7 @@ public sealed class MinesweeperGame
                 RelocateFirstRevealMine(row, column);
         }
 
+        _revision++;
         var changed = new List<CellSnapshot>();
         if (_mines[row, column])
         {

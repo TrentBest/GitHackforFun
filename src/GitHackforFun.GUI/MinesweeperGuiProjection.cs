@@ -19,7 +19,8 @@ public static class MinesweeperGuiProjection
         var root = GuiBuilder.Create("Screen", "minesweeper-screen")
             .Text("The Hollow Signal — Map Room")
             .Property("sessionId", session.SessionId.ToString("D", CultureInfo.InvariantCulture))
-            .Property("presentation", session.Presentation.ToString());
+            .Property("presentation", session.Presentation.ToString())
+            .Property("gameRevision", game.Revision.ToString(CultureInfo.InvariantCulture));
 
         root.Child("Status", "game-status", status => status.Text(game.Status.ToString()));
         root.Child("Status", "remaining-safe-cells", status =>
