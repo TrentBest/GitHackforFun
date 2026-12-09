@@ -28,10 +28,10 @@ The essential continuity is one in-memory session. A dimensional shift must not 
 | Host | Intended role | Status |
 |---|---|---|
 | [AnyApp](https://github.com/TrentBest/AnyApp) | Local-first desktop hosting | Target; integration not yet verified |
-| WebApp / public Pages | Browser-hosted experience and public showcase | Target; no GitHackforFun Pages workflow currently present on development |
+| WebApp / public Pages | Browser-hosted experience and public showcase | Static Pages introduction and Observatory candidate are implemented; browser-playable host integration remains unverified |
 | MyVR | Immersive spatial presentation and interaction | Target; integration not yet verified |
 
-The game/domain model remains host-neutral. Each host provides its own lifecycle, input, and rendering adapter; no host gets a forked Minesweeper engine. CiAi is the intended governed automation path for CI and eventual Pages delivery, using its approved reusable workflow contract. No deployment is being initiated here.
+The game/domain model remains host-neutral. Each host provides its own lifecycle, input, and rendering adapter; no host gets a forked Minesweeper engine. The first Pages candidate is a static, source-linked narrative and Observatory tour: it demonstrates the verified command/visualization chain while clearly labeling browser gameplay, dimensional unfolding, FPS traversal, and multiplayer as planned. The repository workflow delegates deployment to CiAi's reusable Pages adapter pinned at `bad4febf3eb45233f8d824842b339c5c6ed1a7b2`; a deployment will be claimed only after GitHub Actions records a successful deployment and URL.
 
 ## Workshop technology boundaries
 
@@ -61,7 +61,7 @@ The repository contains:
 - Thirty-two core/GUI/UserIO MSTest methods passed in [Core Tests run 48225785851](https://github.com/TrentBest/GitHackforFun/actions/runs/48225785851): 16 game/session/revision, seven intent-adapter, six dispatcher, and three GUI projection tests. Two additional Renderer/Visualize integration tests passed in [run 48224893477](https://github.com/TrentBest/GitHackforFun/actions/runs/48224893477). The Renderer and Visualize source projects, FSM_API, ProtocolAi, and MicroBundleDomain were checked out at immutable commits for that integration run. The existing first-reveal regression test was subsequently strengthened to verify every cell's adjacency count after mine relocation. The updated suite passed 32/32 in [Core Tests run 48226726197](https://github.com/TrentBest/GitHackforFun/actions/runs/48226726197), and the Renderer/Visualize integration passed 2/2 in [run 48226726134](https://github.com/TrentBest/GitHackforFun/actions/runs/48226726134).
 - Documentation describing the target experience, reusable technology ownership, integration boundaries, and evidence limits.
 
-The legacy WPF FSM scaffolding is incomplete; several callbacks still throw NotImplementedException. No working multiplayer transport, replicated match state, or authority recovery exists. No AnyApp, WebApp, or MyVR integration is yet verified. The current development branch has no GitHackforFun Pages workflow. See [Implementation Status](docs/IMPLEMENTATION_STATUS.md) and [Workshop Integration](docs/WORKSHOP_INTEGRATION.md) for the source-backed inventory.
+The legacy WPF FSM scaffolding is incomplete; several callbacks still throw NotImplementedException. No working multiplayer transport, replicated match state, or authority recovery exists. No AnyApp, WebApp, or MyVR integration is yet verified. The development branch now contains the static Pages source, a structural/accessibility/status validator, and a CiAi-backed deployment workflow. This does not make the browser-playable game or WebApp host integration complete. See [Implementation Status](docs/IMPLEMENTATION_STATUS.md) and [Workshop Integration](docs/WORKSHOP_INTEGRATION.md) for the source-backed inventory.
 
 ## Architecture and coordination
 
@@ -79,7 +79,7 @@ GitHackforFun owns game rules and game-specific composition. StoryBuilder owns s
 
 - Work on development; master remains the published reference.
 - The extra FSM_AbstractionBuildout branch is 97 commits behind and 0 ahead of development. Its presence makes the Sith Policy workflow fail: the repository currently has three branches instead of exactly master and development. It has not been deleted; branch cleanup remains a manual owner action.
-- Do not publish packages, release, deploy Pages, delete branches, or change secrets as part of this work without explicit authorization.
+- No package publication, release, branch deletion, or secret change is authorized. The owner has explicitly authorized this GitHackforFun Pages candidate; report deployment only after the pinned CiAi workflow records a successful deployment and URL.
 - Validate behavior before promoting a capability from planned to implemented/verified.
 
 **AI elbow grease and Jazz hands.**
