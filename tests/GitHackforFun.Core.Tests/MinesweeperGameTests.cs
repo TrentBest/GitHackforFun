@@ -99,7 +99,20 @@ public class MinesweeperGameTests
         Assert.IsTrue(changed.Any(cell => cell.Row == firstCell.Row && cell.Column == firstCell.Column));
         Assert.IsFalse(game.GetCell(firstCell.Row, firstCell.Column).IsMine);
         Assert.AreEqual(CellState.Revealed, game.GetCell(firstCell.Row, firstCell.Column).State);
-        Assert.AreEqual(originalMineCount, game.GetCells().Count(cell => cell.IsMine));
+        var cells = game.GetCells();
+        Assert.AreEqual(originalMineCount, cells.Count(cell => cell.IsMine));
+        Assert.IsTrue(cells.Where(cell => cell.IsMine).All(cell => cell.AdjacentMines == 0));
+
+        foreach (var cell in cells.Where(cell => !cell.IsMine))
+        {
+            var expectedAdjacentMines = cells.Count(other =>
+                other.IsMine &&
+                Math.Abs(other.Row - cell.Row) <= 1 &&
+                Math.Abs(other.Column - cell.Column) <= 1);
+            Assert.AreEqual(expectedAdjacentMines, cell.AdjacentMines,
+                $"Incorrect count after first-reveal relocation at ({cell.Row}, {cell.Column}).");
+        }
+
         Assert.AreNotEqual(GameStatus.Lost, game.Status);
     }
 
