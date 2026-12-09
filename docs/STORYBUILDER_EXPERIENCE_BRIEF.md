@@ -104,4 +104,4 @@ StoryBuilder may present this chain as an implemented technology demonstration, 
 
 The GUI.Core projection declares Reveal and Flag command IDs. MinesweeperIntentAdapter.TranslateCommand maps those IDs to the published FSM_UserIO SemanticIntent contract plus a validated CellAddress. MinesweeperIntentDispatcher validates the command/board target, invokes the host-supplied IMinesweeperIntentAuthorizer, and applies the action to the same MinesweeperSession only after approval.
 
-This proves the semantic-command-to-domain-dispatch boundary. It does not prove a physical keyboard/pointer/touch/voice/controller adapter or identity authentication; the host must supply those. The dispatcher has no permissive default policy. The expanded Core Tests run 48225785851 passed 32/32 tests.
+This proves the semantic-command-to-domain-dispatch boundary. It does not prove a physical keyboard/pointer/touch/voice/controller adapter or identity authentication; the host must supply those. The dispatcher has no permissive default policy. The expanded Core Tests run 48226726197 passed 32/32 tests after the first-reveal adjacency regression was added to the existing test method.
