@@ -1,105 +1,101 @@
 # Workshop Integration Contract
 
-## Purpose
+> Current source-backed snapshot for `development`, updated 2026-12-09. A repository dependency or architecture diagram is not proof of a completed host integration.
 
-GitHackforFun is a consumer of the Workshop's reusable capabilities, not a replacement implementation of them. Game rules remain owned by GitHackforFun.Core. Each neighboring repository retains its own technical domain and public contract.
+## Purpose and ownership
 
-This document records what is actually connected, what the current source contracts support, and what remains a planned integration. A repository link or architecture target is not evidence of a working runtime integration.
+GitHackforFun owns Minesweeper rules, board/session state, and game-specific composition. It consumes Workshop capabilities at their published or pinned source contracts; it does not replace their responsibilities.
+
+| Capability | Owner | GitHackforFun responsibility |
+|---|---|---|
+| Game rules and session | GitHackforFun.Core | Authoritative board, state, revision, and continuity |
+| Semantic intent | FSM_UserIO | Translate GUI/game actions into source-neutral intent |
+| Authorization and dispatch | GitHackforFun host/application layer | Require host policy before mutating the session |
+| Neutral GUI model | GUI.Core | Project game state into a declarative `GuiNode` tree |
+| FSM abstractions | FSM_API | Reusable state-machine behavior; not a duplicate board engine |
+| Runtime composition | FSM_COS / FSM_Execution | Canonical composition and execution boundaries |
+| Representation and render computation | Renderer | Select representation and produce renderer-neutral frame data |
+| Visualization backends | Visualize | Consume adapted frames and produce supported artifacts |
+| Desktop host | AnyApp | Local host lifecycle, input, and presentation |
+| Browser host | WebApp | Browser/server lifecycle, HTTP boundaries, input, and web presentation |
+| Immersive host | MyVR | Headset lifecycle, spatial input, and immersive presentation |
+| Narrative and visitor journey | StoryBuilder | Story, continuity, Pages composition, and reuse explanations |
+| Governed automation | CiAi | Approved CI/deployment workflows |
+
+## Implemented domain contract
+
+Sources: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGame.cs), [MinesweeperSession.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperSession.cs).
+
+- Validated board configuration, seeded mine placement, adjacent counts, immutable cell snapshots, flag/unflag, safe first accepted reveal, flood reveal, win/loss, and mine exposure after loss.
+- First-reveal relocation preserves configured mine count and recalculates all adjacency values; mine cells report zero adjacent count.
+- `MinesweeperGame.Reset()` restores the original seeded layout, clears cell states/counters, resets the first-reveal random stream, returns the game to `InProgress`, and increments the monotonic revision once. It retains the same game object.
+- `MinesweeperSession` owns one game and stable session ID. `Flat2D`, `Spatial3D`, and `FirstPerson` are presentation selections over the same live session; they do not create new boards.
+- Revision increments once for accepted reveal/flag mutations and explicit reset. Rejected/no-op reveal/flag actions do not advance it.
 
 ## Implemented consumer boundary: FSM_UserIO
 
-The GitHackforFun.UserIO project references the published package TheSingularityWorkshop.FSM_UserIO 0.1.0-alpha.1 and consumes its actual SemanticIntent contract.
+GitHackforFun.UserIO consumes the published `TheSingularityWorkshop.FSM_UserIO 0.1.0-alpha.1` `SemanticIntent` contract.
 
-MinesweeperIntentAdapter translates device-neutral actions and GUI.Core command IDs into application-owned semantic names. It pairs each intent with a validated CellAddress so the target cell remains structured domain data rather than being smuggled into a string or misused as a global protocol identity.
+- `MinesweeperIntentAdapter` translates GUI Reveal/Flag command IDs into application-owned semantic intent names and a typed `CellAddress`.
+- `MinesweeperIntentDispatcher` validates intent and board target, invokes a host-supplied `IMinesweeperIntentAuthorizer`, and only then applies Reveal/ToggleFlag to the same live session.
+- The immutable dispatch result reports status, changed cells, and resulting game revision. There is no permissive default authorizer.
 
-MinesweeperIntentDispatcher then validates the command and board bounds, asks the host-supplied IMinesweeperIntentAuthorizer, and only after approval applies Reveal or ToggleFlag to the same MinesweeperSession. Its immutable result reports Applied, Denied, Unsupported, or Rejected, the resulting game revision, and changed cells. There is no permissive default authorizer.
-
-The adapter and dispatcher deliberately do not:
-- subscribe to keyboard, pointer, touch, voice, or controller events;
-- authenticate the caller or provide a default authorization policy;
-- claim that the published Alpha 1 package contains the additional development-only FSM_UserIO contracts.
-
-The host must supply physical input capture and a real authorization implementation. This keeps capability, intent, authorization, dispatch, and domain mutation separate.
+This does not provide physical keyboard, pointer, touch, voice, or controller capture; identity authentication; or a concrete host authorization policy. Those remain host responsibilities.
 
 ## Implemented consumer boundary: GUI.Core
 
-The GitHackforFun.GUI project references the actual GUI.Core source project from TheSingularityWorkshop.GUI. The reference is pinned in CI to development commit 00dd7ab242056d9837fc7a9658b11b3624091977; local sibling-source checkouts are supported through WorkshopSourceRoot.
+GitHackforFun.GUI consumes the actual GUI.Core source project, pinned in CI to development commit `00dd7ab242056d9837fc7a9658b11b3624091977`.
 
-MinesweeperGuiProjection builds an immutable GuiNode tree from the live MinesweeperSession:
-- screen metadata includes the stable session ID and selected presentation;
-- status nodes reflect game status, remaining safe cells, and flag count;
-- board/cell nodes use stable row/column identities and expose only state that is currently revealed;
-- Reveal and Flag controls declare the same semantic command IDs used by the FSM_UserIO adapter.
+`MinesweeperGuiProjection` builds an immutable `GuiNode` tree from the live session:
+- session ID, presentation, and game revision;
+- game status, remaining safe cells, and flag count;
+- stable row/column cell identity and visible state;
+- declarative Reveal/Flag command IDs matching the FSM_UserIO adapter.
 
-The projection does not render widgets, capture device events, dispatch commands, authorize actions, or mutate game state. Those are GUI adapter and host responsibilities. The board remains owned by GitHackforFun.Core; GUI.Core owns the neutral semantic UI tree.
+The projection does not render widgets, capture physical input, dispatch commands, authorize actions, or mutate the game. It is a neutral UI model, not a playable UI.
 
 ## Implemented consumer boundary: Renderer → Visualize
 
-MinesweeperGame now exposes a monotonic Revision. It starts at zero and advances once for each accepted flag toggle or reveal command; rejected/no-op actions do not advance it. This gives presentation consumers a reliable source revision without deriving one from a hash or inventing a timestamp.
+GitHackforFun.Visualization uses `RendererComputationMachine` with an FSM_API-backed context to select Interactive representation. It builds a `RenderFrame` with stable cell entity IDs, session ID, and exact game revision, then passes it through the existing Renderer `RendererFrameAdapter.AdaptWithProvenance` into Visualize's resource catalog and `SvgVisualizerBackend`.
 
-GitHackforFun.Visualization builds one RenderDrawCommand per board cell and a RenderFrame carrying the session ID and exact game revision. It uses RendererComputationMachine with an FSM_API-backed RendererComputationContext to select Interactive representation for the current board view. The frame then passes through the existing TheSingularityWorkshop.Renderer.VisualizeAdapter RendererFrameAdapter.AdaptWithProvenance method. A matching VisualizerResourceCatalog supplies shared geometry and state-specific materials to Visualize's SvgVisualizerBackend.
+This is a verified frame-contract and provenance path. The result is a deterministic CPU-side SVG artifact and reports `WasPresented=false` with no GPU execution time. It is not a GPU render or a presented window/browser/headset frame. Observer-distance/adaptive representation policy and live presentation remain unintegrated.
 
-This proves the frame-contract path and preserves session/revision provenance. The backend is explicitly static SVG/CPU: the result reports WasPresented=false and no GPU execution time. It is a useful Observatory artifact, not a live UI surface, GPU render, or proof of a browser/desktop/VR host. The current board view selects Interactive explicitly; observer-distance and adaptive-detail policy remain a follow-on integration.
+## Runtime and host maturity
 
-## Ownership and integration matrix
+- **FSM_API:** used through RendererComputationMachine for the verified Interactive representation transition. Direct FSM orchestration of the GitHackforFun game/session lifecycle is not yet connected.
+- **FSM_COS / FSM_Execution:** remain composition/execution targets. GitHackforFun does not yet produce and advance a canonical RuntimeAssembly.
+- **AnyApp:** intended local-first desktop host; no GitHackforFun adapter or smoke test is verified.
+- **WebApp:** the current development repository contains a .NET 10 ASP.NET Core Razor Components host and real-host HTTP integration tests (health, Development/Testing-only echo/cookie probes, Production route isolation, and FSM_REST transport). Its local Moniker/landing simulation remains transitional, using page/actor FSMs and a private heartbeat. The typed FSM_COS `RuntimeAssembly` handoff to a canonical execution owner is not yet established. GitHackforFun has no WebApp adapter. Do not embed another private heartbeat or claim the static GitHub Pages site is the WebApp host.
+- **MyVR:** intended immersive host; no GitHackforFun adapter or headset smoke test is verified.
+- **StoryBuilder:** owns narrative, continuity, visitor journey, and Pages composition. GitHackforFun owns game and integration implementation. Coordination remains in [StoryBuilder issue #36](https://github.com/TrentBest/StoryBuilder/issues/36); no approval is implied.
+- **CiAi:** GitHackforFun's Pages workflow delegates to CiAi's reusable deployment workflow pinned at `bad4febf3eb45233f8d824842b339c5c6ed1a7b2`. The deployment uses `actions/deploy-pages` pinned at `d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e`. Checkout and Pages artifact actions are pinned in the caller workflow.
 
-| Technology | Owns | GitHackforFun integration state |
-|---|---|---|
-| GitHackforFun.Core | Board rules, cell identity/state, session continuity, mutation revision | Implemented; 16 game/session/revision tests |
-| FSM_UserIO | Source-neutral semantic intent and interaction contracts | Adapter consumes published SemanticIntent Alpha 1; GUI command translation plus explicit host-authorized dispatcher; seven translation and six dispatch tests |
-| GUI.Core / GUI adapters | Neutral semantic GUI tree and platform manifestations | GUI.Core source project consumed by GitHackforFun.GUI; three projection tests; no platform renderer/host surface yet |
-| FSM_API | FSM definitions, runtime interaction, state transitions | Used through RendererComputationMachine for an FSM-backed Interactive representation; direct core-session orchestration remains unconnected |
-| FSM_Execution / FSM_COS | Runtime execution and composition | Host/composition targets; no GitHackforFun runtime assembly yet |
-| Renderer | Observer-relative representation and computational-detail policy; renderer-neutral frame | GitHackforFun.Visualization consumes RenderView, RenderDrawCommand, RenderFrame, and RendererComputationMachine; observer-distance policy is not yet integrated |
-| Visualize | Visualizer frames and backend-specific visual artifacts; direct SVG backend is CPU/static and not a presented surface | Existing RendererFrameAdapter, VisualizerResourceCatalog, and SvgVisualizerBackend are consumed; two integration tests pass; no GPU/presented surface |
-| StoryBuilder | Narrative, continuity, visitor journey, Pages composition | Issue #36 is the cross-repository handoff |
-| AnyApp / WebApp / MyVR | Host lifecycle and platform-specific presentation/input | Intended hosts; no GitHackforFun host adapter is verified |
-| CiAi | Governed CI and deployment workflow | Core/adapter test workflow is local to this repository; Pages integration not yet installed |
+## Pages deployment
 
-## Why the boundaries matter
+The live site at [trentbest.github.io/GitHackforFun](https://trentbest.github.io/GitHackforFun/) is a static cinematic introduction and source-linked Observatory. It has a visual trace of the implemented command/visualization chain, not live telemetry. It is not a playable browser game, a running WebApp host, or proof of a GPU/presented frame.
 
-- FSM_UserIO describes semantic intent; it does not grant permission. The application dispatcher invokes an explicit host-supplied authorizer before mutating game state.
-- GUI describes controls and semantic presentation; it should not become a second game model.
-- FSM_API should own reusable state-machine behavior, not duplicate board rules.
-- Renderer chooses observer-appropriate representations and computational work; it is not a UI framework or GPU backend.
-- Visualize manifests suitable scene/frame data; its static SVG backend is a CPU artifact path and explicitly does not claim presentation or GPU execution.
-- StoryBuilder coordinates the story and visitor journey; it does not implement game rules or host adapters.
-- Hosts own physical input, application policy, lifecycle, and actual presentation surfaces.
+The first deployment completed successfully in [GitHackforFun Pages run 48246852755](https://github.com/TrentBest/GitHackforFun/actions/runs/48246852755), for candidate SHA `88c03618fd4e8c5c2a26b4420ce635f18eaa328f`. The site build validates the source and uploads the exact Pages artifact; the deployment job alone receives Pages write/OIDC permissions. The workflow is scoped to `development`.
 
-## Next integration sequence
+## Verification evidence
 
-1. Connect a real host input adapter and identity-aware authorizer to TranslateCommand/Dispatch; the current dispatcher has an interface but no host identity provider or physical input source.
-2. Integrate FSM_API into the game/session lifecycle at meaningful boundaries; do not duplicate board rules or create an FSM per cell. The published 1.x package and unpublished 2.0 development source are not interchangeable.
-3. Extend the Renderer integration from the explicit Interactive board view to observer-relative representation policy, near/distant/aggregate decisions, and 3D transforms where justified.
-4. Replace the static SVG artifact path with a real platform presentation backend only through the owning host/renderer domains. Keep the SVG path as a deterministic CPU diagnostic.
-5. Prove the complete 2D vertical slice with a real GUI host before animating the 2D-to-3D transition. Keep interpolation, camera/pivot, reduced-motion, and input gating in the presentation/host layer.
-6. Add AnyApp, WebApp, and MyVR adapters one at a time, with host-specific smoke tests.
-7. Coordinate the evidence-backed story stations and Pages source with StoryBuilder; use CiAi's approved pinned deployment contract only after the experience is ready and a human explicitly dispatches it.
+- [Core Tests run 48252302823](https://github.com/TrentBest/GitHackforFun/actions/runs/48252302823): **33/33 passed** on candidate `40036f79205c6fa00da433853e54d14dbb4c9cce`. Includes domain/reset, session continuity, revision, FSM_UserIO translation/dispatch, and GUI.Core projection tests.
+- [Renderer / Visualize run 48252302797](https://github.com/TrentBest/GitHackforFun/actions/runs/48252302797): **2/2 passed** on the same candidate.
+- [Pages run 48246852755](https://github.com/TrentBest/GitHackforFun/actions/runs/48246852755): validation, artifact upload, and CiAi deployment succeeded.
+- [Sith Policy run 48252302812](https://github.com/TrentBest/GitHackforFun/actions/runs/48252302812): failed because the repository has three branches instead of exactly `development` and `master`. `FSM_AbstractionBuildout` is 143 commits behind and 0 ahead; no branch was deleted.
+
+## SimpleDemos domain comparison
+
+The SimpleDemos Minesweeper domain and draft WPF proposal were reviewed. It has useful ideas such as stable value-type cell identity and reset to the original layout, but it is a separate game engine and does not carry GitHackforFun's session/revision, FSM_UserIO dispatch, GUI.Core, and Renderer/Visualize integration. The reset capability was implemented directly in GitHackforFun.Core to preserve one authoritative game domain. No source was moved, no PR was merged, and no files were deleted. See [GitHackforFun issue #5](https://github.com/TrentBest/GitHackforFun/issues/5) for the assessment.
+
+## Next integration gates
+
+1. Agree and verify the canonical WebApp execution-owner / RuntimeAssembly boundary before adding a GitHackforFun browser adapter. Do not create a parallel heartbeat or duplicate game rules in JavaScript.
+2. Build a real accessible 2D presentation against the existing session, GUI tree, semantic command, authorization, and dispatch contracts.
+3. Extend Renderer/Visualize toward a real host presentation surface through the owning host/rendering domains.
+4. Implement the 2D-to-3D transition as a presentation transform over the same session and cell identities, with reduced-motion and input-gating behavior.
+5. Add first-person traversal and single-player objectives before any multiplayer work.
+6. Add Beacon Run only after transport, team membership, authority, synchronization, reconnect, and recovery are implemented and tested.
 
 ## Evidence rules
 
-A green domain test does not prove a host integration. A GUI tree is not a rendered interface. A CPU SVG artifact does not prove a presented surface or GPU renderer. A static Pages site does not prove a live game. Multiplayer, CTF, FPS traversal, dimensional animation, and host integration remain unverified until their corresponding behavior and tests exist.
-
-## Verification
-
-The FSM_UserIO and GUI.Core consumer slices are verified by [Core Tests run 48225785851](https://github.com/TrentBest/GitHackforFun/actions/runs/48225785851) on commit [dc6a24c](https://github.com/TrentBest/GitHackforFun/commit/dc6a24c9942c1b90ed082c3284ae8a7c066c33d2): **32/32 tests passed**. The run includes 16 game/session/revision tests, seven FSM_UserIO adapter/translation tests, six dispatcher/authorization tests, and three GUI.Core projection tests. GUI.Core is pinned to [development commit 00dd7ab](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/00dd7ab242056d9837fc7a9658b11b3624091977).
-
-The Renderer/Visualize source integration is verified by [Renderer Visualize Integration run 48224893477](https://github.com/TrentBest/GitHackforFun/actions/runs/48224893477): **2/2 tests passed**. Exact source pins: Renderer 8f03ae72bd0deb313fa2609cff9ff17acb6db81f; Visualize 69a75030f6bef8b08aa670fa81489840e696793f; FSM_API deda57c20bf747ea7647a6f8a4e2ad0841729c1f; ProtocolAi fe471d2fd13f43a511cad41ddb7e4a7997670fe8; MicroBundleDomain 45a355251591ad2c679cbaa019e3ad5e322f7409.
-
-The integration selects Interactive through RendererComputationMachine, preserves source ID/revision through RendererFrameAdapter, and creates a CPU SVG with SvgVisualizerBackend. The backend reports WasPresented=false and no GPU execution time; a real host renderer/presentation surface is still unconnected.
-
-
-## CiAi Pages deployment boundary — 2026-12-09
-
-GitHackforFun now owns a static Pages source under `site/` and a structural/status validator at `tools/validate_pages.py`. The page is a source-linked narrative and Observatory introduction, not a playable browser host and not a live telemetry dashboard.
-
-The repository Pages workflow validates the site and uploads the exact `github-pages` artifact. It delegates the deployment job to CiAi's reusable workflow at immutable commit `bad4febf3eb45233f8d824842b339c5c6ed1a7b2`; that workflow invokes `actions/deploy-pages` at `d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e`. The caller pins `actions/checkout` at `11d5960a326750d5838078e36cf38b85af677262` and `actions/upload-pages-artifact` at `5f327015a708106f6f1b7c9a633901af30fe80cb`. Only the reusable deployment job receives Pages write and OIDC permissions; the build job is read-only. Push publication is limited to the development branch and site-related changes, and manual dispatch rejects refs other than development.
-
-This is direct reuse of CiAi's pinned Pages deployment adapter. CiAi's Pages publication-plan/workflow generator remains a pure declaration/generation layer; it does not itself execute GitHub deployment. The reusable workflow is the provider-side deployment boundary. The first deployment is verified by [GitHackforFun Pages run 48246852755](https://github.com/TrentBest/GitHackforFun/actions/runs/48246852755), which completed successfully for candidate SHA `88c03618fd4e8c5c2a26b4420ce635f18eaa328f`. The deployment job reported `https://trentbest.github.io/GitHackforFun/`. A green site build alone is not a deployment claim; the successful reusable deployment job is the evidence.
-
-The Pages experience deliberately distinguishes the implemented command/observability path from the missing browser host: GUI.Core command declaration → FSM_UserIO semantic intent → host-supplied authorization → GitHackforFun dispatcher → same live Minesweeper session/revision → Renderer frame → Visualize CPU SVG artifact. Physical browser input, a live presentation surface, 2D-to-3D animation, FPS traversal, and multiplayer remain future integration work.
-
-
-## Domain reset continuity — 2026-12-09
-
-`MinesweeperGame.Reset()` restores the initial seeded mine layout and resets the game's mutable board state while retaining the same game instance. It reinitializes the first-reveal random stream so the safe-opening relocation is repeatable after reset. The explicit reset advances the monotonic revision once, allowing downstream GUI/Renderer projections to observe the reset as a new domain state. The regression is included in [Core Tests run 48251250761](https://github.com/TrentBest/GitHackforFun/actions/runs/48251250761), which passed 33/33; Renderer/Visualize integration passed 2/2 in [run 48251248810](https://github.com/TrentBest/GitHackforFun/actions/runs/48251248810), on the same candidate SHA.
+A green domain test does not prove a host integration. A `GuiNode` tree is not a rendered interface. A CPU SVG artifact is not a presented frame. A static Pages deployment is not a live WebApp game. Planned capabilities remain planned until their behavior and host-specific tests exist.
