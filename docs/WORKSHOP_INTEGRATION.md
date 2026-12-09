@@ -33,17 +33,25 @@ MinesweeperGuiProjection builds an immutable GuiNode tree from the live Mineswee
 
 The projection does not render widgets, capture device events, dispatch commands, authorize actions, or mutate game state. Those are GUI adapter and host responsibilities. The board remains owned by GitHackforFun.Core; GUI.Core owns the neutral semantic UI tree.
 
+## Implemented consumer boundary: Renderer → Visualize
+
+MinesweeperGame now exposes a monotonic Revision. It starts at zero and advances once for each accepted flag toggle or reveal command; rejected/no-op actions do not advance it. This gives presentation consumers a reliable source revision without deriving one from a hash or inventing a timestamp.
+
+GitHackforFun.Visualization builds one RenderDrawCommand per board cell and a RenderFrame carrying the session ID and exact game revision. It uses RendererComputationMachine with an FSM_API-backed RendererComputationContext to select Interactive representation for the current board view. The frame then passes through the existing TheSingularityWorkshop.Renderer.VisualizeAdapter RendererFrameAdapter.AdaptWithProvenance method. A matching VisualizerResourceCatalog supplies shared geometry and state-specific materials to Visualize's SvgVisualizerBackend.
+
+This proves the frame-contract path and preserves session/revision provenance. The backend is explicitly static SVG/CPU: the result reports WasPresented=false and no GPU execution time. It is a useful Observatory artifact, not a live UI surface, GPU render, or proof of a browser/desktop/VR host. The current board view selects Interactive explicitly; observer-distance and adaptive-detail policy remain a follow-on integration.
+
 ## Ownership and integration matrix
 
 | Technology | Owns | GitHackforFun integration state |
 |---|---|---|
-| GitHackforFun.Core | Board rules, cell identity/state, session continuity | Implemented; 15 game/session tests |
+| GitHackforFun.Core | Board rules, cell identity/state, session continuity, mutation revision | Implemented; 16 game/session/revision tests |
 | FSM_UserIO | Source-neutral semantic intent and interaction contracts | Consumer adapter implemented against published SemanticIntent Alpha 1; five adapter tests |
 | GUI.Core / GUI adapters | Neutral semantic GUI tree and platform manifestations | GUI.Core source project consumed by GitHackforFun.GUI; three projection tests; no platform renderer/host surface yet |
-| FSM_API | FSM definitions, runtime interaction, state transitions | Target for session/flow orchestration; not yet connected to the new core session |
+| FSM_API | FSM definitions, runtime interaction, state transitions | Used through RendererComputationMachine for an FSM-backed Interactive representation; direct core-session orchestration remains unconnected |
 | FSM_Execution / FSM_COS | Runtime execution and composition | Host/composition targets; no GitHackforFun runtime assembly yet |
-| Renderer | Observer-relative representation and computational-detail policy; renderer-neutral frame | Not yet referenced by GitHackforFun; its current source requires FSM_API, ProtocolAi, and MicroBundleDomain dependency contracts in repository-source mode |
-| Visualize | Visualizer frames and backend-specific visual artifacts; direct SVG backend is CPU/static and not a presented surface | Not yet referenced by GitHackforFun; its existing Renderer adapter is a useful source-backed integration pattern |
+| Renderer | Observer-relative representation and computational-detail policy; renderer-neutral frame | GitHackforFun.Visualization consumes RenderView, RenderDrawCommand, RenderFrame, and RendererComputationMachine; observer-distance policy is not yet integrated |
+| Visualize | Visualizer frames and backend-specific visual artifacts; direct SVG backend is CPU/static and not a presented surface | Existing RendererFrameAdapter, VisualizerResourceCatalog, and SvgVisualizerBackend are consumed; two integration tests pass; no GPU/presented surface |
 | StoryBuilder | Narrative, continuity, visitor journey, Pages composition | Issue #36 is the cross-repository handoff |
 | AnyApp / WebApp / MyVR | Host lifecycle and platform-specific presentation/input | Intended hosts; no GitHackforFun host adapter is verified |
 | CiAi | Governed CI and deployment workflow | Core/adapter test workflow is local to this repository; Pages integration not yet installed |
@@ -61,11 +69,12 @@ The projection does not render widgets, capture device events, dispatch commands
 ## Next integration sequence
 
 1. Connect a real host input adapter to MinesweeperIntentAdapter and test policy-approved reveal/flag operations against the same session.
-2. Integrate FSM_API against a pinned, verified development-source revision and its own dependency contracts. The published 1.x package and the unpublished 2.0 development surface are not interchangeable.
-3. Add a presentation adapter that consumes Renderer representation/frame output and Visualize scene/frame snapshots. Use the existing Visualize RendererAdapter as the contract reference; do not create a parallel renderer or general-purpose SVG backend in GitHackforFun.
-4. Prove the complete 2D vertical slice with a real GUI host before animating the 2D-to-3D transition. Keep interpolation, camera/pivot, reduced-motion, and input gating in the presentation/host layer.
-5. Add AnyApp, WebApp, and MyVR adapters one at a time, with host-specific smoke tests.
-6. Coordinate the evidence-backed story stations and Pages source with StoryBuilder; use CiAi's approved pinned deployment contract only after the experience is ready and a human explicitly dispatches it.
+2. Integrate FSM_API into the game/session lifecycle at meaningful boundaries; do not duplicate board rules or create an FSM per cell. The published 1.x package and unpublished 2.0 development source are not interchangeable.
+3. Extend the Renderer integration from the explicit Interactive board view to observer-relative representation policy, near/distant/aggregate decisions, and 3D transforms where justified.
+4. Replace the static SVG artifact path with a real platform presentation backend only through the owning host/renderer domains. Keep the SVG path as a deterministic CPU diagnostic.
+5. Prove the complete 2D vertical slice with a real GUI host before animating the 2D-to-3D transition. Keep interpolation, camera/pivot, reduced-motion, and input gating in the presentation/host layer.
+6. Add AnyApp, WebApp, and MyVR adapters one at a time, with host-specific smoke tests.
+7. Coordinate the evidence-backed story stations and Pages source with StoryBuilder; use CiAi's approved pinned deployment contract only after the experience is ready and a human explicitly dispatches it.
 
 ## Evidence rules
 
@@ -73,6 +82,8 @@ A green domain test does not prove a host integration. A GUI tree is not a rende
 
 ## Verification
 
-The FSM_UserIO and GUI.Core consumer slices are verified by [Core Tests run 48223426880](https://github.com/TrentBest/GitHackforFun/actions/runs/48223426880) on development commit [67bfe6f](https://github.com/TrentBest/GitHackforFun/commit/67bfe6fb874a92316592e854ce4b9650a9de14ac): **23/23 tests passed**.
+The FSM_UserIO and GUI.Core consumer slices are verified by [Core Tests run 48224893399](https://github.com/TrentBest/GitHackforFun/actions/runs/48224893399) on commit [b0bfab0](https://github.com/TrentBest/GitHackforFun/commit/b0bfab056ccd383fa1f9eea8184f9bc19d1848ec): **24/24 tests passed**. The run includes 16 game/session/revision tests, five FSM_UserIO adapter tests, and three GUI.Core projection tests. GUI.Core is pinned to [development commit 00dd7ab](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/00dd7ab242056d9837fc7a9658b11b3624091977).
 
-The run checked out [TheSingularityWorkshop.GUI development commit 00dd7ab](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/00dd7ab242056d9837fc7a9658b11b3624091977) as a pinned source dependency, built GUI.Core and GitHackforFun.GUI, and passed all three GUI projection tests. The neutral GUI tree remains a model; a platform renderer and live host surface are not yet connected.
+The Renderer/Visualize source integration is verified by [Renderer Visualize Integration run 48224893477](https://github.com/TrentBest/GitHackforFun/actions/runs/48224893477): **2/2 tests passed**. Exact source pins: Renderer 8f03ae72bd0deb313fa2609cff9ff17acb6db81f; Visualize 69a75030f6bef8b08aa670fa81489840e696793f; FSM_API deda57c20bf747ea7647a6f8a4e2ad0841729c1f; ProtocolAi fe471d2fd13f43a511cad41ddb7e4a7997670fe8; MicroBundleDomain 45a355251591ad2c679cbaa019e3ad5e322f7409.
+
+The integration selects Interactive through RendererComputationMachine, preserves source ID/revision through RendererFrameAdapter, and creates a CPU SVG with SvgVisualizerBackend. The backend reports WasPresented=false and no GPU execution time; a real host renderer/presentation surface is still unconnected.

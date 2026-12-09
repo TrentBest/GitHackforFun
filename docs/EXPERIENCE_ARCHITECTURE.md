@@ -10,11 +10,11 @@ The first proof is a complete 2D Minesweeper game. The signature reveal maps tha
 
 | Stage | Player experience | Domain behavior | Status |
 |---|---|---|---|
-| 2D survey | Familiar Minesweeper board | Seeded board, reveal, flag, adjacency, win/loss | Core rules authored; tests not executed; playable UI not verified |
+| 2D survey | Familiar Minesweeper board | Seeded board, reveal, flag, adjacency, win/loss | Core/session rules and neutral GUI projection verified; playable UI not verified |
 | Dimensional shift | Board unfolds into 3D | Same cell IDs, hazards, reveals, and flags | Planned |
 | Mine traversal | FPS exploration | Spatial movement, cell interaction, hazard/objective rules | Planned |
 | Beacon Run | Team capture-the-flag | Team/session state, flags, scoring, synchronized commands | Planned; networking not implemented |
-| Technology observatory | Inspect composition | Live state/event projection and source-linked ownership map | Planned |
+| Technology observatory | Inspect composition | Live state/event projection and source-linked ownership map | Partial: GUI.Core tree and Renderer → Visualize CPU SVG artifact verified; no live presentation surface |
 
 ## Domain boundaries
 
@@ -127,3 +127,12 @@ The host repositories are real, but their current evidence must not be overstate
 - **MyVR** has a portable core and an Android/OpenXR frame-and-stereo-view milestone. Its README explicitly says this is not yet a rendered VR Experience: no primary-stereo swapchain/projection-layer scene rendering, live controller/hand input, canonical Experience resolver, or Moniker-to-Workshop transition is implemented. The Pages preview is an authored browser orientation, not a headset session.
 
 Consequently, the GitHackforFun integration should be staged against each host's real boundary and current maturity. AnyApp, WebApp, and MyVR are not interchangeable render targets; each has a distinct host contract. Keep the shared game domain independent and add one adapter at a time with host-specific smoke-test evidence.
+
+
+## Verified frame and provenance path — 2026-12-09
+
+Each accepted game mutation advances MinesweeperGame.Revision exactly once; rejected/no-op actions leave it unchanged. The GUI projection carries this revision with the stable session ID.
+
+For the first visualization proof, RendererComputationMachine uses an FSM_API-backed Renderer context to select Interactive representation for the board view. GitHackforFun.Visualization then creates a RenderFrame carrying the session ID and game revision. The existing RendererFrameAdapter maps it to a VisualizerFrame while retaining source provenance, and Visualize's SvgVisualizerBackend produces a deterministic CPU SVG artifact from the registered logical geometry/material resources.
+
+This is a contract and data-flow proof, not a finished renderer: the SVG backend reports WasPresented=false and no GPU execution time. Observer-distance policy, adaptive representations, GPU/window/browser/headset presentation, and host input remain future integration work. The pinned source revisions and test evidence are recorded in [Workshop Integration](WORKSHOP_INTEGRATION.md).

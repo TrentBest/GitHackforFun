@@ -56,7 +56,9 @@ The repository contains:
 - A platform-neutral GitHackforFun.Core Minesweeper rules project with seeded generation, adjacency, flagging, reveal/flood reveal, a safe first accepted reveal that preserves mine count, win/loss behavior, and a MinesweeperSession that keeps one live game instance while switching between flat 2D, spatial 3D, and first-person presentation modes.
 - A GitHackforFun.UserIO adapter that consumes the published FSM_UserIO Alpha 1 SemanticIntent contract and maps reveal/flag intent to a validated board-cell address. Host input capture, authorization, and dispatch remain separate.
 - A GitHackforFun.GUI projection that uses the pinned GUI.Core source contract to produce a neutral GuiNode tree for session metadata, board cells, status, and declarative Reveal/Flag commands. It does not render widgets or dispatch commands.
-- Twenty-three MSTest methods are verified: fifteen core rules/session tests, five FSM_UserIO adapter tests, and three GUI.Core projection tests. GitHub Actions run 48223426880 passed all 23 tests with GUI.Core checked out at pinned development commit 00dd7ab242056d9837fc7a9658b11b3624091977.
+- A GitHackforFun.Visualization adapter that uses RendererComputationMachine (FSM_API-backed) to select the interactive representation, creates a provenance-bearing RenderFrame, and hands it to Visualize through the existing RendererFrameAdapter and SvgVisualizerBackend. The result is a CPU-side SVG artifact, not a GPU or presented frame.
+- The game exposes a monotonic revision that advances only for accepted flag/reveal mutations; GUI and Renderer projections carry the current revision.
+- Twenty-four core/GUI/UserIO MSTest methods passed in [Core Tests run 48224893399](https://github.com/TrentBest/GitHackforFun/actions/runs/48224893399). Two additional Renderer/Visualize integration tests passed in [run 48224893477](https://github.com/TrentBest/GitHackforFun/actions/runs/48224893477). The Renderer and Visualize source projects, FSM_API, ProtocolAi, and MicroBundleDomain were checked out at immutable commits for the integration run.
 - Documentation describing the target experience, reusable technology ownership, integration boundaries, and evidence limits.
 
 The legacy WPF FSM scaffolding is incomplete; several callbacks still throw NotImplementedException. No working multiplayer transport, replicated match state, or authority recovery exists. No AnyApp, WebApp, or MyVR integration is yet verified. The current development branch has no GitHackforFun Pages workflow. See [Implementation Status](docs/IMPLEMENTATION_STATUS.md) and [Workshop Integration](docs/WORKSHOP_INTEGRATION.md) for the source-backed inventory.
@@ -67,6 +69,7 @@ The legacy WPF FSM scaffolding is incomplete; several callbacks still throw NotI
 - [Experience Architecture](docs/EXPERIENCE_ARCHITECTURE.md)
 - [Implementation Status](docs/IMPLEMENTATION_STATUS.md)
 - [Workshop Integration Contract](docs/WORKSHOP_INTEGRATION.md)
+- [Renderer / Visualize integration workflow](https://github.com/TrentBest/GitHackforFun/actions/workflows/renderer-visualize-tests.yml)
 - [StoryBuilder Experience Brief](docs/STORYBUILDER_EXPERIENCE_BRIEF.md)
 - [StoryBuilder coordination issue #36](https://github.com/TrentBest/StoryBuilder/issues/36)
 

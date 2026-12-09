@@ -225,3 +225,21 @@ MinesweeperGuiProjection projects the live session ID, presentation mode, game s
 GitHub Actions [Core Tests run 48223426880](https://github.com/TrentBest/GitHackforFun/actions/runs/48223426880), on development commit [67bfe6f](https://github.com/TrentBest/GitHackforFun/commit/67bfe6fb874a92316592e854ce4b9650a9de14ac), built GitHackforFun.Core, GitHackforFun.UserIO, GUI.Core, GitHackforFun.GUI, and the tests, then passed **23/23 tests**. The 23 tests comprise 12 game-rule, 3 session-continuity, 5 FSM_UserIO adapter, and 3 GUI projection tests.
 
 FSM_API orchestration, Renderer/Visualize presentation, a real platform GUI renderer/host, physical input dispatch, playable 2D game UI, 2D-to-3D animation, FPS traversal, CTF, host adapters, and Pages remain unverified/planned. The GUI tree is a neutral model, not a rendered game.
+
+
+## Evidence correction — Renderer / Visualize integration — 2026-12-09
+
+MinesweeperGame now exposes a monotonic Revision. It begins at zero, increments once for each accepted flag toggle or reveal, and remains unchanged for rejected/no-op actions. This provides an exact source revision for projections and renderer frames.
+
+GitHackforFun.Visualization consumes the current Renderer and Visualize source contracts. It uses RendererComputationMachine with an FSM_API-backed context to select Interactive representation for the board view, builds a RenderFrame with the Minesweeper session ID and game revision, adapts it through the existing RendererFrameAdapter.AdaptWithProvenance, registers matching logical geometry/material resources, and invokes Visualize's SvgVisualizerBackend.
+
+GitHub Actions [Renderer Visualize Integration run 48224893477](https://github.com/TrentBest/GitHackforFun/actions/runs/48224893477) passed **2/2 tests**. It checked out immutable source revisions:
+- Renderer: 8f03ae72bd0deb313fa2609cff9ff17acb6db81f
+- Visualize: 69a75030f6bef8b08aa670fa81489840e696793f
+- FSM_API: deda57c20bf747ea7647a6f8a4e2ad0841729c1f
+- ProtocolAi: fe471d2fd13f43a511cad41ddb7e4a7997670fe8
+- MicroBundleDomain: 45a355251591ad2c679cbaa019e3ad5e322f7409
+
+The core/GUI/UserIO workflow [48224893399](https://github.com/TrentBest/GitHackforFun/actions/runs/48224893399) passed **24/24 tests**: 16 game/session/revision, five FSM_UserIO, and three GUI.Core projection tests.
+
+This proves a source-pinned Renderer → Visualize CPU artifact path and an FSM_API-backed Renderer representation transition. It does not prove observer-distance policy integration, GPU rendering, a presented window/browser/headset surface, physical input dispatch, a complete playable 2D UI, 2D-to-3D animation, FPS traversal, CTF, host integration, or Pages deployment.

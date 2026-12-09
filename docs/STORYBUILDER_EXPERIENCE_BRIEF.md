@@ -84,3 +84,17 @@ CiAi should own governed Pages workflow. Before implementation, inspect the appr
 ## Boundaries
 
 No package publishing, release, Pages deployment, branch deletion, secret changes, or unapproved workflow bypass. StoryBuilder coordinates story and Pages composition; domain and host implementation remain in their owning repositories.
+
+
+## Verified Observatory path — 2026-12-09
+
+The current implementation can demonstrate a real, bounded pipeline:
+
+1. GitHackforFun.Core owns Minesweeper state and increments a monotonic game revision for accepted reveal/flag mutations.
+2. GitHackforFun.GUI projects the live session into GUI.Core's immutable GuiNode tree. Reveal/Flag command IDs match the application-owned FSM_UserIO semantic names.
+3. GitHackforFun.UserIO translates a device-neutral RevealCell or ToggleFlag action into SemanticIntent plus a validated CellAddress. Physical device capture, authorization, and dispatch are not connected yet.
+4. RendererComputationMachine uses FSM_API-backed state transitions to select Interactive representation for the board view.
+5. GitHackforFun.Visualization creates a provenance-bearing RenderFrame and passes it through Visualize's existing RendererFrameAdapter to SvgVisualizerBackend.
+6. Visualize emits a deterministic CPU-side SVG artifact. The backend explicitly reports WasPresented=false and no GPU execution time.
+
+StoryBuilder may present this chain as an implemented technology demonstration, with a clear gap marker before physical host input/dispatch and after the SVG artifact where a real presentation backend should eventually appear. Do not depict this as a live game surface or GPU render. The Renderer/Visualize integration test run 48224893477 passed 2/2; the Core/GUI/UserIO run 48224893399 passed 24/24.
