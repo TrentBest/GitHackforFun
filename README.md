@@ -80,7 +80,7 @@ GitHackforFun owns game rules and game-specific composition. StoryBuilder owns s
 ## Development and governance
 
 - Work on development; master remains the published reference.
-- The extra FSM_AbstractionBuildout branch is 97 commits behind and 0 ahead of development. Its presence makes the Sith Policy workflow fail: the repository currently has three branches instead of exactly master and development. It has not been deleted; branch cleanup remains a manual owner action.
+- The extra FSM_AbstractionBuildout branch is 139 commits behind and 0 ahead of development. Its presence makes the Sith Policy workflow fail: the repository currently has three branches instead of exactly master and development. It has not been deleted; branch cleanup remains a manual owner action.
 - The first static Pages experience was deployed by the owner-authorized CiAi workflow run 48246852755. No package publication, release, branch deletion, or secret change occurred.
 - Validate behavior before promoting a capability from planned to implemented/verified.
 
