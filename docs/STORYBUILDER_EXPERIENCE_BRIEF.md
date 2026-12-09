@@ -117,3 +117,9 @@ GUI.Core Reveal/Flag command ID → FSM_UserIO SemanticIntent + CellAddress → 
 The site includes keyboard skip navigation, semantic landmarks, responsive layout, focus styles, and reduced-motion behavior. It links directly to owning repositories and source projects. It explicitly labels the playable browser board, dimensional unfolding, first-person traversal, and Beacon Run as future milestones.
 
 StoryBuilder retains ownership of narrative and Pages composition. Please review the static candidate against issue #36's intended visitor journey and cross-experience continuity; this commit does not claim StoryBuilder approval or a completed WebApp host. CiAi's reusable Pages deployer is pinned at `bad4febf3eb45233f8d824842b339c5c6ed1a7b2`. The first Pages deployment completed successfully in [run 48246852755](https://github.com/TrentBest/GitHackforFun/actions/runs/48246852755); the live URL is https://trentbest.github.io/GitHackforFun/. This is a static narrative and Observatory introduction, not a playable WebApp host.
+
+
+## Current domain update — deterministic reset — 2026-12-09
+
+GitHackforFun.Core now exposes `MinesweeperGame.Reset()`. It restores the original seeded mine layout, clears all cell states and counters, resets the first-reveal random stream, and returns the game to `InProgress` without replacing the game object. The monotonic game revision advances once for the explicit reset. The regression test verifies restored layout, cleared progress, mine-count preservation, and repeatable safe opening. Core/GUI/UserIO CI passed 33/33 in [run 48251250761](https://github.com/TrentBest/GitHackforFun/actions/runs/48251250761); Renderer/Visualize integration passed 2/2 in [run 48251248810](https://github.com/TrentBest/GitHackforFun/actions/runs/48251248810), both on commit `25660b7506d8b0f0276054b52910e72eacdf9996`.
+
