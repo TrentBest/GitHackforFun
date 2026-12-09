@@ -7,9 +7,9 @@
 - Repository: [TrentBest/GitHackforFun](https://github.com/TrentBest/GitHackforFun)
 - Default/reference branch: `master` (unchanged)
 - Active implementation branch: `development`
-- Current implementation commit at this review: `25660b7506d8b0f0276054b52910e72eacdf9996`
+- Current verified documentation/code candidate: `44c4b976bb5e281b6a99aec58813329559250bed`
 - Branch inventory: `development`, `master`, `FSM_AbstractionBuildout`.
-- The extra branch is **143 commits behind and 0 ahead** of `development`; it contains no unique commits. Sith Policy run [48251248960](https://github.com/TrentBest/GitHackforFun/actions/runs/48251248960) fails because the repository has three branches instead of the required two. The extra branch has not been deleted; cleanup remains an owner action.
+- The extra branch contains no commits unique to `development`. Sith Policy run [48253156528](https://github.com/TrentBest/GitHackforFun/actions/runs/48253156528) fails because the repository has three branches instead of the required two. The extra branch has not been deleted; cleanup remains an owner action.
 - No release, package publication, `master` change, secret change, or branch deletion was performed.
 
 ## Implemented domain
@@ -33,10 +33,10 @@ Source: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGa
 
 ## Verification evidence
 
-- Core, GUI.Core, FSM_UserIO adapter, and dispatcher suite: **33/33 passed** in [Core Tests run 48251250761](https://github.com/TrentBest/GitHackforFun/actions/runs/48251250761), on commit `25660b7506d8b0f0276054b52910e72eacdf9996`.
-- Renderer / Visualize integration: **2/2 passed** in [run 48251248810](https://github.com/TrentBest/GitHackforFun/actions/runs/48251248810), on the same commit.
+- Core, GUI.Core, FSM_UserIO adapter, and dispatcher suite: **33/33 passed** in [Core Tests run 48253156479](https://github.com/TrentBest/GitHackforFun/actions/runs/48253156479), on commit `25660b7506d8b0f0276054b52910e72eacdf9996`.
+- Renderer / Visualize integration: **2/2 passed** in [run 48253156537](https://github.com/TrentBest/GitHackforFun/actions/runs/48253156537), on the same commit.
 - Pages validation, artifact upload, and CiAi deployment: successful in [Pages run 48246852755](https://github.com/TrentBest/GitHackforFun/actions/runs/48246852755), deploying the static introduction at [trentbest.github.io/GitHackforFun](https://trentbest.github.io/GitHackforFun/). This deployment was for candidate `88c03618fd4e8c5c2a26b4420ce635f18eaa328f`; later commits in this slice changed Core and documentation, not the deployed site.
-- Sith Policy: failed in [run 48251248960](https://github.com/TrentBest/GitHackforFun/actions/runs/48251248960) solely because the third branch remains.
+- Sith Policy: failed in [run 48253156528](https://github.com/TrentBest/GitHackforFun/actions/runs/48253156528) solely because the third branch remains.
 
 ## Not implemented or not verified
 

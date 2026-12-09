@@ -78,8 +78,8 @@ The first deployment completed successfully in [GitHackforFun Pages run 48246852
 
 ## Verification evidence
 
-- [Core Tests run 48252302823](https://github.com/TrentBest/GitHackforFun/actions/runs/48252302823): **33/33 passed** on candidate `40036f79205c6fa00da433853e54d14dbb4c9cce`. Includes domain/reset, session continuity, revision, FSM_UserIO translation/dispatch, and GUI.Core projection tests.
-- [Renderer / Visualize run 48252302797](https://github.com/TrentBest/GitHackforFun/actions/runs/48252302797): **2/2 passed** on the same candidate.
+- [Core Tests run 48253156479](https://github.com/TrentBest/GitHackforFun/actions/runs/48253156479): **33/33 passed** on candidate `40036f79205c6fa00da433853e54d14dbb4c9cce`. Includes domain/reset, session continuity, revision, FSM_UserIO translation/dispatch, and GUI.Core projection tests.
+- [Renderer / Visualize run 48253156537](https://github.com/TrentBest/GitHackforFun/actions/runs/48253156537): **2/2 passed** on the same candidate.
 - [Pages run 48246852755](https://github.com/TrentBest/GitHackforFun/actions/runs/48246852755): validation, artifact upload, and CiAi deployment succeeded.
 - [Sith Policy run 48252302812](https://github.com/TrentBest/GitHackforFun/actions/runs/48252302812): failed because the repository has three branches instead of exactly `development` and `master`. `FSM_AbstractionBuildout` is 143 commits behind and 0 ahead; no branch was deleted.
 
