@@ -25,8 +25,8 @@ The eventual host adapter will collect physical input, translate it to this requ
 
 | Technology | Owns | GitHackforFun integration state |
 |---|---|---|
-| GitHackforFun.Core | Board rules, cell identity/state, session continuity | Implemented; 15 authored core tests |
-| FSM_UserIO | Source-neutral semantic intent and interaction contracts | First consumer adapter implemented against published SemanticIntent Alpha 1 |
+| GitHackforFun.Core | Board rules, cell identity/state, session continuity | Implemented; 15 core rules/session tests |
+| FSM_UserIO | Source-neutral semantic intent and interaction contracts | First consumer adapter implemented against published SemanticIntent Alpha 1; five adapter regression tests pass |
 | FSM_API | FSM definitions, runtime interaction, state transitions | Target for session/flow orchestration; not yet connected to the new core session |
 | FSM_Execution / FSM_COS | Runtime execution and composition | Host/composition targets; no GitHackforFun runtime assembly yet |
 | GUI.Core / GUI adapters | Neutral semantic GUI tree and platform manifestations | Not yet referenced; use GUI.Core for menus, controls, and observatory panels rather than writing a parallel GUI model |
@@ -59,3 +59,10 @@ The eventual host adapter will collect physical input, translate it to this requ
 ## Evidence rules
 
 A green domain test does not prove a host integration. A CPU SVG artifact does not prove a presented surface or GPU renderer. A static Pages site does not prove a live game. Multiplayer, CTF, FPS traversal, dimensional animation, and host integration remain unverified until their corresponding behavior and tests exist.
+
+
+## Verification — 2026-12-09
+
+The first FSM_UserIO consumer slice is verified by [Core Tests run 48222412490](https://github.com/TrentBest/GitHackforFun/actions/runs/48222412490) on commit [6370854](https://github.com/TrentBest/GitHackforFun/commit/637085400ce1e3a73bee0634269b992f98b4a1eb): **20/20 tests passed**. This includes 15 game/session tests and five semantic-intent adapter tests. The build restored the published FSM_UserIO Alpha 1 package and compiled GitHackforFun.Core, GitHackforFun.UserIO, and the test project.
+
+The separate Sith Policy run [48222412729](https://github.com/TrentBest/GitHackforFun/actions/runs/48222412729) remains failed because the repository has three branches rather than the required two. The extra FSM_AbstractionBuildout branch remains untouched for owner review.

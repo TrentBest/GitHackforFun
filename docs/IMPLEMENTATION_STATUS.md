@@ -200,3 +200,17 @@ The core game now guarantees a safe first accepted reveal by relocating the sele
 ### Repeatable core verification — 2026-12-08
 
 Added `.github/workflows/core-tests.yml` to restore, build, and execute the host-neutral `.NET 10` MSTest project on pushes and pull requests targeting `development`. The workflow uses immutable full-commit action pins for checkout and .NET setup, read-only repository permissions, and runs only the platform-neutral core test project (not the legacy WPF application). The workflow has been added but its first GitHub Actions result is pending; test execution is not yet claimed.
+
+
+## Evidence correction — 2026-12-09
+
+This section supersedes earlier statements in this historical snapshot that described test execution as pending. GitHub Actions [Core Tests run 48222412490](https://github.com/TrentBest/GitHackforFun/actions/runs/48222412490), on development commit [6370854](https://github.com/TrentBest/GitHackforFun/commit/637085400ce1e3a73bee0634269b992f98b4a1eb), restored, built, and passed **20/20 tests**:
+- 12 Minesweeper game-rule tests.
+- 3 Minesweeper session/presentation continuity tests.
+- 5 FSM_UserIO semantic-intent adapter tests.
+
+The new GitHackforFun.UserIO project consumes the published TheSingularityWorkshop.FSM_UserIO 0.1.0-alpha.1 SemanticIntent contract. Its adapter maps RevealCell and ToggleFlag to application-owned semantic intent names and pairs each with a validated CellAddress. It does not capture physical input, authorize, dispatch, or mutate the game.
+
+See [Workshop Integration Contract](WORKSHOP_INTEGRATION.md) for verified ownership boundaries and the next source-integration sequence. FSM_API orchestration, GUI.Core projection, Renderer/Visualize presentation, host adapters, playable 2D UI, 2D-to-3D animation, FPS traversal, CTF, and Pages remain unverified/planned.
+
+The separate Sith Policy run [48222412729](https://github.com/TrentBest/GitHackforFun/actions/runs/48222412729) fails because the branch inventory remains `development`, `master`, and `FSM_AbstractionBuildout`. The latter is still 39 commits behind and 0 ahead according to the prior comparison. No branch was deleted, and `master` remains untouched.
