@@ -69,7 +69,7 @@ Each station distinguishes implemented, verified, in-progress, and planned capab
 
 The public Pages experience is the browser-facing introduction and WebApp-hosted entry point. AnyApp and MyVR should host the same experience contract through their own adapters. Shared narrative and content should be reusable; a Pages deployment does not prove AnyApp/MyVR integration.
 
-CiAi should own governed Pages workflow. Before implementation, inspect the approved reusable workflow, required pins/variables, and repository configuration. Do not copy secrets or approval values into docs or commits. No deployment is authorized by this handoff.
+CiAi should own governed Pages workflow. Before implementation, inspect the approved reusable workflow, required pins/variables, and repository configuration. Do not copy secrets or approval values into docs or commits. The first static Pages introduction was explicitly owner-authorized and deployed through CiAi in [run 48246852755](https://github.com/TrentBest/GitHackforFun/actions/runs/48246852755). This does not authorize package publication, releases, branch deletion, secret changes, or governance bypass.
 
 ## Deliverables
 
@@ -83,7 +83,7 @@ CiAi should own governed Pages workflow. Before implementation, inspect the appr
 
 ## Boundaries
 
-No package publishing, release, Pages deployment, branch deletion, secret changes, or unapproved workflow bypass. StoryBuilder coordinates story and Pages composition; domain and host implementation remain in their owning repositories.
+No package publishing, release, branch deletion, secret changes, or unapproved workflow bypass. The first static Pages deployment was owner-authorized and completed through CiAi; later deployments must continue to follow the approved workflow. StoryBuilder coordinates story and Pages composition; domain and host implementation remain in their owning repositories.
 
 
 ## Verified Observatory path — 2026-12-09
