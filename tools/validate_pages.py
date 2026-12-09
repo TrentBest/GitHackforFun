@@ -117,7 +117,7 @@ def main() -> int:
         "WasPresented=false",
         "Physical keyboard, pointer, touch, voice, and controller capture remain host work.",
         "Beacon Run",
-        "not yet implemented",
+        "not implemented yet",
     )
     for claim in required_claims:
         if claim.casefold() not in source.casefold():
