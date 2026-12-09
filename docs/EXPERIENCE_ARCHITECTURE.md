@@ -143,3 +143,10 @@ This is a contract and data-flow proof, not a finished renderer: the SVG backend
 The GUI.Core tree declares Reveal/Flag command IDs. MinesweeperIntentAdapter.TranslateCommand converts those IDs into FSM_UserIO SemanticIntent plus a typed CellAddress. MinesweeperIntentDispatcher validates the action and board bounds, invokes a host-supplied IMinesweeperIntentAuthorizer, and only then mutates the authoritative session. The result includes the updated game revision and changed cell snapshots.
 
 The dispatcher does not capture physical input or authenticate a caller. Those remain host responsibilities. The test suite proves authorized, denied, unsupported, out-of-bounds, and illegal actions without silently mutating the board.
+
+
+## Public Pages presentation boundary — 2026-12-09
+
+The first Pages candidate is a static, accessible narrative and architecture introduction. It can explain the implemented domain and Observatory pipeline, link to source ownership, and distinguish verified behavior from planned work. It does not instantiate GitHackforFun.Core in the browser, capture browser input, render a live game board, or serve as a WebApp host adapter. The Pages site is a public introduction to the experience—not proof that the game is playable in a browser.
+
+A future WebApp host must consume the same host-neutral session/command contracts, supply browser input and authorization policy, and present actual GUI/Renderer output. It must not reproduce Minesweeper rules in JavaScript or create a second game session. The Pages narrative can evolve with that implementation, but status labels must continue to follow executable evidence.
