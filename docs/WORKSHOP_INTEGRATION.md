@@ -87,3 +87,14 @@ The FSM_UserIO and GUI.Core consumer slices are verified by [Core Tests run 4822
 The Renderer/Visualize source integration is verified by [Renderer Visualize Integration run 48224893477](https://github.com/TrentBest/GitHackforFun/actions/runs/48224893477): **2/2 tests passed**. Exact source pins: Renderer 8f03ae72bd0deb313fa2609cff9ff17acb6db81f; Visualize 69a75030f6bef8b08aa670fa81489840e696793f; FSM_API deda57c20bf747ea7647a6f8a4e2ad0841729c1f; ProtocolAi fe471d2fd13f43a511cad41ddb7e4a7997670fe8; MicroBundleDomain 45a355251591ad2c679cbaa019e3ad5e322f7409.
 
 The integration selects Interactive through RendererComputationMachine, preserves source ID/revision through RendererFrameAdapter, and creates a CPU SVG with SvgVisualizerBackend. The backend reports WasPresented=false and no GPU execution time; a real host renderer/presentation surface is still unconnected.
+
+
+## CiAi Pages deployment boundary — 2026-12-09
+
+GitHackforFun now owns a static Pages source under `site/` and a structural/status validator at `tools/validate_pages.py`. The page is a source-linked narrative and Observatory introduction, not a playable browser host and not a live telemetry dashboard.
+
+The repository Pages workflow validates the site and uploads the exact `github-pages` artifact. It delegates the deployment job to CiAi's reusable workflow at immutable commit `bad4febf3eb45233f8d824842b339c5c6ed1a7b2`; that workflow invokes `actions/deploy-pages` at `d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e`. The caller pins `actions/checkout` at `11d5960a326750d5838078e36cf38b85af677262` and `actions/upload-pages-artifact` at `5f327015a708106f6f1b7c9a633901af30fe80cb`. Only the reusable deployment job receives Pages write and OIDC permissions; the build job is read-only. Push publication is limited to the development branch and site-related changes, and manual dispatch rejects refs other than development.
+
+This is direct reuse of CiAi's pinned Pages deployment adapter. CiAi's Pages publication-plan/workflow generator remains a pure declaration/generation layer; it does not itself execute GitHub deployment. The reusable workflow is the provider-side deployment boundary. Deployment success and the resulting Pages URL must be verified from the exact GitHub Actions run; a green site build alone is not a deployment claim.
+
+The Pages experience deliberately distinguishes the implemented command/observability path from the missing browser host: GUI.Core command declaration → FSM_UserIO semantic intent → host-supplied authorization → GitHackforFun dispatcher → same live Minesweeper session/revision → Renderer frame → Visualize CPU SVG artifact. Physical browser input, a live presentation surface, 2D-to-3D animation, FPS traversal, and multiplayer remain future integration work.
