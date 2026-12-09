@@ -244,7 +244,14 @@ public sealed class MinesweeperGame
         for (var row = 0; row < Configuration.Height; row++)
         for (var column = 0; column < Configuration.Width; column++)
         {
-            if (_mines[row, column]) continue;
+            if (_mines[row, column])
+            {
+                // A cell may become a mine when the first-reveal safety rule relocates one.
+                // Clear its former safe-cell count so snapshots always describe the current layout.
+                _adjacentMines[row, column] = 0;
+                continue;
+            }
+
             var count = 0;
             for (var dr = -1; dr <= 1; dr++)
             for (var dc = -1; dc <= 1; dc++)
