@@ -263,3 +263,20 @@ The latest completed Actions runs before the adjacency follow-up passed:
 A subsequent domain review found an invariant worth enforcing after safe-first-reveal mine relocation: every current mine cell must report zero adjacent-mine count, and every safe cell's count must match the relocated layout. `CalculateAdjacentCounts` now clears the count for mine cells before continuing, and the first-reveal regression test checks the full board after relocation. The existing first-reveal regression test was expanded rather than adding another test method, so the suite remains at 32 methods. The fix and strengthened test have now been verified by [Core Tests run 48226726197](https://github.com/TrentBest/GitHackforFun/actions/runs/48226726197), which passed 32/32. The pinned Renderer/Visualize integration also passed 2/2 in [run 48226726134](https://github.com/TrentBest/GitHackforFun/actions/runs/48226726134).
 
 The latest Sith Policy run [48226113232](https://github.com/TrentBest/GitHackforFun/actions/runs/48226113232) still fails because the repository contains three branches: `development`, `master`, and `FSM_AbstractionBuildout`. The extra branch is 97 commits behind and 0 ahead. It has not been deleted; cleanup remains a manual owner action. No Pages workflow or deployment was introduced.
+
+
+## Current Pages candidate and CI evidence — 2026-12-09
+
+The repository is public. A first static Pages experience has been added under `site/index.html`. It is a cinematic, accessible introduction to The Hollow Signal and a source-linked Observatory tour; the survey grid is explicitly illustrative, the trace interaction highlights the documented pipeline, and the page does not claim to be a playable browser game or live telemetry surface.
+
+The Pages content validator is `tools/validate_pages.py`. It checks the entry point, language and viewport metadata, unique IDs, valid in-page links, accessible names, and explicit implementation-status disclosures.
+
+The Pages workflow is `.github/workflows/pages.yml`. It is scoped to the development branch, validates and uploads the exact `site/` artifact, and calls CiAi's reusable `deploy-pages.yml` workflow at immutable commit `bad4febf3eb45233f8d824842b339c5c6ed1a7b2`. The reusable workflow uses `actions/deploy-pages` at `d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e`. The caller pins checkout at `11d5960a326750d5838078e36cf38b85af677262` and Pages artifact upload at `5f327015a708106f6f1b7c9a633901af30fe80cb`. Manual dispatch is restricted to development. The build job does not receive Pages write or OIDC permissions; only the reusable deployment job receives them.
+
+This is a static public introduction, not a WebApp host adapter. It does not instantiate the .NET game core, capture browser input, render a live board, or prove GPU/window/headset presentation. The dimensional shift, FPS traversal, and Beacon Run remain planned.
+
+The Renderer/Visualize integration workflow was hardened after a confirmed MSBuild reference-assembly file race. The serialized build passed on candidate `1b799652af62ceecf7b3f9e1b696abcfda8a1217`: [Core Tests run 48245122489](https://github.com/TrentBest/GitHackforFun/actions/runs/48245122489) passed 32/32, and [Renderer Visualize Integration run 48245122366](https://github.com/TrentBest/GitHackforFun/actions/runs/48245122366) passed 2/2. The Sith Policy run [48245122460](https://github.com/TrentBest/GitHackforFun/actions/runs/48245122460) remains failed because the third branch `FSM_AbstractionBuildout` is still present; it has not been deleted.
+
+A root `AgentOnboarding.md` now records the repository-specific CiAi admission and implementation contract. Its presence is necessary but not sufficient for ADP eligibility; CiAi must still apply its allowlist, evidence, permissions, and approval policies.
+
+Pages deployment status is intentionally recorded separately from site-source readiness. The exact Pages workflow run and deployment URL must be checked before claiming publication.
