@@ -160,9 +160,11 @@ public class MinesweeperGameTests
     {
         var game = MinesweeperGame.Create(new BoardConfiguration(8, 8, 10), 20261209);
         var initialLayout = game.GetCells().Select(cell => cell.IsMine).ToArray();
-        var safe = game.GetCells().First(cell => !cell.IsMine);
+        var cellsBeforePlay = game.GetCells();
+        var safe = cellsBeforePlay.First(cell => !cell.IsMine);
+        var mine = cellsBeforePlay.First(cell => cell.IsMine);
 
-        Assert.IsTrue(game.ToggleFlag(0, 0));
+        Assert.IsTrue(game.ToggleFlag(mine.Row, mine.Column));
         game.Reveal(safe.Row, safe.Column);
         var revisionBeforeReset = game.Revision;
 
