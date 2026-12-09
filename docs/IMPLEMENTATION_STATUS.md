@@ -44,7 +44,7 @@ Source: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGa
 - 2D-to-3D transform animation and camera/pivot choreography.
 - First-person movement, collision, spatial interaction, and an accessible non-FPS alternative.
 - Multiplayer transport, team membership, authoritative replicated state, conflict handling, reconnect, and recovery for Beacon Run.
-- AnyApp, WebApp, and MyVR host adapters for this game.
+- AnyApp, WebApp, and MyVR host adapters for this game. WebApp currently has a .NET 10 ASP.NET Core Razor Components host and HTTP integration tests, but its canonical FSM_COS RuntimeAssembly execution handoff is not established; GitHackforFun has no WebApp adapter.
 - GPU or presented Renderer output. The current Visualize path is a CPU SVG artifact.
 - Complete replacement of the legacy WPF/Helix prototype. Its old FSM callbacks still contain unfinished behavior; it is not the verified host-neutral implementation path.
 
