@@ -59,7 +59,7 @@ The repository contains:
 - A GitHackforFun.UserIO adapter and dispatcher that consume the published FSM_UserIO Alpha 1 SemanticIntent contract. GUI command IDs map to semantic requests plus validated cell addresses; a host-supplied authorizer must approve before the dispatcher applies a reveal/flag operation to the same live session. Physical device capture and identity authentication remain host-owned.
 - A GitHackforFun.GUI projection that uses the pinned GUI.Core source contract to produce a neutral GuiNode tree for session metadata, board cells, status, and declarative Reveal/Flag commands. It does not render widgets or dispatch commands.
 - A GitHackforFun.Visualization adapter that uses RendererComputationMachine (FSM_API-backed) to select the interactive representation, creates a provenance-bearing RenderFrame, and hands it to Visualize through the existing RendererFrameAdapter and SvgVisualizerBackend. The result is a CPU-side SVG artifact, not a GPU or presented frame.
-- The game exposes a monotonic revision that advances only for accepted flag/reveal mutations; GUI and Renderer projections carry the current revision.
+- The game exposes a monotonic revision that advances for accepted reveal/flag mutations and explicit resets; GUI and Renderer projections carry the current revision.
 - Thirty-two core/GUI/UserIO MSTest methods passed in [Core Tests run 48225785851](https://github.com/TrentBest/GitHackforFun/actions/runs/48225785851): 16 game/session/revision, seven intent-adapter, six dispatcher, and three GUI projection tests. Two additional Renderer/Visualize integration tests passed in [run 48224893477](https://github.com/TrentBest/GitHackforFun/actions/runs/48224893477). The Renderer and Visualize source projects, FSM_API, ProtocolAi, and MicroBundleDomain were checked out at immutable commits for that integration run. The existing first-reveal regression test was subsequently strengthened to verify every cell's adjacency count after mine relocation. The updated suite passed 32/32 in [Core Tests run 48246852354](https://github.com/TrentBest/GitHackforFun/actions/runs/48246852354) on the deployed Pages candidate SHA, and the serialized Renderer/Visualize integration passed 2/2 in [run 48246852412](https://github.com/TrentBest/GitHackforFun/actions/runs/48246852412).
 - Documentation describing the target experience, reusable technology ownership, integration boundaries, and evidence limits.
 
@@ -80,7 +80,7 @@ GitHackforFun owns game rules and game-specific composition. StoryBuilder owns s
 ## Development and governance
 
 - Work on development; master remains the published reference.
-- The extra FSM_AbstractionBuildout branch is 139 commits behind and 0 ahead of development. Its presence makes the Sith Policy workflow fail: the repository currently has three branches instead of exactly master and development. It has not been deleted; branch cleanup remains a manual owner action.
+- The extra FSM_AbstractionBuildout branch is 143 commits behind and 0 ahead of development. Its presence makes the Sith Policy workflow fail: the repository currently has three branches instead of exactly master and development. It has not been deleted; branch cleanup remains a manual owner action.
 - The first static Pages experience was deployed by the owner-authorized CiAi workflow run 48246852755. No package publication, release, branch deletion, or secret change occurred.
 - Validate behavior before promoting a capability from planned to implemented/verified.
 
