@@ -58,7 +58,7 @@ The repository contains:
 - A GitHackforFun.GUI projection that uses the pinned GUI.Core source contract to produce a neutral GuiNode tree for session metadata, board cells, status, and declarative Reveal/Flag commands. It does not render widgets or dispatch commands.
 - A GitHackforFun.Visualization adapter that uses RendererComputationMachine (FSM_API-backed) to select the interactive representation, creates a provenance-bearing RenderFrame, and hands it to Visualize through the existing RendererFrameAdapter and SvgVisualizerBackend. The result is a CPU-side SVG artifact, not a GPU or presented frame.
 - The game exposes a monotonic revision that advances only for accepted flag/reveal mutations; GUI and Renderer projections carry the current revision.
-- Thirty-two core/GUI/UserIO MSTest methods passed in [Core Tests run 48225785851](https://github.com/TrentBest/GitHackforFun/actions/runs/48225785851): 16 game/session/revision, seven intent-adapter, six dispatcher, and three GUI projection tests. Two additional Renderer/Visualize integration tests passed in [run 48224893477](https://github.com/TrentBest/GitHackforFun/actions/runs/48224893477). The Renderer and Visualize source projects, FSM_API, ProtocolAi, and MicroBundleDomain were checked out at immutable commits for that integration run.
+- Thirty-three core/GUI/UserIO MSTest methods passed in [Core Tests run 48225785851](https://github.com/TrentBest/GitHackforFun/actions/runs/48225785851): 17 game/session/revision, seven intent-adapter, six dispatcher, and three GUI projection tests. Two additional Renderer/Visualize integration tests passed in [run 48224893477](https://github.com/TrentBest/GitHackforFun/actions/runs/48224893477). The Renderer and Visualize source projects, FSM_API, ProtocolAi, and MicroBundleDomain were checked out at immutable commits for that integration run.
 - Documentation describing the target experience, reusable technology ownership, integration boundaries, and evidence limits.
 
 The legacy WPF FSM scaffolding is incomplete; several callbacks still throw NotImplementedException. No working multiplayer transport, replicated match state, or authority recovery exists. No AnyApp, WebApp, or MyVR integration is yet verified. The current development branch has no GitHackforFun Pages workflow. See [Implementation Status](docs/IMPLEMENTATION_STATUS.md) and [Workshop Integration](docs/WORKSHOP_INTEGRATION.md) for the source-backed inventory.
@@ -78,7 +78,7 @@ GitHackforFun owns game rules and game-specific composition. StoryBuilder owns s
 ## Development and governance
 
 - Work on development; master remains the published reference.
-- The extra FSM_AbstractionBuildout branch is 39 commits behind and 0 ahead of development; it is a strong manual-cleanup candidate, but has not been deleted.
+- The extra FSM_AbstractionBuildout branch is 97 commits behind and 0 ahead of development. Its presence makes the Sith Policy workflow fail: the repository currently has three branches instead of exactly master and development. It has not been deleted; branch cleanup remains a manual owner action.
 - Do not publish packages, release, deploy Pages, delete branches, or change secrets as part of this work without explicit authorization.
 - Validate behavior before promoting a capability from planned to implemented/verified.
 
