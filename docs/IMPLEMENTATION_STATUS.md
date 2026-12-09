@@ -279,4 +279,7 @@ The Renderer/Visualize integration workflow was hardened after a confirmed MSBui
 
 A root `AgentOnboarding.md` now records the repository-specific CiAi admission and implementation contract. Its presence is necessary but not sufficient for ADP eligibility; CiAi must still apply its allowlist, evidence, permissions, and approval policies.
 
-Pages deployment status is intentionally recorded separately from site-source readiness. The exact Pages workflow run and deployment URL must be checked before claiming publication.
+Pages deployment is verified: [GitHackforFun Pages run 48246852755](https://github.com/TrentBest/GitHackforFun/actions/runs/48246852755) completed successfully for candidate SHA `88c03618fd4e8c5c2a26b4420ce635f18eaa328f`. The CiAi deployment job created the Pages deployment and reported `https://trentbest.github.io/GitHackforFun/`. The exact deployment workflow reference was `TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@bad4febf3eb45233f8d824842b339c5c6ed1a7b2`.
+
+
+The Core Tests run [48246852354](https://github.com/TrentBest/GitHackforFun/actions/runs/48246852354) passed 32/32 on the same Pages candidate SHA. Renderer/Visualize integration run 48246852412 was still running at this documentation update and must be checked before declaring the full candidate CI set green.
