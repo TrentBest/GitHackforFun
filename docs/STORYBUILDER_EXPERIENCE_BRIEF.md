@@ -105,3 +105,15 @@ StoryBuilder may present this chain as an implemented technology demonstration, 
 The GUI.Core projection declares Reveal and Flag command IDs. MinesweeperIntentAdapter.TranslateCommand maps those IDs to the published FSM_UserIO SemanticIntent contract plus a validated CellAddress. MinesweeperIntentDispatcher validates the command/board target, invokes the host-supplied IMinesweeperIntentAuthorizer, and applies the action to the same MinesweeperSession only after approval.
 
 This proves the semantic-command-to-domain-dispatch boundary. It does not prove a physical keyboard/pointer/touch/voice/controller adapter or identity authentication; the host must supply those. The dispatcher has no permissive default policy. The expanded Core Tests run 48226726197 passed 32/32 tests after the first-reveal adjacency regression was added to the existing test method.
+
+
+## Static Pages candidate — 2026-12-09
+
+A first source-backed Pages composition now exists at `site/index.html`. It opens on the fractured moon and repeating extraction beacon, introduces the Map Room, then moves into an Observatory that traces the verified command/visualization chain. The visual survey grid is explicitly illustrative and not playable. The trace button only highlights the architecture sequence; it does not claim live telemetry or dispatch a game action.
+
+The Observatory sequence is grounded in current implementation:
+GUI.Core Reveal/Flag command ID → FSM_UserIO SemanticIntent + CellAddress → host-supplied IMinesweeperIntentAuthorizer → MinesweeperIntentDispatcher → same MinesweeperSession mutation and revision → RendererComputationMachine / RenderFrame → Visualize CPU SVG artifact. The SVG is not a presented GPU/window/browser/headset frame.
+
+The site includes keyboard skip navigation, semantic landmarks, responsive layout, focus styles, and reduced-motion behavior. It links directly to owning repositories and source projects. It explicitly labels the playable browser board, dimensional unfolding, first-person traversal, and Beacon Run as future milestones.
+
+StoryBuilder retains ownership of narrative and Pages composition. Please review the static candidate against issue #36's intended visitor journey and cross-experience continuity; this commit does not claim StoryBuilder approval or a completed WebApp host. CiAi's reusable Pages deployer is pinned at `bad4febf3eb45233f8d824842b339c5c6ed1a7b2`. The deployment URL will be recorded only after the exact Pages workflow reports success.
