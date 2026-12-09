@@ -156,6 +156,33 @@ public class MinesweeperGameTests
     }
 
     [TestMethod]
+    public void ResetRestoresOriginalSeededLayoutAndClearsProgress()
+    {
+        var game = MinesweeperGame.Create(new BoardConfiguration(8, 8, 10), 20261209);
+        var initialLayout = game.GetCells().Select(cell => cell.IsMine).ToArray();
+        var safe = game.GetCells().First(cell => !cell.IsMine);
+
+        Assert.IsTrue(game.ToggleFlag(0, 0));
+        game.Reveal(safe.Row, safe.Column);
+        var revisionBeforeReset = game.Revision;
+
+        game.Reset();
+
+        var resetCells = game.GetCells();
+        Assert.AreEqual(revisionBeforeReset + 1, game.Revision);
+        Assert.AreEqual(GameStatus.InProgress, game.Status);
+        Assert.AreEqual(0, game.FlagCount);
+        Assert.AreEqual(54, game.RemainingSafeCells);
+        CollectionAssert.AreEqual(initialLayout, resetCells.Select(cell => cell.IsMine).ToArray());
+        Assert.IsTrue(resetCells.All(cell => cell.State == CellState.Hidden));
+
+        var originalFirstMine = resetCells.First(cell => cell.IsMine);
+        game.Reveal(originalFirstMine.Row, originalFirstMine.Column);
+        Assert.IsFalse(game.GetCell(originalFirstMine.Row, originalFirstMine.Column).IsMine);
+        Assert.AreEqual(10, game.GetCells().Count(cell => cell.IsMine));
+    }
+
+    [TestMethod]
     public void InvalidBoardConfigurationIsRejected()
     {
         Assert.ThrowsException<ArgumentOutOfRangeException>(() => new BoardConfiguration(0, 4, 1));
