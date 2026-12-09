@@ -1,5 +1,7 @@
 # GitHackforFun
 
+[**Open the live Hollow Signal Pages experience ↗**](https://trentbest.github.io/GitHackforFun/)
+
 [![Core Tests](https://github.com/TrentBest/GitHackforFun/actions/workflows/core-tests.yml/badge.svg?branch=development)](https://github.com/TrentBest/GitHackforFun/actions/workflows/core-tests.yml) [![Sith Policy](assets/sith-policy.svg)](https://github.com/TrentBest/GitHackforFun/actions/workflows/sith-policy.yml)
 
 **One mine. One model. Many worlds.**  
@@ -31,7 +33,7 @@ The essential continuity is one in-memory session. A dimensional shift must not 
 | WebApp / public Pages | Browser-hosted experience and public showcase | Static Pages introduction and Observatory candidate are implemented; browser-playable host integration remains unverified |
 | MyVR | Immersive spatial presentation and interaction | Target; integration not yet verified |
 
-The game/domain model remains host-neutral. Each host provides its own lifecycle, input, and rendering adapter; no host gets a forked Minesweeper engine. The first Pages candidate is a static, source-linked narrative and Observatory tour: it demonstrates the verified command/visualization chain while clearly labeling browser gameplay, dimensional unfolding, FPS traversal, and multiplayer as planned. The repository workflow delegates deployment to CiAi's reusable Pages adapter pinned at `bad4febf3eb45233f8d824842b339c5c6ed1a7b2`; a deployment will be claimed only after GitHub Actions records a successful deployment and URL.
+The game/domain model remains host-neutral. Each host provides its own lifecycle, input, and rendering adapter; no host gets a forked Minesweeper engine. The live Pages experience is a static, source-linked narrative and Observatory tour: it demonstrates the verified command/visualization chain while clearly labeling browser gameplay, dimensional unfolding, FPS traversal, and multiplayer as planned. It was deployed through [GitHackforFun Pages run 48246852755](https://github.com/TrentBest/GitHackforFun/actions/runs/48246852755) using CiAi's reusable Pages adapter pinned at `bad4febf3eb45233f8d824842b339c5c6ed1a7b2`. The published URL is https://trentbest.github.io/GitHackforFun/.
 
 ## Workshop technology boundaries
 
@@ -79,7 +81,7 @@ GitHackforFun owns game rules and game-specific composition. StoryBuilder owns s
 
 - Work on development; master remains the published reference.
 - The extra FSM_AbstractionBuildout branch is 97 commits behind and 0 ahead of development. Its presence makes the Sith Policy workflow fail: the repository currently has three branches instead of exactly master and development. It has not been deleted; branch cleanup remains a manual owner action.
-- No package publication, release, branch deletion, or secret change is authorized. The owner has explicitly authorized this GitHackforFun Pages candidate; report deployment only after the pinned CiAi workflow records a successful deployment and URL.
+- The first static Pages experience was deployed by the owner-authorized CiAi workflow run 48246852755. No package publication, release, branch deletion, or secret change occurred.
 - Validate behavior before promoting a capability from planned to implemented/verified.
 
 **AI elbow grease and Jazz hands.**
