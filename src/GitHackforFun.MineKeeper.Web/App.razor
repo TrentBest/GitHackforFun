@@ -36,9 +36,9 @@
 
             <div class="toolbar" aria-label="Game controls">
                 <div class="difficulty" role="group" aria-label="Survey field size">
-                    <button type="button" class="@DifficultyClass("Recruit")" @onclick="() => NewSurvey("Recruit")">Recruit</button>
-                    <button type="button" class="@DifficultyClass("Surveyor")" @onclick="() => NewSurvey("Surveyor")">Surveyor</button>
-                    <button type="button" class="@DifficultyClass("Commander")" @onclick="() => NewSurvey("Commander")">Commander</button>
+                    <button type="button" class="@DifficultyClass("Recruit")" @onclick='() => NewSurvey("Recruit")'>Recruit</button>
+                    <button type="button" class="@DifficultyClass("Surveyor")" @onclick='() => NewSurvey("Surveyor")'>Surveyor</button>
+                    <button type="button" class="@DifficultyClass("Commander")" @onclick='() => NewSurvey("Commander")'>Commander</button>
                 </div>
                 <div class="actions">
                     <button type="button" class="mode-button @(_flagMode ? "selected" : "")" aria-pressed="@_flagMode" @onclick="ToggleMode">@(_flagMode ? "⚑ Flag mode on" : "⌖ Reveal mode")</button>
@@ -49,7 +49,7 @@
             <p class="instructions">Select a tile to reveal it. Right-click to mark a hazard, or switch to Flag mode for touch screens. The first accepted reveal is safe. Numbers report adjacent hazards.</p>
 
             <div class="board-scroll" tabindex="0" aria-label="Scrollable survey board">
-                <div class="board" role="group" aria-label="@($"{_difficulty} survey board, {_session.Game.Configuration.Width} columns by {_session.Game.Configuration.Height} rows")" style="@($"grid-template-columns: repeat({_session.Game.Configuration.Width}, minmax(2rem, 1fr));")">
+                <div class="board" role="group" aria-label='@($"{_difficulty} survey board, {_session.Game.Configuration.Width} columns by {_session.Game.Configuration.Height} rows")' style='@($"grid-template-columns: repeat({_session.Game.Configuration.Width}, minmax(2rem, 1fr));")'>
                     @foreach (var cell in _session.Game.GetCells())
                     {
                         <button @key="(cell.Row, cell.Column)"
