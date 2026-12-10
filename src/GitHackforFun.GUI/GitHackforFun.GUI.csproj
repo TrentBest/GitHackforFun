@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WorkshopSourceRoot Condition="'$(WorkshopSourceRoot)' == '' and Exists('$(MSBuildThisFileDirectory)../../../TheSingularityWorkshop.GUI/src/Core/TheSingularityWorkshop.GUI.Core.csproj')">$(MSBuildThisFileDirectory)../../../</WorkshopSourceRoot>
+    <WorkshopSourceRoot Condition="'$(WorkshopSourceRoot)' == ''">$(MSBuildThisFileDirectory)../../_dependencies</WorkshopSourceRoot>
+    <WorkshopGuiCoreProjectPath>$(WorkshopSourceRoot)/TheSingularityWorkshop.GUI/src/Core/TheSingularityWorkshop.GUI.Core.csproj</WorkshopGuiCoreProjectPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../GitHackforFun.Core/GitHackforFun.Core.csproj" />
+    <ProjectReference Include="../GitHackforFun.UserIO/GitHackforFun.UserIO.csproj" />
+    <ProjectReference Include="$(WorkshopGuiCoreProjectPath)" />
+  </ItemGroup>
+  <Target Name="ValidateWorkshopGuiCoreSource" BeforeTargets="ResolveReferences"
+          Condition="!Exists('$(WorkshopGuiCoreProjectPath)')">
+    <Error Text="GitHackforFun.GUI requires TheSingularityWorkshop.GUI source at '$(WorkshopGuiCoreProjectPath)'. Check out the pinned source or set WorkshopSourceRoot to the directory containing TheSingularityWorkshop.GUI." />
+  </Target>
+</Project>
