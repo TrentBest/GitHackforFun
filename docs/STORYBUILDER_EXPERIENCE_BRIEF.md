@@ -128,3 +128,14 @@ GitHackforFun.Core now exposes `MinesweeperGame.Reset()`. It restores the origin
 ## WebApp host boundary review — 2026-12-09
 
 The current `TrentBest/TheSingularityWorkshop.WebApp` development README describes a real .NET 10 ASP.NET Core Razor Components host with HTTP integration coverage, but its local Moniker/landing simulation is transitional and still uses page/actor FSMs with a private heartbeat. The typed FSM_COS `RuntimeAssembly` handoff to a canonical execution owner is not yet established. GitHackforFun has no WebApp adapter. StoryBuilder should therefore present the deployed GitHub Pages site as a static introduction/Observatory only, not as the WebApp host or a playable browser game. Do not invent a second execution loop to make the story appear complete.
+
+
+## Browser Map Room implementation update — 2026-12-10
+
+The Map Room now has a playable browser-local single-player client in `src/GitHackforFun.MineKeeper.Web`, built with .NET 10 Blazor WebAssembly and the existing GitHackforFun.Core / GitHackforFun.UserIO projects. Pages publishes the app to `/minekeeper/`; the root cinematic entry and Observatory remain the narrative shell.
+
+The player can select Recruit, Surveyor, or Commander, reveal cells, flag by context menu or explicit touch mode, inspect live counters/status, reset the original seeded board without replacing the session, or start a new local survey. Every board action uses the existing semantic-intent adapter and dispatcher. The browser-local authorizer is bound to the one in-memory session; it is not an authentication policy for a remote host.
+
+**Composition request:** keep the cold-open Hollow Signal, but make the Map Room call-to-action launch the actual playable app. The game itself is a focused survey console; the Observatory should explain the verified Core → UserIO intent/dispatch boundary and label the browser-local authorization limitation. Keep the dimensional unfolding, first-person mine traversal, and Beacon Run as future story beats with visible planned labels. Do not claim the static WebAssembly app is the canonical WebApp/FSM_COS RuntimeAssembly experience. StoryBuilder owns story and Pages composition; GitHackforFun owns the game and client implementation.
+
+The first CI publish successfully compiled and emitted the Blazor WebAssembly static artifact, but Pages validation failed on a stale required phrase in the root narrative. A corrected candidate is being prepared; do not announce the new client as live until the pinned CiAi Pages workflow completes successfully.

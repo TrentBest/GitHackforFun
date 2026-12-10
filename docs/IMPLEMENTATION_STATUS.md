@@ -1,13 +1,13 @@
 # GitHackforFun — Current Implementation Status
 
-> Authoritative snapshot for `development`, updated 2026-12-09. Historical design notes and superseded evidence have been removed from this status page; use the linked source and workflow runs as the verification record.
+> Authoritative snapshot for `development`, updated 2026-12-10. Use the linked source and workflow runs as the verification record.
 
 ## Repository and governance
 
 - Repository: [TrentBest/GitHackforFun](https://github.com/TrentBest/GitHackforFun)
 - Default/reference branch: `master` (unchanged)
 - Active implementation branch: `development`
-- Current verified documentation/code candidate: `44c4b976bb5e281b6a99aec58813329559250bed`
+- Current implementation candidate: `1aaee07a4fa0bfd9a265223b765459cc59d2d365` (Pages artifact validation is still being corrected; see current CI evidence below).
 - Branch inventory: `development`, `master`, `FSM_AbstractionBuildout`.
 - The extra branch contains no commits unique to `development`. Sith Policy run [48253156528](https://github.com/TrentBest/GitHackforFun/actions/runs/48253156528) fails because the repository has three branches instead of the required two. The extra branch has not been deleted; cleanup remains an owner action.
 - No release, package publication, `master` change, secret change, or branch deletion was performed.
@@ -31,6 +31,15 @@ Source: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGa
 - **Renderer / Visualize:** `MinesweeperVisualizationArtifactBuilder` uses the pinned Renderer computation and Visualize adapter/backend contracts to produce a provenance-bearing CPU SVG artifact. The artifact reports `WasPresented=false`; it is not a GPU/window/browser/headset presentation.
 - Exact source pins and responsibility boundaries are recorded in [Workshop Integration](WORKSHOP_INTEGRATION.md).
 
+## Browser-local Mine Keeper client
+
+- `src/GitHackforFun.MineKeeper.Web` is a .NET 10 Blazor WebAssembly application referencing the existing `GitHackforFun.Core` and `GitHackforFun.UserIO` projects. It does not implement Minesweeper rules in JavaScript.
+- The browser client exposes Recruit (9×9 / 10 mines), Surveyor (16×16 / 40 mines), and Commander (30×16 / 99 mines) boards; reveal, context-menu flagging, explicit flag mode for touch, counters, terminal status, reset, and a new-survey action.
+- Browser actions are translated through `MinesweeperIntentAdapter` and applied by `MinesweeperIntentDispatcher` to the same `MinesweeperSession`. The local authorizer accepts only the in-memory session instance it owns and the two supported semantic intent names. It is intentionally a local single-player policy, not an authentication or remote-host authorization mechanism.
+- Reset calls `MinesweeperGame.Reset()` and preserves the game object and session ID; choosing a new difficulty creates a new local session.
+- Pages builds the app and stages the published `wwwroot` into `site/minekeeper/`. The relative base URL allows hosting under the repository subpath. The app is static WebAssembly; it does not run an ASP.NET Core server and is not the canonical WebApp/FSM_COS RuntimeAssembly execution path.
+- Browser input is currently pointer/touch plus right-click/explicit flag mode. Physical keyboard/voice/controller capture is not connected. Dimensional unfolding, FPS traversal, and Beacon Run remain planned.
+
 ## Verification evidence
 
 - Core, GUI.Core, FSM_UserIO adapter, and dispatcher suite: **33/33 passed** in [Core Tests run 48253156479](https://github.com/TrentBest/GitHackforFun/actions/runs/48253156479), on commit `25660b7506d8b0f0276054b52910e72eacdf9996`.
@@ -40,7 +49,7 @@ Source: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGa
 
 ## Not implemented or not verified
 
-- A playable 2D board UI and real browser input/presentation.
+- Canonical WebApp host integration and FSM_COS RuntimeAssembly execution handoff.
 - 2D-to-3D transform animation and camera/pivot choreography.
 - First-person movement, collision, spatial interaction, and an accessible non-FPS alternative.
 - Multiplayer transport, team membership, authoritative replicated state, conflict handling, reconnect, and recovery for Beacon Run.
@@ -50,15 +59,15 @@ Source: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGa
 
 ## Pages and StoryBuilder
 
-- The live Pages deployment is a cinematic static introduction and source-linked Observatory, not a playable game or WebApp host.
+- The current Pages candidate contains a cinematic static introduction and source-linked Observatory plus a browser-local playable Mine Keeper client at `/minekeeper/`. It is not a WebApp server host or canonical FSM_COS RuntimeAssembly-backed Experience.
 - The site uses a visual trace to explain the verified command/visualization pipeline; it is not live telemetry.
 - StoryBuilder issue [#36](https://github.com/TrentBest/StoryBuilder/issues/36) remains the coordination point for narrative, visitor journey, and Pages composition. GitHackforFun owns domain and integration code. No StoryBuilder approval is implied by deployment.
 - CiAi deployment is pinned to reusable workflow commit `bad4febf3eb45233f8d824842b339c5c6ed1a7b2`; the Pages run above is the deployment evidence.
 
 ## Next engineering gates
 
-1. Build a real, accessible 2D presentation using the existing Core session, GUI tree, semantic command, authorization, and dispatch contracts—without duplicating Minesweeper rules in JavaScript.
-2. Choose and verify the correct browser host boundary with WebApp before treating GitHub Pages as the game host.
+1. Complete Pages artifact validation and verify the deployed `/minekeeper/` client in a real browser.
+2. Coordinate with WebApp on the canonical browser host boundary; do not represent the static local client as a WebApp/FSM_COS Experience.
 3. Add the dimensional transition as a projection of the same session and cell identities.
 4. Add first-person traversal and single-player objectives before multiplayer.
 5. Add CTF only after transport, authority, synchronization, and recovery tests pass.

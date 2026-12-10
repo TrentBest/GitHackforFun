@@ -10,7 +10,7 @@ The first proof is a complete 2D Minesweeper game. The signature reveal maps tha
 
 | Stage | Player experience | Domain behavior | Status |
 |---|---|---|---|
-| 2D survey | Familiar Minesweeper board | Seeded board, reveal, flag, adjacency, win/loss | Core/session rules and neutral GUI projection verified; playable UI not verified |
+| 2D survey | Familiar Minesweeper board | Seeded board, reveal, flag, adjacency, win/loss | Core/session rules and browser-local Blazor WebAssembly client implemented; Core/UserIO CI passed; Pages publication pending |
 | Dimensional shift | Board unfolds into 3D | Same cell IDs, hazards, reveals, and flags | Planned |
 | Mine traversal | FPS exploration | Spatial movement, cell interaction, hazard/objective rules | Planned |
 | Beacon Run | Team capture-the-flag | Team/session state, flags, scoring, synchronized commands | Planned; networking not implemented |
@@ -98,7 +98,7 @@ No persistence requirement is needed for the dimensional reveal. Preserve the cu
 1. Retire the assumption that WPF/Helix is the required host; inventory what can be removed after replacement proof.
 2. Finish and execute domain tests; expand coverage for missing edge cases.
 3. Define session/mode contracts and integrate against the exact FSM_API development source.
-4. Build a functional 2D presentation as the first end-to-end vertical slice.
+4. Extend the browser-local 2D presentation with keyboard-first board navigation and browser accessibility verification; coordinate the canonical WebApp host separately.
 5. Prototype the 2D-to-3D transition using stable cell identity and the same snapshots.
 6. Add spatial traversal and single-player objectives.
 7. Specify and implement multiplayer protocol and capture-the-flag rules with failure tests.
@@ -147,6 +147,6 @@ The dispatcher does not capture physical input or authenticate a caller. Those r
 
 ## Public Pages presentation boundary — 2026-12-09
 
-The first Pages candidate is a static, accessible narrative and architecture introduction. It can explain the implemented domain and Observatory pipeline, link to source ownership, and distinguish verified behavior from planned work. It does not instantiate GitHackforFun.Core in the browser, capture browser input, render a live game board, or serve as a WebApp host adapter. The Pages site is a public introduction to the experience—not proof that the game is playable in a browser.
+The Pages candidate now includes a static, accessible narrative/Observatory introduction and a separate browser-local Blazor WebAssembly Mine Keeper client under `/minekeeper/`. The client instantiates the existing GitHackforFun.Core rules in WebAssembly, routes pointer/touch actions through GitHackforFun.UserIO semantic intent and dispatch, and uses a session-bound local authorizer. It is a real local single-player game, but not the canonical WebApp host adapter, ASP.NET Core server, or FSM_COS RuntimeAssembly execution path. The root Pages illustration remains illustrative; launch the actual game at `/minekeeper/`. FPS traversal, dimensional transition, and multiplayer remain planned.
 
 A future WebApp host must consume the same host-neutral session/command contracts, supply browser input and authorization policy, and present actual GUI/Renderer output. It must not reproduce Minesweeper rules in JavaScript or create a second game session. The Pages narrative can evolve with that implementation, but status labels must continue to follow executable evidence.

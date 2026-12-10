@@ -1,6 +1,6 @@
 # Workshop Integration Contract
 
-> Current source-backed snapshot for `development`, updated 2026-12-09. A repository dependency or architecture diagram is not proof of a completed host integration.
+> Current source-backed snapshot for `development`, updated 2026-12-10. A repository dependency or architecture diagram is not proof of a completed host integration.
 
 ## Purpose and ownership
 
@@ -70,13 +70,21 @@ This is a verified frame-contract and provenance path. The result is a determini
 - **StoryBuilder:** owns narrative, continuity, visitor journey, and Pages composition. GitHackforFun owns game and integration implementation. Coordination remains in [StoryBuilder issue #36](https://github.com/TrentBest/StoryBuilder/issues/36); no approval is implied.
 - **CiAi:** GitHackforFun's Pages workflow delegates to CiAi's reusable deployment workflow pinned at `bad4febf3eb45233f8d824842b339c5c6ed1a7b2`. The deployment uses `actions/deploy-pages` pinned at `d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e`. Checkout and Pages artifact actions are pinned in the caller workflow.
 
-## Pages deployment
+## Browser-local Pages client
 
-The live site at [trentbest.github.io/GitHackforFun](https://trentbest.github.io/GitHackforFun/) is a static cinematic introduction and source-linked Observatory. It has a visual trace of the implemented command/visualization chain, not live telemetry. It is not a playable browser game, a running WebApp host, or proof of a GPU/presented frame.
+`GitHackforFun.MineKeeper.Web` is a .NET 10 Blazor WebAssembly client that references Core and UserIO. The Pages workflow publishes it, copies the publish `wwwroot` into `site/minekeeper/`, validates the relative base URL and local Blazor bootstrap, and then passes the exact validated site artifact to the pinned CiAi deployment adapter.
 
-The first deployment completed successfully in [GitHackforFun Pages run 48246852755](https://github.com/TrentBest/GitHackforFun/actions/runs/48246852755), for candidate SHA `88c03618fd4e8c5c2a26b4420ce635f18eaa328f`. The site build validates the source and uploads the exact Pages artifact; the deployment job alone receives Pages write/OIDC permissions. The workflow is scoped to `development`.
+The client runs one local MinesweeperSession in the browser. Reveal/flag gestures become the existing semantic intent request and pass through MinesweeperIntentDispatcher. Its `LocalSessionAuthorizer` is deliberately bound to the single in-memory session and supports only RevealCell/ToggleFlag. It is suitable only for local single-player gameplay; it does not authenticate a remote user, protect a server-side session, or authorize network actions.
+
+The client supports Recruit, Surveyor, and Commander board presets, reveal, context-menu flagging, touch flag mode, counters, win/loss feedback, reset of the original seeded layout, and new local surveys. It is not an ASP.NET Core server, not a WebApp adapter, and not a canonical FSM_COS RuntimeAssembly-backed Experience. Keyboard/voice/controller input, dimensional unfolding, FPS traversal, multiplayer, and GPU/presented rendering remain unimplemented.
+
+The root Pages experience remains the cinematic Hollow Signal introduction and source-linked Observatory. Its board illustration is not the playable surface; the actual client is `/minekeeper/`. StoryBuilder owns the visitor journey and visual composition; GitHackforFun owns the domain and browser-client implementation. Coordination is tracked in [StoryBuilder issue #36](https://github.com/TrentBest/StoryBuilder/issues/36). The initial static-only deployment [run 48246852755](https://github.com/TrentBest/GitHackforFun/actions/runs/48246852755) does not verify this new client. The new candidate must pass Pages validation and CiAi deployment before being called live.
 
 ## Verification evidence
+
+- Core / GUI.Core / FSM_UserIO suite: 33/33 passed on the Mine Keeper candidate in [Core Tests run 48456948256](https://github.com/TrentBest/GitHackforFun/actions/runs/48456948256).
+- Renderer / Visualize integration: 2/2 passed on the same candidate in [run 48456948117](https://github.com/TrentBest/GitHackforFun/actions/runs/48456948117).
+- Mine Keeper Blazor WebAssembly publish completed successfully in [Pages run 48456948493](https://github.com/TrentBest/GitHackforFun/actions/runs/48456948493); the Pages validation gate then failed because its required legacy phrase `not implemented yet` was absent from the updated closing copy. The artifact staging step itself succeeded. This is a content-validator failure, not a compile failure; a corrected candidate must rerun the gate.
 
 - [Core Tests run 48253156479](https://github.com/TrentBest/GitHackforFun/actions/runs/48253156479): **33/33 passed** on candidate `40036f79205c6fa00da433853e54d14dbb4c9cce`. Includes domain/reset, session continuity, revision, FSM_UserIO translation/dispatch, and GUI.Core projection tests.
 - [Renderer / Visualize run 48253156537](https://github.com/TrentBest/GitHackforFun/actions/runs/48253156537): **2/2 passed** on the same candidate.
@@ -89,8 +97,9 @@ The SimpleDemos Minesweeper domain and draft WPF proposal were reviewed. It has 
 
 ## Next integration gates
 
-1. Agree and verify the canonical WebApp execution-owner / RuntimeAssembly boundary before adding a GitHackforFun browser adapter. Do not create a parallel heartbeat or duplicate game rules in JavaScript.
-2. Build a real accessible 2D presentation against the existing session, GUI tree, semantic command, authorization, and dispatch contracts.
+1. Pass the corrected Pages validation and verify the deployed local client in a browser.
+2. Agree and verify the canonical WebApp execution-owner / RuntimeAssembly boundary before adding a WebApp adapter. Do not create a parallel heartbeat or duplicate game rules in JavaScript.
+3. Add keyboard and assistive-technology navigation for the board; retain pointer and touch interaction.
 3. Extend Renderer/Visualize toward a real host presentation surface through the owning host/rendering domains.
 4. Implement the 2D-to-3D transition as a presentation transform over the same session and cell identities, with reduced-motion and input-gating behavior.
 5. Add first-person traversal and single-player objectives before any multiplayer work.
