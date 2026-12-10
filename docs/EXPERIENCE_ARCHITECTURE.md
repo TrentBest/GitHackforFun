@@ -10,7 +10,7 @@ The first proof is a complete 2D Minesweeper game. The signature reveal maps tha
 
 | Stage | Player experience | Domain behavior | Status |
 |---|---|---|---|
-| 2D survey | Familiar Minesweeper board | Seeded board, reveal, flag, adjacency, win/loss | Core/session rules and browser-local Blazor WebAssembly client implemented; Core/UserIO CI passed; Pages publication pending |
+| 2D survey | Familiar Minesweeper board | Seeded board, reveal, flag, adjacency, win/loss | Core/session rules and browser-local Blazor WebAssembly client implemented and deployed; Core/UserIO CI passed 33/33 |
 | Dimensional shift | Board unfolds into 3D | Same cell IDs, hazards, reveals, and flags | Planned |
 | Mine traversal | FPS exploration | Spatial movement, cell interaction, hazard/objective rules | Planned |
 | Beacon Run | Team capture-the-flag | Team/session state, flags, scoring, synchronized commands | Planned; networking not implemented |

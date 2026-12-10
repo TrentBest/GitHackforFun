@@ -7,7 +7,7 @@
 - Repository: [TrentBest/GitHackforFun](https://github.com/TrentBest/GitHackforFun)
 - Default/reference branch: `master` (unchanged)
 - Active implementation branch: `development`
-- Current implementation candidate: `1aaee07a4fa0bfd9a265223b765459cc59d2d365` (Pages artifact validation is still being corrected; see current CI evidence below).
+- Current implementation and deployed Pages candidate: `9495410446387a8be1bbc2466857e32b08591c33`.
 - Branch inventory: `development`, `master`, `FSM_AbstractionBuildout`.
 - The extra branch contains no commits unique to `development`. Sith Policy run [48253156528](https://github.com/TrentBest/GitHackforFun/actions/runs/48253156528) fails because the repository has three branches instead of the required two. The extra branch has not been deleted; cleanup remains an owner action.
 - No release, package publication, `master` change, secret change, or branch deletion was performed.
@@ -44,7 +44,7 @@ Source: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGa
 
 - Core, GUI.Core, FSM_UserIO adapter, and dispatcher suite: **33/33 passed** in [Core Tests run 48253156479](https://github.com/TrentBest/GitHackforFun/actions/runs/48253156479), on commit `25660b7506d8b0f0276054b52910e72eacdf9996`.
 - Renderer / Visualize integration: **2/2 passed** in [run 48253156537](https://github.com/TrentBest/GitHackforFun/actions/runs/48253156537), on the same commit.
-- Pages validation, artifact upload, and CiAi deployment: successful in [Pages run 48246852755](https://github.com/TrentBest/GitHackforFun/actions/runs/48246852755), deploying the static introduction at [trentbest.github.io/GitHackforFun](https://trentbest.github.io/GitHackforFun/). This deployment was for candidate `88c03618fd4e8c5c2a26b4420ce635f18eaa328f`; later commits in this slice changed Core and documentation, not the deployed site.
+- Pages build, artifact validation, artifact upload, and CiAi deployment of the playable browser client: **success** in [run 48484216493](https://github.com/TrentBest/GitHackforFun/actions/runs/48484216493), deploying candidate `9495410446387a8be1bbc2466857e32b08591c33` to [trentbest.github.io/GitHackforFun](https://trentbest.github.io/GitHackforFun/) and the game at [/minekeeper/](https://trentbest.github.io/GitHackforFun/minekeeper/).
 - Sith Policy: failed in [run 48253156528](https://github.com/TrentBest/GitHackforFun/actions/runs/48253156528) solely because the third branch remains.
 
 ## Not implemented or not verified
@@ -59,7 +59,7 @@ Source: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGa
 
 ## Pages and StoryBuilder
 
-- The current Pages candidate contains a cinematic static introduction and source-linked Observatory plus a browser-local playable Mine Keeper client at `/minekeeper/`. It is not a WebApp server host or canonical FSM_COS RuntimeAssembly-backed Experience.
+- The deployed Pages site contains a cinematic static introduction and source-linked Observatory plus a browser-local playable Mine Keeper client at `/minekeeper/`. It is not a WebApp server host or canonical FSM_COS RuntimeAssembly-backed Experience.
 - The site uses a visual trace to explain the verified command/visualization pipeline; it is not live telemetry.
 - StoryBuilder issue [#36](https://github.com/TrentBest/StoryBuilder/issues/36) remains the coordination point for narrative, visitor journey, and Pages composition. GitHackforFun owns domain and integration code. No StoryBuilder approval is implied by deployment.
 - CiAi deployment is pinned to reusable workflow commit `bad4febf3eb45233f8d824842b339c5c6ed1a7b2`; the Pages run above is the deployment evidence.
