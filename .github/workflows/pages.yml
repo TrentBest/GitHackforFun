@@ -50,8 +50,15 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
-      - name: Publish the C# browser client into the Pages artifact
-        run: dotnet publish src/GitHackforFun.MineKeeper.Web/GitHackforFun.MineKeeper.Web.csproj --configuration Release --output site/minekeeper
+      - name: Publish the C# browser client
+        run: dotnet publish src/GitHackforFun.MineKeeper.Web/GitHackforFun.MineKeeper.Web.csproj --configuration Release --output "$RUNNER_TEMP/minekeeper-publish"
+
+      - name: Stage the published static site at the Pages subpath
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p site/minekeeper
+          cp -a "$RUNNER_TEMP/minekeeper-publish/wwwroot/." site/minekeeper/
 
       - name: Validate content, accessibility landmarks, browser artifact, and status disclosures
         run: python3 tools/validate_pages.py
