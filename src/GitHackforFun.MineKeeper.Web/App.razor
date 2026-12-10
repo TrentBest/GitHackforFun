@@ -36,12 +36,12 @@
 
             <div class="toolbar" aria-label="Game controls">
                 <div class="difficulty" role="group" aria-label="Survey field size">
-                    <button type="button" class="@DifficultyClass("Recruit")" @onclick='() => NewSurvey("Recruit")'>Recruit</button>
-                    <button type="button" class="@DifficultyClass("Surveyor")" @onclick='() => NewSurvey("Surveyor")'>Surveyor</button>
-                    <button type="button" class="@DifficultyClass("Commander")" @onclick='() => NewSurvey("Commander")'>Commander</button>
+                    <button type="button" class='@DifficultyClass("Recruit")' @onclick='() => NewSurvey("Recruit")'>Recruit</button>
+                    <button type="button" class='@DifficultyClass("Surveyor")' @onclick='() => NewSurvey("Surveyor")'>Surveyor</button>
+                    <button type="button" class='@DifficultyClass("Commander")' @onclick='() => NewSurvey("Commander")'>Commander</button>
                 </div>
                 <div class="actions">
-                    <button type="button" class="mode-button @(_flagMode ? "selected" : "")" aria-pressed="@_flagMode" @onclick="ToggleMode">@(_flagMode ? "⚑ Flag mode on" : "⌖ Reveal mode")</button>
+                    <button type="button" class='mode-button @(_flagMode ? "selected" : "")' aria-pressed="@_flagMode" @onclick="ToggleMode">@(_flagMode ? "⚑ Flag mode on" : "⌖ Reveal mode")</button>
                     <button type="button" class="reset-button" @onclick="ResetSurvey">↻ Reset field</button>
                 </div>
             </div>
