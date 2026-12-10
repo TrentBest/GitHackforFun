@@ -34,6 +34,9 @@ code { color: #b7f5f1; }
 .console-head h2, .field-notes h2 { margin: 0; font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.035em; }
 .status-pill { display: inline-flex; align-items: center; gap: .55rem; padding: .45rem .7rem; border: 1px solid var(--line); border-radius: 999px; color: #b7e8c9; font: .68rem ui-monospace, monospace; letter-spacing: .1em; }
 .status-dot { width: .45rem; height: .45rem; border-radius: 50%; background: #73d99b; box-shadow: 0 0 12px #73d99b; }
+.status-pill.lost { color: #ffaaa2; border-color: rgba(255, 119, 120, .4); }
+.status-pill.lost .status-dot { background: #ff7778; box-shadow: 0 0 12px #ff7778; }
+.status-pill.won { color: #b7e8c9; border-color: rgba(115, 217, 155, .45); }
 .readouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 1.5rem 0; }
 .readout { padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .75rem; background: rgba(2, 12, 21, .48); }
 .readout span { display: block; color: var(--muted); font: .62rem ui-monospace, monospace; letter-spacing: .12em; }
@@ -46,7 +49,7 @@ code { color: #b7f5f1; }
 .reset-button { color: var(--amber); border-color: rgba(240, 185, 107, .4); }
 .instructions { color: var(--muted); font-size: .85rem; }
 .board-scroll { max-width: 100%; overflow: auto; padding: .85rem; border: 1px solid var(--line); border-radius: .8rem; background: radial-gradient(ellipse at 50% 0%, rgba(60, 135, 154, .15), transparent 65%), #06111b; }
-.board { display: grid; gap: 4px; width: max(100%, min(100%, 720px)); margin: auto; }
+.board { display: grid; gap: 4px; width: 100%; min-width: max(100%, calc(var(--columns) * 2.35rem)); margin: auto; }
 .cell { display: grid; place-items: center; min-width: 2rem; min-height: 2.35rem; padding: 0; border: 1px solid rgba(151, 200, 216, .27); border-radius: 4px; font: 800 .9rem ui-monospace, monospace; transition: background .12s, border-color .12s, transform .12s; }
 .cell.hidden { color: #a9d7df; background: linear-gradient(145deg, #29485a, #132a3b); box-shadow: inset 0 1px rgba(255,255,255,.06), 0 2px 5px rgba(0,0,0,.2); cursor: pointer; }
 .cell.hidden:hover { border-color: var(--cyan); background: #31576a; transform: translateY(-1px); }
