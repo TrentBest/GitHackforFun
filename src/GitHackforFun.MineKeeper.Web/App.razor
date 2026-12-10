@@ -1,0 +1,207 @@
+@using GitHackforFun.MineKeeper.Web
+
+<PageTitle>Mine Keeper | The Hollow Signal</PageTitle>
+
+<div class="shell">
+    <header class="masthead">
+        <a class="brand" href="../" aria-label="Return to The Hollow Signal">
+            <span class="brand-mark" aria-hidden="true">G</span>
+            <span>GITHACKFORFUN <span class="slash">/</span> SURVEY DIVISION</span>
+        </a>
+        <span class="transmission">LOCAL SESSION · MAP ROOM 04</span>
+    </header>
+
+    <main>
+        <section class="intro" aria-labelledby="title">
+            <p class="eyebrow">THE HOLLOW SIGNAL · FIELD CONSOLE</p>
+            <h1 id="title">Mine Keeper</h1>
+            <p class="lede">The settlement went silent. The survey grid did not. Clear the safe ground, mark the hazards, and bring the map back online.</p>
+            <p class="provenance">A browser-local game session running the repository's C# <code>GitHackforFun.Core</code> rules through the FSM_UserIO intent and authorization boundary.</p>
+        </section>
+
+        <section class="console" aria-label="Mine Keeper game">
+            <div class="console-head">
+                <div>
+                    <p class="eyebrow">ACTIVE SURVEY</p>
+                    <h2>Extraction field 04</h2>
+                </div>
+                <div class="status-pill" aria-live="polite"><span class="status-dot"></span>@StatusLabel</div>
+            </div>
+
+            <div class="readouts" aria-label="Game counters">
+                <div class="readout"><span>HAZARD MARKS</span><strong>@_session.Game.FlagCount.ToString("00")</strong></div>
+                <div class="readout"><span>MARKS REMAINING</span><strong>@(_session.Game.Configuration.MineCount - _session.Game.FlagCount).ToString("00")</strong></div>
+                <div class="readout"><span>SAFE CELLS</span><strong>@_session.Game.RemainingSafeCells.ToString("000")</strong></div>
+            </div>
+
+            <div class="toolbar" aria-label="Game controls">
+                <div class="difficulty" role="group" aria-label="Survey field size">
+                    <button type="button" class="@DifficultyClass("Recruit")" @onclick="() => NewSurvey("Recruit")">Recruit</button>
+                    <button type="button" class="@DifficultyClass("Surveyor")" @onclick="() => NewSurvey("Surveyor")">Surveyor</button>
+                    <button type="button" class="@DifficultyClass("Commander")" @onclick="() => NewSurvey("Commander")">Commander</button>
+                </div>
+                <div class="actions">
+                    <button type="button" class="mode-button @(_flagMode ? "selected" : "")" aria-pressed="@_flagMode" @onclick="ToggleMode">@(_flagMode ? "⚑ Flag mode on" : "⌖ Reveal mode")</button>
+                    <button type="button" class="reset-button" @onclick="ResetSurvey">↻ Reset field</button>
+                </div>
+            </div>
+
+            <p class="instructions">Select a tile to reveal it. Right-click to mark a hazard, or switch to Flag mode for touch screens. The first accepted reveal is safe. Numbers report adjacent hazards.</p>
+
+            <div class="board-scroll" tabindex="0" aria-label="Scrollable survey board">
+                <div class="board" role="group" aria-label="@($"{_difficulty} survey board, {_session.Game.Configuration.Width} columns by {_session.Game.Configuration.Height} rows")" style="@($"grid-template-columns: repeat({_session.Game.Configuration.Width}, minmax(2rem, 1fr));")">
+                    @foreach (var cell in _session.Game.GetCells())
+                    {
+                        <button @key="(cell.Row, cell.Column)"
+                                type="button"
+                                class="@CellClass(cell)"
+                                aria-label="@CellLabel(cell)"
+                                aria-disabled="@(cell.State == CellState.Revealed || _session.Game.Status != GameStatus.InProgress)"
+                                disabled="@(cell.State == CellState.Revealed || _session.Game.Status != GameStatus.InProgress)"
+                                @onclick="() => HandleCell(cell.Row, cell.Column, false)"
+                                @oncontextmenu="() => HandleCell(cell.Row, cell.Column, true)"
+                                @oncontextmenu:preventDefault="true">
+                            @CellGlyph(cell)
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <div class="console-foot">
+                <p role="status" aria-live="polite">@_message</p>
+                <span>SESSION @SessionShortId · REV @_session.Game.Revision</span>
+            </div>
+        </section>
+
+        <section class="field-notes">
+            <div>
+                <p class="eyebrow">FIELD NOTES</p>
+                <h2>One board. One source of truth.</h2>
+                <p>Reveal, flag, flood-fill, first-reveal safety, win/loss, reset, and cell state are executed by <code>GitHackforFun.Core</code>. Browser gestures become semantic requests, pass through a local-session authorizer, and dispatch into the same live game object.</p>
+            </div>
+            <div class="notes-list">
+                <p><span>01</span> C# domain rules — no JavaScript rules clone.</p>
+                <p><span>02</span> FSM_UserIO semantic intent adapter.</p>
+                <p><span>03</span> Explicit browser-local authorization boundary.</p>
+                <p><span>04</span> Same-session reset and monotonic revision.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a href="../">← Return to The Hollow Signal Observatory</a>
+        <span>LOCAL SINGLE-PLAYER · NO SERVER OR MULTIPLAYER CLAIM</span>
+    </footer>
+</div>
+
+@code {
+    private MinesweeperSession _session = CreateSession("Surveyor");
+    private IMinesweeperIntentAuthorizer _authorizer = default!;
+    private string _difficulty = "Surveyor";
+    private bool _flagMode;
+    private string _message = "Survey link established. Your first reveal is protected.";
+    private string SessionShortId => _session.SessionId.ToString("N")[..8].ToUpperInvariant();
+    private string StatusLabel => _session.Game.Status switch
+    {
+        GameStatus.Won => "FIELD SECURED",
+        GameStatus.Lost => "HAZARD DETONATED",
+        _ => "SIGNAL STABLE"
+    };
+
+    protected override void OnInitialized()
+    {
+        _authorizer = new LocalSessionAuthorizer(_session);
+    }
+
+    private static MinesweeperSession CreateSession(string difficulty)
+    {
+        var configuration = difficulty switch
+        {
+            "Recruit" => new BoardConfiguration(9, 9, 10),
+            "Commander" => new BoardConfiguration(30, 16, 99),
+            _ => new BoardConfiguration(16, 16, 40)
+        };
+        return MinesweeperSession.Create(configuration, Random.Shared.Next());
+    }
+
+    private void NewSurvey(string difficulty)
+    {
+        _difficulty = difficulty;
+        _session = CreateSession(difficulty);
+        _authorizer = new LocalSessionAuthorizer(_session);
+        _flagMode = false;
+        _message = $"{difficulty} field initialized. New local session established.";
+    }
+
+    private void ResetSurvey()
+    {
+        _session.Game.Reset();
+        _flagMode = false;
+        _message = "Field reset to its original seeded layout. Session identity preserved.";
+    }
+
+    private void ToggleMode()
+    {
+        _flagMode = !_flagMode;
+        _message = _flagMode ? "Flag mode armed. Select a tile to mark or clear a hazard." : "Reveal mode active.";
+    }
+
+    private void HandleCell(int row, int column, bool contextFlag)
+    {
+        if (_session.Game.Status != GameStatus.InProgress)
+            return;
+
+        var action = contextFlag || _flagMode
+            ? MinesweeperInputAction.ToggleFlag
+            : MinesweeperInputAction.RevealCell;
+        var request = MinesweeperIntentAdapter.Translate(action, row, column);
+        var result = MinesweeperIntentDispatcher.Dispatch(_session, request, _authorizer);
+        _message = result.Status switch
+        {
+            MinesweeperDispatchStatus.Applied when action == MinesweeperInputAction.ToggleFlag => "Hazard marker updated.",
+            MinesweeperDispatchStatus.Applied when _session.Game.Status == GameStatus.Won => "All safe ground cleared. The extraction field is secure.",
+            MinesweeperDispatchStatus.Applied when _session.Game.Status == GameStatus.Lost => "Hazard triggered. The field has exposed its remaining mines.",
+            MinesweeperDispatchStatus.Applied => "Survey data received.",
+            MinesweeperDispatchStatus.Denied => "The local session declined this request.",
+            MinesweeperDispatchStatus.Unsupported => "Unsupported survey command.",
+            _ => "That tile cannot accept this action."
+        };
+    }
+
+    private string DifficultyClass(string value) =>
+        _difficulty == value ? "difficulty-button active" : "difficulty-button";
+
+    private string CellClass(CellSnapshot cell)
+    {
+        if (cell.State == CellState.Flagged) return "cell flagged";
+        if (cell.State == CellState.Hidden) return "cell hidden";
+        if (cell.IsMine) return "cell revealed mine";
+        return $"cell revealed number-{cell.AdjacentMines}";
+    }
+
+    private static string CellGlyph(CellSnapshot cell) => cell.State switch
+    {
+        CellState.Flagged => "⚑",
+        CellState.Hidden => "",
+        _ when cell.IsMine => "✹",
+        _ when cell.AdjacentMines == 0 => "",
+        _ => cell.AdjacentMines.ToString()
+    };
+
+    private static string CellLabel(CellSnapshot cell) => cell.State switch
+    {
+        CellState.Flagged => $"Row {cell.Row + 1}, column {cell.Column + 1}, marked as a hazard.",
+        CellState.Hidden => $"Row {cell.Row + 1}, column {cell.Column + 1}, hidden.",
+        _ when cell.IsMine => $"Row {cell.Row + 1}, column {cell.Column + 1}, mine.",
+        _ when cell.AdjacentMines == 0 => $"Row {cell.Row + 1}, column {cell.Column + 1}, clear.",
+        _ => $"Row {cell.Row + 1}, column {cell.Column + 1}, {cell.AdjacentMines} adjacent hazards."
+    };
+
+    private sealed class LocalSessionAuthorizer(MinesweeperSession ownedSession) : IMinesweeperIntentAuthorizer
+    {
+        public bool IsAuthorized(MinesweeperSession session, MinesweeperIntentRequest request) =>
+            ReferenceEquals(session, ownedSession) &&
+            (request.Intent.Name == MinesweeperIntentNames.RevealCell ||
+             request.Intent.Name == MinesweeperIntentNames.ToggleFlag);
+    }
+}
