@@ -7,7 +7,7 @@
 - Repository: [TrentBest/GitHackforFun](https://github.com/TrentBest/GitHackforFun)
 - Default/reference branch: `master` (unchanged)
 - Active implementation branch: `development`
-- Current `development` head: `ecfe69253d8cb30ca04cdda2a64be45a538e3a8a` (Sith Policy evidence refresh). The latest code/documentation candidate verified by Core and Renderer/Visualize CI is `e2d908a7e563c7fe5b2c7781ed363cb6527b0115`.
+- Current `development` head: `82e0619cf5e1c3f5318d860769f79c5343f1c0be` (documentation and StoryBuilder handoff refresh). The latest code/documentation candidate verified by Core and Renderer/Visualize CI is `e2d908a7e563c7fe5b2c7781ed363cb6527b0115`.
 - Branch inventory: `development`, `master`, `FSM_AbstractionBuildout`.
 - `FSM_AbstractionBuildout` is an ancestor of `development` and contains no commits unique to it; `development` is 184 commits ahead. Sith Policy run [48946229453](https://github.com/TrentBest/GitHackforFun/actions/runs/48946229453) fails because the repository has three branches instead of the required two. The extra branch has not been deleted; cleanup remains an owner action.
 - No release, package publication, `master` change, secret change, or branch deletion was performed.
