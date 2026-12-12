@@ -146,3 +146,11 @@ The Blazor WebAssembly client is now live at https://trentbest.github.io/GitHack
 The deployed Mine Keeper client now supports browser-native keyboard use through ordinary focusable buttons: Tab moves among available cells and Enter/Space activates the focused cell. Pointer reveal, right-click flagging, and explicit Flag Mode for touch are also implemented. This is not a host-level FSM_UserIO physical-device adapter, and it does not imply arrow-key movement, voice, or controller support. The live client remains browser-local single-player WebAssembly.
 
 A real-browser automation suite is still missing. The next quality gate should exercise reveal, flag, reset, win/loss, keyboard activation, responsive layouts, and `/GitHackforFun/minekeeper/` subpath navigation before any new Pages publication. Keep this distinction visible in the Map Room's control legend and Observatory: browser-native input is implemented; repeatable browser automation is not yet verified.
+
+## Verification refresh — 2026-12-12
+
+The latest source/documentation candidate `e2d908a7e563c7fe5b2c7781ed363cb6527b0115` passed the Core / GUI.Core / FSM_UserIO adapter and dispatcher workflow [48946229452](https://github.com/TrentBest/GitHackforFun/actions/runs/48946229452) and the Renderer / Visualize integration workflow [48946229478](https://github.com/TrentBest/GitHackforFun/actions/runs/48946229478). The later `development` head includes documentation refreshes and the automated Sith Policy evidence commit; no game-code changes were made after that tested candidate in this documentation pass.
+
+The current Sith Policy run [48946229453](https://github.com/TrentBest/GitHackforFun/actions/runs/48946229453) remains red because `FSM_AbstractionBuildout` is still an additional branch. It is an ancestor of `development` (development is 184 commits ahead; the extra branch has no unique commits). The branch has intentionally not been deleted; branch cleanup remains an owner action.
+
+No new Pages deployment was performed. The existing live Map Room and Hollow Signal entry remain the public review targets above. Please carry forward the native Tab/Enter/Space support in the control legend, and do not imply arrow-key navigation or automated browser verification until those are implemented and tested.
