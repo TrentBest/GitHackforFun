@@ -1,15 +1,15 @@
 # GitHackforFun — Current Implementation Status
 
-> Authoritative snapshot for `development`, updated 2026-12-10. Use the linked source and workflow runs as the verification record.
+> Authoritative snapshot for `development`, updated 2026-12-12. Use the linked source and workflow runs as the verification record.
 
 ## Repository and governance
 
 - Repository: [TrentBest/GitHackforFun](https://github.com/TrentBest/GitHackforFun)
 - Default/reference branch: `master` (unchanged)
 - Active implementation branch: `development`
-- Current implementation and deployed Pages candidate: `9495410446387a8be1bbc2466857e32b08591c33`.
+- Current `development` head: `ecfe69253d8cb30ca04cdda2a64be45a538e3a8a` (Sith Policy evidence refresh). The latest code/documentation candidate verified by Core and Renderer/Visualize CI is `e2d908a7e563c7fe5b2c7781ed363cb6527b0115`.
 - Branch inventory: `development`, `master`, `FSM_AbstractionBuildout`.
-- The extra branch contains no commits unique to `development`. Sith Policy run [48253156528](https://github.com/TrentBest/GitHackforFun/actions/runs/48253156528) fails because the repository has three branches instead of the required two. The extra branch has not been deleted; cleanup remains an owner action.
+- `FSM_AbstractionBuildout` is an ancestor of `development` and contains no commits unique to it; `development` is 184 commits ahead. Sith Policy run [48946229453](https://github.com/TrentBest/GitHackforFun/actions/runs/48946229453) fails because the repository has three branches instead of the required two. The extra branch has not been deleted; cleanup remains an owner action.
 - No release, package publication, `master` change, secret change, or branch deletion was performed.
 
 ## Implemented domain
@@ -42,10 +42,10 @@ Source: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGa
 
 ## Verification evidence
 
-- Core, GUI.Core, FSM_UserIO adapter, and dispatcher suite: **33/33 passed** in [Core Tests run 48253156479](https://github.com/TrentBest/GitHackforFun/actions/runs/48253156479), on commit `25660b7506d8b0f0276054b52910e72eacdf9996`.
-- Renderer / Visualize integration: **2/2 passed** in [run 48253156537](https://github.com/TrentBest/GitHackforFun/actions/runs/48253156537), on the same commit.
+- Core, GUI.Core, FSM_UserIO adapter, and dispatcher suite: **33/33 passed** in [Core Tests run 48946229452](https://github.com/TrentBest/GitHackforFun/actions/runs/48946229452), on commit `e2d908a7e563c7fe5b2c7781ed363cb6527b0115`.
+- Renderer / Visualize integration: **2/2 passed** in [run 48946229478](https://github.com/TrentBest/GitHackforFun/actions/runs/48946229478), on commit `e2d908a7e563c7fe5b2c7781ed363cb6527b0115`.
 - Pages build, artifact validation, artifact upload, and CiAi deployment of the playable browser client: **success** in [run 48484216493](https://github.com/TrentBest/GitHackforFun/actions/runs/48484216493), deploying candidate `9495410446387a8be1bbc2466857e32b08591c33` to [trentbest.github.io/GitHackforFun](https://trentbest.github.io/GitHackforFun/) and the game at [/minekeeper/](https://trentbest.github.io/GitHackforFun/minekeeper/).
-- Sith Policy: failed in [run 48253156528](https://github.com/TrentBest/GitHackforFun/actions/runs/48253156528) solely because the third branch remains.
+- Sith Policy: failed in [run 48946229453](https://github.com/TrentBest/GitHackforFun/actions/runs/48946229453) solely because the third branch remains.
 
 ## Not implemented or not verified
 
