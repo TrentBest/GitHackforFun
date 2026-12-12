@@ -38,7 +38,7 @@ Source: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGa
 - Browser actions are translated through `MinesweeperIntentAdapter` and applied by `MinesweeperIntentDispatcher` to the same `MinesweeperSession`. The local authorizer accepts only the in-memory session instance it owns and the two supported semantic intent names. It is intentionally a local single-player policy, not an authentication or remote-host authorization mechanism.
 - Reset calls `MinesweeperGame.Reset()` and preserves the game object and session ID; choosing a new difficulty creates a new local session.
 - Pages builds the app and stages the published `wwwroot` into `site/minekeeper/`. The relative base URL allows hosting under the repository subpath. The app is static WebAssembly; it does not run an ASP.NET Core server and is not the canonical WebApp/FSM_COS RuntimeAssembly execution path.
-- Browser input is currently pointer/touch plus right-click/explicit flag mode. Physical keyboard/voice/controller capture is not connected. Dimensional unfolding, FPS traversal, and Beacon Run remain planned.
+- Browser input supports native keyboard operation through focusable HTML buttons (Tab to move between available cells; Enter/Space to activate), pointer click, right-click flagging, and explicit Flag Mode for touch. This is browser-native control, not an FSM_UserIO physical-device adapter; arrow-key board navigation, voice, and controller capture are not connected. Automated real-browser interaction tests are not yet present. Dimensional unfolding, FPS traversal, and Beacon Run remain planned.
 
 ## Verification evidence
 
@@ -66,7 +66,7 @@ Source: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGa
 
 ## Next engineering gates
 
-1. Complete Pages artifact validation and verify the deployed `/minekeeper/` client in a real browser.
+1. Add automated real-browser smoke tests for reveal, flag, reset, win/loss, keyboard activation, responsive layout, and repository-subpath navigation; then verify the deployed `/minekeeper/` client in a real browser.
 2. Coordinate with WebApp on the canonical browser host boundary; do not represent the static local client as a WebApp/FSM_COS Experience.
 3. Add the dimensional transition as a projection of the same session and cell identities.
 4. Add first-person traversal and single-player objectives before multiplayer.
