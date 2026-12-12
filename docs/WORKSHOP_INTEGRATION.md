@@ -76,7 +76,7 @@ This is a verified frame-contract and provenance path. The result is a determini
 
 The client runs one local MinesweeperSession in the browser. Reveal/flag gestures become the existing semantic intent request and pass through MinesweeperIntentDispatcher. Its `LocalSessionAuthorizer` is deliberately bound to the single in-memory session and supports only RevealCell/ToggleFlag. It is suitable only for local single-player gameplay; it does not authenticate a remote user, protect a server-side session, or authorize network actions.
 
-The client supports Recruit, Surveyor, and Commander board presets, reveal, context-menu flagging, touch flag mode, counters, win/loss feedback, reset of the original seeded layout, and new local surveys. It is not an ASP.NET Core server, not a WebApp adapter, and not a canonical FSM_COS RuntimeAssembly-backed Experience. Keyboard/voice/controller input, dimensional unfolding, FPS traversal, multiplayer, and GPU/presented rendering remain unimplemented.
+The client supports Recruit, Surveyor, and Commander board presets, reveal, context-menu flagging, touch flag mode, counters, win/loss feedback, reset of the original seeded layout, and new local surveys. It is not an ASP.NET Core server, not a WebApp adapter, and not a canonical FSM_COS RuntimeAssembly-backed Experience. Native browser keyboard operation is available through focusable buttons (Tab navigation and Enter/Space activation), alongside pointer and touch interaction. This is not a host-level FSM_UserIO physical-device adapter; arrow-key board navigation, voice/controller capture, dimensional unfolding, FPS traversal, multiplayer, and GPU/presented rendering remain unimplemented. Automated real-browser interaction tests are still a verification gap.
 
 The root Pages experience remains the cinematic Hollow Signal introduction and source-linked Observatory. Its board illustration is not the playable surface; the actual client is `/minekeeper/`. StoryBuilder owns the visitor journey and visual composition; GitHackforFun owns the domain and browser-client implementation. Coordination is tracked in [StoryBuilder issue #36](https://github.com/TrentBest/StoryBuilder/issues/36). The initial static-only deployment [run 48246852755](https://github.com/TrentBest/GitHackforFun/actions/runs/48246852755) is historical only. The browser-local client is now live following successful validation, artifact upload, and CiAi deployment in [run 48484216493](https://github.com/TrentBest/GitHackforFun/actions/runs/48484216493).
 
@@ -99,7 +99,7 @@ The SimpleDemos Minesweeper domain and draft WPF proposal were reviewed. It has 
 
 1. Pass the corrected Pages validation and verify the deployed local client in a browser.
 2. Agree and verify the canonical WebApp execution-owner / RuntimeAssembly boundary before adding a WebApp adapter. Do not create a parallel heartbeat or duplicate game rules in JavaScript.
-3. Add keyboard and assistive-technology navigation for the board; retain pointer and touch interaction.
+3. Add automated browser interaction coverage and evaluate a roving-focus/arrow-key board model with assistive-technology testing; retain native Tab/Enter/Space, pointer, and touch interaction.
 3. Extend Renderer/Visualize toward a real host presentation surface through the owning host/rendering domains.
 4. Implement the 2D-to-3D transition as a presentation transform over the same session and cell identities, with reduced-motion and input-gating behavior.
 5. Add first-person traversal and single-player objectives before any multiplayer work.
