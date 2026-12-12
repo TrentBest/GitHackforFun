@@ -1,6 +1,6 @@
 # Workshop Integration Contract
 
-> Current source-backed snapshot for `development`, updated 2026-12-10. A repository dependency or architecture diagram is not proof of a completed host integration.
+> Current source-backed snapshot for `development`, updated 2026-12-12. A repository dependency or architecture diagram is not proof of a completed host integration.
 
 ## Purpose and ownership
 
