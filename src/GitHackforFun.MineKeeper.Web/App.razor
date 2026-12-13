@@ -46,7 +46,7 @@
                 </div>
             </div>
 
-            <p class="instructions">Select a tile to reveal it. Right-click to mark a hazard, or switch to Flag mode for touch screens. The first accepted reveal is safe. Numbers report adjacent hazards.</p>
+            <p class="instructions">Select a tile to reveal it. Double-click a revealed number to clear its unflagged neighbors when your hazard marks match its count. Right-click to mark a hazard, or switch to Flag mode for touch screens. The first accepted reveal is safe.</p>
 
             <div class="board-scroll" tabindex="0" aria-label="Scrollable survey board">
                 <div class="board" role="group" aria-label='@($"{_difficulty} survey board, {_session.Game.Configuration.Width} columns by {_session.Game.Configuration.Height} rows")' style='@($"--columns: {_session.Game.Configuration.Width}; grid-template-columns: repeat({_session.Game.Configuration.Width}, minmax(2rem, 1fr));")'>
@@ -59,6 +59,7 @@
                                 aria-disabled="@(cell.State == CellState.Revealed || _session.Game.Status != GameStatus.InProgress)"
                                 disabled="@(cell.State == CellState.Revealed || _session.Game.Status != GameStatus.InProgress)"
                                 @onclick="() => HandleCell(cell.Row, cell.Column, false)"
+                                @ondblclick="() => HandleChord(cell.Row, cell.Column)"
                                 @oncontextmenu="() => HandleCell(cell.Row, cell.Column, true)"
                                 @oncontextmenu:preventDefault="true">
                             @CellGlyph(cell)
@@ -165,6 +166,24 @@
             MinesweeperDispatchStatus.Denied => "The local session declined this request.",
             MinesweeperDispatchStatus.Unsupported => "Unsupported survey command.",
             _ => "That tile cannot accept this action."
+        };
+    }
+
+    private void HandleChord(int row, int column)
+    {
+        if (_session.Game.Status != GameStatus.InProgress)
+            return;
+
+        var request = MinesweeperIntentAdapter.Translate(MinesweeperInputAction.ChordCell, row, column);
+        var result = MinesweeperIntentDispatcher.Dispatch(_session, request, _authorizer);
+        _message = result.Status switch
+        {
+            MinesweeperDispatchStatus.Applied when _session.Game.Status == GameStatus.Won => "All safe ground cleared. The extraction field is secure.",
+            MinesweeperDispatchStatus.Applied when _session.Game.Status == GameStatus.Lost => "A misplaced hazard mark exposed a mine. The field is lost.",
+            MinesweeperDispatchStatus.Applied => "Numbered-cell chord accepted. Adjacent safe ground revealed.",
+            MinesweeperDispatchStatus.Denied => "The local session declined this request.",
+            MinesweeperDispatchStatus.Unsupported => "Unsupported survey command.",
+            _ => "Chord unavailable: the adjacent hazard marks must match the number."
         };
     }
 
