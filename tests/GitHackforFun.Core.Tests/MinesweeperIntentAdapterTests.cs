@@ -28,6 +28,16 @@ public sealed class MinesweeperIntentAdapterTests
     }
 
     [TestMethod]
+    public void ChordActionProducesUserIoSemanticIntentAndCellAddress()
+    {
+        var request = MinesweeperIntentAdapter.Translate(MinesweeperInputAction.ChordCell, 4, 6);
+
+        Assert.AreEqual(MinesweeperIntentNames.ChordCell, request.Intent.Name);
+        Assert.AreEqual(4, request.Cell.Row);
+        Assert.AreEqual(6, request.Cell.Column);
+    }
+
+    [TestMethod]
     public void GuiCommandIdTranslatesToTheMatchingUserIoIntent()
     {
         var request = MinesweeperIntentAdapter.TranslateCommand(MinesweeperIntentNames.ToggleFlag, 1, 4);
