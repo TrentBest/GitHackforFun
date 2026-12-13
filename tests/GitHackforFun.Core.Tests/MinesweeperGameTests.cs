@@ -167,6 +167,31 @@ public class MinesweeperGameTests
     }
 
     [TestMethod]
+    public void ChordWithMisplacedFlagCanExposeMineAndLose()
+    {
+        var game = MinesweeperGame.Create(new BoardConfiguration(8, 8, 10), 20261212, ensureFirstRevealSafe: false);
+        var cells = game.GetCells();
+        var anchor = cells.First(cell => !cell.IsMine && cell.AdjacentMines == 1 &&
+            cells.Any(other => !other.IsMine &&
+                Math.Abs(other.Row - cell.Row) <= 1 &&
+                Math.Abs(other.Column - cell.Column) <= 1 &&
+                (other.Row != cell.Row || other.Column != cell.Column)));
+        var wrongFlag = cells.First(cell => !cell.IsMine &&
+            Math.Abs(cell.Row - anchor.Row) <= 1 &&
+            Math.Abs(cell.Column - anchor.Column) <= 1 &&
+            (cell.Row != anchor.Row || cell.Column != anchor.Column));
+
+        Assert.IsTrue(game.ToggleFlag(wrongFlag.Row, wrongFlag.Column));
+        game.Reveal(anchor.Row, anchor.Column);
+
+        var changed = game.Chord(anchor.Row, anchor.Column);
+
+        Assert.AreEqual(GameStatus.Lost, game.Status);
+        Assert.IsTrue(changed.Any(cell => cell.IsMine));
+        Assert.AreEqual(1, game.FlagCount);
+    }
+
+    [TestMethod]
     public void ChordRequiresExactAdjacentFlagCountAndDoesNotMutateWhenMismatched()
     {
         var game = MinesweeperGame.Create(new BoardConfiguration(8, 8, 10), 20261212, ensureFirstRevealSafe: false);
