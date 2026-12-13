@@ -41,6 +41,27 @@ public sealed class MinesweeperIntentDispatcherTests
     }
 
     [TestMethod]
+    public void AuthorizedChordCommandMutatesTheLiveSession()
+    {
+        var session = MinesweeperSession.Create(new BoardConfiguration(8, 8, 10), seed: 20261212);
+        var anchor = session.Game.GetCells().First(cell => !cell.IsMine && cell.AdjacentMines > 0);
+        foreach (var mine in session.Game.GetCells().Where(cell =>
+            cell.IsMine &&
+            Math.Abs(cell.Row - anchor.Row) <= 1 &&
+            Math.Abs(cell.Column - anchor.Column) <= 1))
+            session.Game.ToggleFlag(mine.Row, mine.Column);
+        session.Game.Reveal(anchor.Row, anchor.Column);
+
+        var request = MinesweeperIntentAdapter.TranslateCommand(MinesweeperIntentNames.ChordCell, anchor.Row, anchor.Column);
+        var result = MinesweeperIntentDispatcher.Dispatch(
+            session, request, new TestAuthorizer(allowed: true));
+
+        Assert.AreEqual(MinesweeperDispatchStatus.Applied, result.Status);
+        Assert.IsTrue(result.ChangedCells.Count > 0);
+        Assert.AreEqual(session.Game.Revision, result.GameRevision);
+    }
+
+    [TestMethod]
     public void DeniedCommandDoesNotMutateTheSession()
     {
         var session = CreateSession();
