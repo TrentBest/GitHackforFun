@@ -154,3 +154,8 @@ The latest source/documentation candidate `e2d908a7e563c7fe5b2c7781ed363cb6527b0
 The current Sith Policy run [48946229453](https://github.com/TrentBest/GitHackforFun/actions/runs/48946229453) remains red because `FSM_AbstractionBuildout` is still an additional branch. It is an ancestor of `development` (development is 184 commits ahead; the extra branch has no unique commits). The branch has intentionally not been deleted; branch cleanup remains an owner action.
 
 No new Pages deployment was performed. The existing live Map Room and Hollow Signal entry remain the public review targets above. Please carry forward the native Tab/Enter/Space support in the control legend, and do not imply arrow-key navigation or automated browser verification until those are implemented and tested.
+
+
+## Map Room interaction refresh — 2026-12-12
+
+Mine Keeper now exposes classic numbered-cell chord through a double-click on a revealed number. The gesture is accepted only when the number of adjacent hazard marks matches the displayed count; a misplaced mark can still reveal a mine. Present this as a real playable rule only after the current Core/UserIO CI candidate passes. Include the gesture in the Map Room control legend, alongside click-to-reveal, right-click-to-flag, and touch Flag Mode. Do not imply arrow-key navigation, voice/controller capture, multiplayer, or the 2D-to-3D transition is implemented.
