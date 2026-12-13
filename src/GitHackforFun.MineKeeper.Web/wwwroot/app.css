@@ -43,9 +43,11 @@ code { color: #b7f5f1; }
 .readout strong { display: block; margin-top: .25rem; font: 750 1.5rem ui-monospace, monospace; color: var(--cyan); }
 .toolbar { padding: 1rem 0; border-top: 1px solid var(--line); }
 .difficulty { display: flex; gap: .4rem; flex-wrap: wrap; }
-.difficulty-button, .mode-button, .reset-button { padding: .58rem .85rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: rgba(3, 14, 23, .65); cursor: pointer; font-size: .82rem; }
-.difficulty-button.active, .mode-button.selected { color: #06151e; border-color: var(--cyan); background: var(--cyan); font-weight: 800; }
+.difficulty-button, .mode-button, .flag-action-button, .reset-button { padding: .58rem .85rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: rgba(3, 14, 23, .65); cursor: pointer; font-size: .82rem; }
+.difficulty-button.active, .mode-button.selected, .flag-action-button.selected { color: #06151e; border-color: var(--cyan); background: var(--cyan); font-weight: 800; }
 .mode-button { color: var(--cyan); }
+.flag-action-button { color: var(--amber); border-color: rgba(240, 185, 107, .45); }
+.flag-action-button.selected { color: #241708; border-color: var(--amber); background: var(--amber); }
 .reset-button { color: var(--amber); border-color: rgba(240, 185, 107, .4); }
 .instructions { color: var(--muted); font-size: .85rem; }
 .board-scroll { max-width: 100%; overflow: auto; padding: .85rem; border: 1px solid var(--line); border-radius: .8rem; background: radial-gradient(ellipse at 50% 0%, rgba(60, 135, 154, .15), transparent 65%), #06111b; }
