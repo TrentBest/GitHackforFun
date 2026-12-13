@@ -221,6 +221,7 @@
         public bool IsAuthorized(MinesweeperSession session, MinesweeperIntentRequest request) =>
             ReferenceEquals(session, ownedSession) &&
             (request.Intent.Name == MinesweeperIntentNames.RevealCell ||
-             request.Intent.Name == MinesweeperIntentNames.ToggleFlag);
+             request.Intent.Name == MinesweeperIntentNames.ToggleFlag ||
+             request.Intent.Name == MinesweeperIntentNames.ChordCell);
     }
 }
