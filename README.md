@@ -17,7 +17,7 @@ StoryBuilder coordinates the narrative and Pages experience. Fiction supplies pu
 
 ## The signature experience
 
-1. **Survey in 2D.** Play Minesweeper with real board rules, reveal/flag actions, and visible state.
+1. **Survey in 2D.** Play Minesweeper with real board rules, reveal/flag actions, numbered-cell chord, and visible state.
 2. **Unfold into 3D.** Transform the same cells and session into spatial terrain. Lerp positions/scales, slerp orientations where appropriate, and coordinate camera/pivot to make the board appear to rotate into the third dimension.
 3. **Explore in first person.** Traverse the mine and interact with its spatial representation.
 4. **Compete in teams.** Capture the opposing beacon across the minefield. Hazards create meaningful route choices; team play remains planned until networking and recovery are implemented.
@@ -85,3 +85,8 @@ GitHackforFun owns game rules and game-specific composition. StoryBuilder owns s
 - Validate behavior before promoting a capability from planned to implemented/verified.
 
 **AI elbow grease and Jazz hands.**
+
+
+### Numbered-cell chord
+
+Mine Keeper now supports the classic Minesweeper chord action. Double-click a revealed numbered cell after marking the matching number of adjacent hazards; the remaining hidden neighbors are revealed as one game action. A misplaced mark can still detonate a mine. The gesture crosses the same FSM_UserIO semantic-intent, local authorization, and dispatcher boundary as reveal and flag. Automated domain/dispatch tests are being run against the current development candidate; browser-level interaction automation remains a separate quality gate.
