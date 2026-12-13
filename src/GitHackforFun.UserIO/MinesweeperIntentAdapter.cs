@@ -7,13 +7,15 @@ public static class MinesweeperIntentNames
 {
     public const string RevealCell = "githackforfun.minesweeper.reveal-cell";
     public const string ToggleFlag = "githackforfun.minesweeper.toggle-flag";
+    public const string ChordCell = "githackforfun.minesweeper.chord-cell";
 }
 
 /// <summary>Input actions understood by the Minesweeper application, independent of a physical device.</summary>
 public enum MinesweeperInputAction
 {
     RevealCell,
-    ToggleFlag
+    ToggleFlag,
+    ChordCell
 }
 
 /// <summary>A validated, row/column address in the authoritative Minesweeper board.</summary>
@@ -66,6 +68,7 @@ public static class MinesweeperIntentAdapter
         {
             MinesweeperInputAction.RevealCell => new SemanticIntent(MinesweeperIntentNames.RevealCell),
             MinesweeperInputAction.ToggleFlag => new SemanticIntent(MinesweeperIntentNames.ToggleFlag),
+            MinesweeperInputAction.ChordCell => new SemanticIntent(MinesweeperIntentNames.ChordCell),
             _ => throw new ArgumentOutOfRangeException(nameof(action), action, "Unsupported Minesweeper input action.")
         };
 
@@ -80,6 +83,7 @@ public static class MinesweeperIntentAdapter
         {
             MinesweeperIntentNames.RevealCell => MinesweeperInputAction.RevealCell,
             MinesweeperIntentNames.ToggleFlag => MinesweeperInputAction.ToggleFlag,
+            MinesweeperIntentNames.ChordCell => MinesweeperInputAction.ChordCell,
             _ => throw new ArgumentException($"Unsupported Minesweeper GUI command '{commandId}'.", nameof(commandId))
         };
 
