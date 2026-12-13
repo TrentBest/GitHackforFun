@@ -34,7 +34,7 @@ Source: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGa
 ## Browser-local Mine Keeper client
 
 - `src/GitHackforFun.MineKeeper.Web` is a .NET 10 Blazor WebAssembly application referencing the existing `GitHackforFun.Core` and `GitHackforFun.UserIO` projects. It does not implement Minesweeper rules in JavaScript.
-- The browser client exposes Recruit (9×9 / 10 mines), Surveyor (16×16 / 40 mines), and Commander (30×16 / 99 mines) boards; reveal, context-menu flagging, explicit flag mode for touch, counters, terminal status, reset, and a new-survey action.
+- The browser client exposes Recruit (9×9 / 10 mines), Surveyor (16×16 / 40 mines), and Commander (30×16 / 99 mines) boards; reveal, context-menu flagging, double-click chord on revealed numbered cells, explicit flag mode for touch, counters, terminal status, reset, and a new-survey action.
 - Browser actions are translated through `MinesweeperIntentAdapter` and applied by `MinesweeperIntentDispatcher` to the same `MinesweeperSession`. The local authorizer accepts only the in-memory session instance it owns and the two supported semantic intent names. It is intentionally a local single-player policy, not an authentication or remote-host authorization mechanism.
 - Reset calls `MinesweeperGame.Reset()` and preserves the game object and session ID; choosing a new difficulty creates a new local session.
 - Pages builds the app and stages the published `wwwroot` into `site/minekeeper/`. The relative base URL allows hosting under the repository subpath. The app is static WebAssembly; it does not run an ASP.NET Core server and is not the canonical WebApp/FSM_COS RuntimeAssembly execution path.
@@ -66,10 +66,18 @@ Source: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGa
 
 ## Next engineering gates
 
-1. Add automated real-browser smoke tests for reveal, flag, reset, win/loss, keyboard activation, responsive layout, and repository-subpath navigation; then verify the deployed `/minekeeper/` client in a real browser.
+1. Add automated real-browser smoke tests for reveal, flag/unflag, correctly matched and mismatched chord gestures, reset, win/loss, keyboard activation, responsive layout, and repository-subpath navigation; then verify the deployed `/minekeeper/` client in a real browser.
 2. Coordinate with WebApp on the canonical browser host boundary; do not represent the static local client as a WebApp/FSM_COS Experience.
 3. Add the dimensional transition as a projection of the same session and cell identities.
 4. Add first-person traversal and single-player objectives before multiplayer.
 5. Add CTF only after transport, authority, synchronization, and recovery tests pass.
 6. Continue StoryBuilder review of the actual visitor journey and keep every showcase claim tied to source/test evidence.
 
+
+
+## Domain capability refresh — 2026-12-12
+
+- Added classic numbered-cell chord behavior to `GitHackforFun.Core`: a revealed numbered cell may reveal its hidden neighbors only when adjacent flag count equals its displayed hazard count. Incorrectly placed flags can still expose a mine and end the game.
+- A chord is one accepted domain mutation and advances the game revision once, regardless of how many safe cells it reveals. A rejected/mismatched chord does not advance the revision.
+- Added the `ChordCell` semantic intent, authorization-gated dispatcher path, and double-click gesture in Mine Keeper. This keeps browser gesture handling outside the game rules and preserves the existing session-authorizer boundary.
+- Added core rule, revision, intent translation, and authorized dispatch tests. CI results are pending for the current development candidate.
