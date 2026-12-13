@@ -26,7 +26,7 @@ GitHackforFun owns Minesweeper rules, board/session state, and game-specific com
 
 Sources: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGame.cs), [MinesweeperSession.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperSession.cs).
 
-- Validated board configuration, seeded mine placement, adjacent counts, immutable cell snapshots, flag/unflag, safe first accepted reveal, flood reveal, win/loss, and mine exposure after loss.
+- Validated board configuration, seeded mine placement, adjacent counts, immutable cell snapshots, flag/unflag, safe first accepted reveal, flood reveal, numbered-cell chord, win/loss, and mine exposure after loss.
 - First-reveal relocation preserves configured mine count and recalculates all adjacency values; mine cells report zero adjacent count.
 - `MinesweeperGame.Reset()` restores the original seeded layout, clears cell states/counters, resets the first-reveal random stream, returns the game to `InProgress`, and increments the monotonic revision once. It retains the same game object.
 - `MinesweeperSession` owns one game and stable session ID. `Flat2D`, `Spatial3D`, and `FirstPerson` are presentation selections over the same live session; they do not create new boards.
@@ -76,7 +76,7 @@ This is a verified frame-contract and provenance path. The result is a determini
 
 The client runs one local MinesweeperSession in the browser. Reveal/flag gestures become the existing semantic intent request and pass through MinesweeperIntentDispatcher. Its `LocalSessionAuthorizer` is deliberately bound to the single in-memory session and supports only RevealCell/ToggleFlag. It is suitable only for local single-player gameplay; it does not authenticate a remote user, protect a server-side session, or authorize network actions.
 
-The client supports Recruit, Surveyor, and Commander board presets, reveal, context-menu flagging, touch flag mode, counters, win/loss feedback, reset of the original seeded layout, and new local surveys. It is not an ASP.NET Core server, not a WebApp adapter, and not a canonical FSM_COS RuntimeAssembly-backed Experience. Native browser keyboard operation is available through focusable buttons (Tab navigation and Enter/Space activation), alongside pointer and touch interaction. This is not a host-level FSM_UserIO physical-device adapter; arrow-key board navigation, voice/controller capture, dimensional unfolding, FPS traversal, multiplayer, and GPU/presented rendering remain unimplemented. Automated real-browser interaction tests are still a verification gap.
+The client supports Recruit, Surveyor, and Commander board presets, reveal, context-menu flagging, double-click chord on revealed numbered cells, touch flag mode, counters, win/loss feedback, reset of the original seeded layout, and new local surveys. It is not an ASP.NET Core server, not a WebApp adapter, and not a canonical FSM_COS RuntimeAssembly-backed Experience. Native browser keyboard operation is available through focusable buttons (Tab navigation and Enter/Space activation), alongside pointer and touch interaction. This is not a host-level FSM_UserIO physical-device adapter; arrow-key board navigation, voice/controller capture, dimensional unfolding, FPS traversal, multiplayer, and GPU/presented rendering remain unimplemented. Automated real-browser interaction tests are still a verification gap.
 
 The root Pages experience remains the cinematic Hollow Signal introduction and source-linked Observatory. Its board illustration is not the playable surface; the actual client is `/minekeeper/`. StoryBuilder owns the visitor journey and visual composition; GitHackforFun owns the domain and browser-client implementation. Coordination is tracked in [StoryBuilder issue #36](https://github.com/TrentBest/StoryBuilder/issues/36). The initial static-only deployment [run 48246852755](https://github.com/TrentBest/GitHackforFun/actions/runs/48246852755) is historical only. The browser-local client is now live following successful validation, artifact upload, and CiAi deployment in [run 48484216493](https://github.com/TrentBest/GitHackforFun/actions/runs/48484216493).
 
@@ -108,3 +108,8 @@ The SimpleDemos Minesweeper domain and draft WPF proposal were reviewed. It has 
 ## Evidence rules
 
 A green domain test does not prove a host integration. A `GuiNode` tree is not a rendered interface. A CPU SVG artifact is not a presented frame. A static Pages deployment is not a live WebApp game. Planned capabilities remain planned until their behavior and host-specific tests exist.
+
+
+## Numbered-cell chord — 2026-12-12
+
+The core now supports the classic chord action: when a revealed numbered cell has exactly the displayed number of adjacent flags, one action reveals its remaining hidden neighbors. If a flag is misplaced, the chord can expose a mine and end the game. A successful chord advances the monotonic game revision once for the action, not once per revealed cell; a mismatched or otherwise inapplicable chord is a no-op. The browser maps a double-click to the application-owned `ChordCell` semantic intent, which is translated by `MinesweeperIntentAdapter` and authorized by the same session-bound authorizer before `MinesweeperIntentDispatcher` calls the Core domain method. This does not add physical-device capture or a new host adapter.
