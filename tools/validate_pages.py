@@ -97,6 +97,23 @@ def main() -> int:
             print(f"ERROR: missing playable Mine Keeper artifact: {required_file.relative_to(ROOT)}", file=sys.stderr)
             return 1
     game_html = game_entry.read_text(encoding="utf-8")
+    browser_app = ROOT / "src" / "GitHackforFun.MineKeeper.Web" / "App.razor"
+    if not browser_app.is_file():
+        print("ERROR: missing Mine Keeper browser application source", file=sys.stderr)
+        return 1
+    browser_source = browser_app.read_text(encoding="utf-8")
+    authorizer_start = browser_source.find("private sealed class LocalSessionAuthorizer")
+    if authorizer_start < 0:
+        print("ERROR: missing session-scoped Mine Keeper authorizer", file=sys.stderr)
+        return 1
+    authorizer_source = browser_source[authorizer_start:]
+    for intent_name in ("RevealCell", "ToggleFlag", "ChordCell"):
+        if f"MinesweeperIntentNames.{intent_name}" not in authorizer_source:
+            print(f"ERROR: browser-local authorizer does not permit {intent_name}", file=sys.stderr)
+            return 1
+    if "ReferenceEquals(session, ownedSession)" not in authorizer_source:
+        print("ERROR: browser-local authorizer must remain bound to its owned session", file=sys.stderr)
+        return 1
     if '<base href="./" />' not in game_html:
         print("ERROR: Mine Keeper must use a relative base path for GitHub Pages subdirectory hosting", file=sys.stderr)
         return 1
