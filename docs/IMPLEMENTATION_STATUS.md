@@ -80,7 +80,7 @@ Source: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGa
 - Added classic numbered-cell chord behavior to `GitHackforFun.Core`: a revealed numbered cell may reveal its hidden neighbors only when adjacent flag count equals its displayed hazard count. Incorrectly placed flags can still expose a mine and end the game.
 - A chord is one accepted domain mutation and advances the game revision once, regardless of how many safe cells it reveals. A rejected/mismatched chord does not advance the revision.
 - Added the `ChordCell` semantic intent, authorization-gated dispatcher path, and double-click gesture in Mine Keeper. This keeps browser gesture handling outside the game rules and preserves the existing session-authorizer boundary.
-- Added core rule, revision, intent translation, and authorized dispatch tests. Core/UserIO/GUI CI passed **38/38** on current candidate `38e301358439ef7645e834ed8068d620866227ff` in [run 49072677317](https://github.com/TrentBest/GitHackforFun/actions/runs/49072677317); Renderer/Visualize integration passed **2/2** in [run 49072677207](https://github.com/TrentBest/GitHackforFun/actions/runs/49072677207).
+- Added core rule, revision, intent translation, and authorized dispatch tests. Core/UserIO/GUI CI passed **39/39** on candidate `1d8ffce7e4fc496e573da8f7152d6aeaf16736f9` in [run 49072884672](https://github.com/TrentBest/GitHackforFun/actions/runs/49072884672); Renderer/Visualize integration passed **2/2** on the same candidate in [run 49072884643](https://github.com/TrentBest/GitHackforFun/actions/runs/49072884643). Coverage includes the correctly matched chord, no-op mismatch, and misflag-loss path.
 
 
 ## Pages deployment guard — 2026-12-12
