@@ -159,3 +159,11 @@ No new Pages deployment was performed. The existing live Map Room and Hollow Sig
 ## Map Room interaction refresh — 2026-12-12
 
 Mine Keeper now exposes classic numbered-cell chord through a double-click on a revealed number. The gesture is accepted only when the number of adjacent hazard marks matches the displayed count; a misplaced mark can still reveal a mine. Present this as a real playable rule only after the current Core/UserIO CI candidate passes. Include the gesture in the Map Room control legend, alongside click-to-reveal, right-click-to-flag, and touch Flag Mode. Do not imply arrow-key navigation, voice/controller capture, multiplayer, or the 2D-to-3D transition is implemented.
+
+
+## Verification and publication refresh — 2026-12-12
+
+- The Map Room supports double-click chord on revealed numbered cells. The chord gesture is represented in the Core domain, FSM_UserIO semantic intent, authorization-gated dispatcher, browser client, and conditional neutral GUI projection. Current Core/GUI/UserIO CI passed 38/38 in [run 49072677317](https://github.com/TrentBest/GitHackforFun/actions/runs/49072677317); Renderer/Visualize integration passed 2/2 in [run 49072677207](https://github.com/TrentBest/GitHackforFun/actions/runs/49072677207).
+- The chord-enabled Pages client was deployed in [run 49072502275](https://github.com/TrentBest/GitHackforFun/actions/runs/49072502275), an already-started push run from before the manual-dispatch publication gate. The subsequent gated Pages build [run 49072505953](https://github.com/TrentBest/GitHackforFun/actions/runs/49072505953) validated successfully and skipped deployment. Future Pages publication requires explicit workflow dispatch through CiAi.
+- The browser project now uses patched .NET 10.0.16 package references after CI surfaced the advisory affecting 10.0.0–10.0.15.
+- Browser-level automated interaction tests are still missing. No arrow-key board navigation, 2D-to-3D transition, FPS traversal, host-level physical input, or multiplayer is implied.
