@@ -50,6 +50,10 @@ public static class MinesweeperGuiProjection
                         button.Text("Reveal").WithOnClick(MinesweeperIntentNames.RevealCell));
                     cellNode.Child("Button", $"{cellId}-flag", button =>
                         button.Text("Flag").WithOnClick(MinesweeperIntentNames.ToggleFlag));
+
+                    if (cell.State == CellState.Revealed && !cell.IsMine && cell.AdjacentMines > 0)
+                        cellNode.Child("Button", $"{cellId}-chord", button =>
+                            button.Text("Chord").WithOnClick(MinesweeperIntentNames.ChordCell));
                 });
             }
         });
