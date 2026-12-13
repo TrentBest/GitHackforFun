@@ -1,6 +1,6 @@
 # GitHackforFun — Current Implementation Status
 
-> Authoritative snapshot for `development`, updated 2026-12-12. Use the linked source and workflow runs as the verification record.
+> Authoritative snapshot for `development`, updated 2026-12-13. Use the linked source and workflow runs as the verification record.
 
 ## Repository and governance
 
@@ -34,8 +34,8 @@ Source: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGa
 ## Browser-local Mine Keeper client
 
 - `src/GitHackforFun.MineKeeper.Web` is a .NET 10 Blazor WebAssembly application referencing the existing `GitHackforFun.Core` and `GitHackforFun.UserIO` projects. It does not implement Minesweeper rules in JavaScript.
-- The browser client exposes Recruit (9×9 / 10 mines), Surveyor (16×16 / 40 mines), and Commander (30×16 / 99 mines) boards; reveal, context-menu flagging, double-click chord on revealed numbered cells, explicit flag mode for touch, counters, terminal status, reset, and a new-survey action.
-- Browser actions are translated through `MinesweeperIntentAdapter` and applied by `MinesweeperIntentDispatcher` to the same `MinesweeperSession`. The local authorizer accepts only the in-memory session instance it owns and the two supported semantic intent names. It is intentionally a local single-player policy, not an authentication or remote-host authorization mechanism.
+- The browser client exposes Recruit (9×9 / 10 mines), Surveyor (16×16 / 40 mines), and Commander (30×16 / 99 mines) boards; reveal, context-menu flagging, double-click chord on revealed numbered cells, explicit Flag mode for touch, and a separate Place flag / Remove flag action selector. Place flag is the default flag action; Remove flag only clears an already flagged cell, while right-click remains a direct toggle shortcut. Counters, terminal status, reset, and a new-survey action are also present.
+- Browser actions are translated through `MinesweeperIntentAdapter` and applied by `MinesweeperIntentDispatcher` to the same `MinesweeperSession`. The local authorizer accepts only the in-memory session instance it owns and the three supported semantic intent names (RevealCell, ToggleFlag, and ChordCell). It is intentionally a local single-player policy, not an authentication or remote-host authorization mechanism.
 - Reset calls `MinesweeperGame.Reset()` and preserves the game object and session ID; choosing a new difficulty creates a new local session.
 - Pages builds the app and stages the published `wwwroot` into `site/minekeeper/`. The relative base URL allows hosting under the repository subpath. The app is static WebAssembly; it does not run an ASP.NET Core server and is not the canonical WebApp/FSM_COS RuntimeAssembly execution path.
 - Browser input supports native keyboard operation through focusable HTML buttons (Tab to move between available cells; Enter/Space to activate), pointer click, right-click flagging, and explicit Flag Mode for touch. This is browser-native control, not an FSM_UserIO physical-device adapter; arrow-key board navigation, voice, and controller capture are not connected. Automated real-browser interaction tests are not yet present. Dimensional unfolding, FPS traversal, and Beacon Run remain planned.
@@ -95,3 +95,8 @@ Pushes to `development` build and validate the Pages artifact but do not publish
 A source review found that the browser-local authorizer still allowed only `RevealCell` and `ToggleFlag`, even though the UI and dispatcher exposed `ChordCell`. This caused the real Mine Keeper double-click chord gesture to be denied at the final browser authorization boundary despite passing the domain/adapter/dispatcher tests. The authorizer now permits `ChordCell` while retaining its `ReferenceEquals(session, ownedSession)` restriction; it does not broaden authority to other sessions or intents.
 
 The Pages validation script now checks that the browser-local authorizer explicitly permits `RevealCell`, `ToggleFlag`, and `ChordCell`, and remains bound to its owned session. This is a source-contract regression check, not real-browser automation. Real-browser interaction tests remain a separate outstanding quality gate. The correction is being validated by the Core, Renderer/Visualize, and Pages workflows on the current `development` candidate; do not claim a new Pages deployment from this source change.
+
+
+## Explicit flag-action controls — 2026-12-13
+
+Mine Keeper now separates the input mode from the flag operation. Reveal mode remains the normal board-tap behavior. In Flag mode, the dedicated flag-action control defaults to **Place flag** and toggles to **Remove flag** when selected. Place refuses to overwrite an already flagged tile; Remove refuses to act on an unflagged tile. Right-click remains a fast context-menu toggle for desktop. Starting a new survey or resetting the current field restores Place flag as the selected flag action. The Pages source validator now guards the action selector and both state preconditions. This is a source-contract check; browser-level automation remains outstanding, and this change has not been deployed.
