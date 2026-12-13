@@ -58,6 +58,7 @@ public static class MinesweeperIntentDispatcher
         {
             MinesweeperIntentNames.RevealCell => MinesweeperInputAction.RevealCell,
             MinesweeperIntentNames.ToggleFlag => MinesweeperInputAction.ToggleFlag,
+            MinesweeperIntentNames.ChordCell => MinesweeperInputAction.ChordCell,
             _ => (MinesweeperInputAction?)null
         };
 
@@ -71,6 +72,14 @@ public static class MinesweeperIntentDispatcher
 
         if (!authorizer.IsAuthorized(session, request))
             return Result(session, MinesweeperDispatchStatus.Denied);
+
+        if (action == MinesweeperInputAction.ChordCell)
+        {
+            var changed = session.Game.Chord(cell.Row, cell.Column);
+            return changed.Count == 0
+                ? Result(session, MinesweeperDispatchStatus.Rejected)
+                : Result(session, MinesweeperDispatchStatus.Applied, changed);
+        }
 
         if (action == MinesweeperInputAction.RevealCell)
         {
