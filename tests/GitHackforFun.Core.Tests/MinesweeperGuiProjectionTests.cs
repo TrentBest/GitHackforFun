@@ -54,7 +54,9 @@ public sealed class MinesweeperGuiProjectionTests
         Assert.AreEqual(
             MinesweeperIntentNames.ChordCell,
             projectedCell.Find($"cell-{numberedCell.Row}-{numberedCell.Column}-chord").Properties["onClickCommand"]);
-        Assert.IsFalse(screen.Find("cell-0-0").Children.Any(child => child.Id.EndsWith("-chord", StringComparison.Ordinal)));
+        var hiddenCell = session.Game.GetCells().First(cell => cell.State == CellState.Hidden);
+        Assert.IsFalse(screen.Find($"cell-{hiddenCell.Row}-{hiddenCell.Column}")
+            .Children.Any(child => child.Id.EndsWith("-chord", StringComparison.Ordinal)));
     }
 
     [TestMethod]
