@@ -30,14 +30,14 @@ Sources: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperG
 - First-reveal relocation preserves configured mine count and recalculates all adjacency values; mine cells report zero adjacent count.
 - `MinesweeperGame.Reset()` restores the original seeded layout, clears cell states/counters, resets the first-reveal random stream, returns the game to `InProgress`, and increments the monotonic revision once. It retains the same game object.
 - `MinesweeperSession` owns one game and stable session ID. `Flat2D`, `Spatial3D`, and `FirstPerson` are presentation selections over the same live session; they do not create new boards.
-- Revision increments once for accepted reveal/flag mutations and explicit reset. Rejected/no-op reveal/flag actions do not advance it.
+- Revision increments once for accepted reveal/flag/chord actions and explicit reset. Rejected/no-op reveal/flag/chord actions do not advance it. A chord is one mutation even when it reveals several cells.
 
 ## Implemented consumer boundary: FSM_UserIO
 
 GitHackforFun.UserIO consumes the published `TheSingularityWorkshop.FSM_UserIO 0.1.0-alpha.1` `SemanticIntent` contract.
 
-- `MinesweeperIntentAdapter` translates GUI Reveal/Flag command IDs into application-owned semantic intent names and a typed `CellAddress`.
-- `MinesweeperIntentDispatcher` validates intent and board target, invokes a host-supplied `IMinesweeperIntentAuthorizer`, and only then applies Reveal/ToggleFlag to the same live session.
+- `MinesweeperIntentAdapter` translates GUI Reveal/Flag/Chord command IDs into application-owned semantic intent names and a typed `CellAddress`.
+- `MinesweeperIntentDispatcher` validates intent and board target, invokes a host-supplied `IMinesweeperIntentAuthorizer`, and only then applies Reveal/ToggleFlag/Chord to the same live session.
 - The immutable dispatch result reports status, changed cells, and resulting game revision. There is no permissive default authorizer.
 
 This does not provide physical keyboard, pointer, touch, voice, or controller capture; identity authentication; or a concrete host authorization policy. Those remain host responsibilities.
@@ -50,7 +50,7 @@ GitHackforFun.GUI consumes the actual GUI.Core source project, pinned in CI to d
 - session ID, presentation, and game revision;
 - game status, remaining safe cells, and flag count;
 - stable row/column cell identity and visible state;
-- declarative Reveal/Flag command IDs matching the FSM_UserIO adapter.
+- declarative Reveal/Flag command IDs and a conditional Chord command for revealed numbered cells, matching the FSM_UserIO adapter.
 
 The projection does not render widgets, capture physical input, dispatch commands, authorize actions, or mutate the game. It is a neutral UI model, not a playable UI.
 
