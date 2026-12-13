@@ -88,3 +88,10 @@ Source: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGa
 Pushes to `development` build and validate the Pages artifact but do not publish it. The deploy job now runs only for an explicitly dispatched workflow, retaining the existing development-branch restriction and pinned CiAi adapter. The already-started pre-gate push run [49072502275](https://github.com/TrentBest/GitHackforFun/actions/runs/49072502275) completed a CiAi deployment of the chord-enabled client before this guard took effect. The follow-on gated build [49072505953](https://github.com/TrentBest/GitHackforFun/actions/runs/49072505953) passed validation and skipped deployment. Future publication requires explicit dispatch.
 
 - The Blazor WebAssembly package references are pinned to patched .NET 10.0.16 after the Pages build identified the affected 10.0.0 dependency in [GHSA-rqwp-67g9-2w53](https://github.com/advisories/GHSA-rqwp-67g9-2w53); the 10.0.16 Pages build and validation passed.
+
+
+## Browser chord authorization correction — 2026-12-13
+
+A source review found that the browser-local authorizer still allowed only `RevealCell` and `ToggleFlag`, even though the UI and dispatcher exposed `ChordCell`. This caused the real Mine Keeper double-click chord gesture to be denied at the final browser authorization boundary despite passing the domain/adapter/dispatcher tests. The authorizer now permits `ChordCell` while retaining its `ReferenceEquals(session, ownedSession)` restriction; it does not broaden authority to other sessions or intents.
+
+The Pages validation script now checks that the browser-local authorizer explicitly permits `RevealCell`, `ToggleFlag`, and `ChordCell`, and remains bound to its owned session. This is a source-contract regression check, not real-browser automation. Real-browser interaction tests remain a separate outstanding quality gate. The correction is being validated by the Core, Renderer/Visualize, and Pages workflows on the current `development` candidate; do not claim a new Pages deployment from this source change.
