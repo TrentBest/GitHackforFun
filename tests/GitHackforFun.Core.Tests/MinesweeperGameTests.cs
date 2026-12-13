@@ -143,6 +143,45 @@ public class MinesweeperGameTests
     }
 
     [TestMethod]
+    public void CorrectChordRevealsHiddenNeighborsAsOneRevision()
+    {
+        var game = MinesweeperGame.Create(new BoardConfiguration(8, 8, 10), 20261212, ensureFirstRevealSafe: false);
+        var anchor = game.GetCells().First(cell => !cell.IsMine && cell.AdjacentMines > 0);
+        var neighbors = game.GetCells().Where(cell =>
+            Math.Abs(cell.Row - anchor.Row) <= 1 &&
+            Math.Abs(cell.Column - anchor.Column) <= 1 &&
+            (cell.Row != anchor.Row || cell.Column != anchor.Column)).ToArray();
+
+        foreach (var mine in neighbors.Where(cell => cell.IsMine))
+            Assert.IsTrue(game.ToggleFlag(mine.Row, mine.Column));
+
+        game.Reveal(anchor.Row, anchor.Column);
+        var revisionBeforeChord = game.Revision;
+        var changed = game.Chord(anchor.Row, anchor.Column);
+
+        Assert.IsTrue(changed.Count > 0);
+        Assert.AreEqual(revisionBeforeChord + 1, game.Revision);
+        Assert.AreNotEqual(GameStatus.Lost, game.Status);
+        Assert.IsTrue(neighbors.Where(cell => !cell.IsMine)
+            .All(cell => game.GetCell(cell.Row, cell.Column).State == CellState.Revealed));
+    }
+
+    [TestMethod]
+    public void ChordRequiresExactAdjacentFlagCountAndDoesNotMutateWhenMismatched()
+    {
+        var game = MinesweeperGame.Create(new BoardConfiguration(8, 8, 10), 20261212, ensureFirstRevealSafe: false);
+        var anchor = game.GetCells().First(cell => !cell.IsMine && cell.AdjacentMines > 0);
+        game.Reveal(anchor.Row, anchor.Column);
+        var revisionBeforeChord = game.Revision;
+
+        var changed = game.Chord(anchor.Row, anchor.Column);
+
+        Assert.AreEqual(0, changed.Count);
+        Assert.AreEqual(revisionBeforeChord, game.Revision);
+        Assert.AreEqual(GameStatus.InProgress, game.Status);
+    }
+
+    [TestMethod]
     public void RevealingAllSafeCellsWins()
     {
         var game = MinesweeperGame.Create(new BoardConfiguration(6, 6, 5), 777);
