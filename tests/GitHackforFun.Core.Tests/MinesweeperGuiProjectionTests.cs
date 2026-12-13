@@ -42,6 +42,22 @@ public sealed class MinesweeperGuiProjectionTests
     }
 
     [TestMethod]
+    public void ProjectionDeclaresChordOnlyForRevealedNumberedCells()
+    {
+        var session = MinesweeperSession.Create(new BoardConfiguration(8, 8, 10), seed: 20261212);
+        var numberedCell = session.Game.GetCells().First(cell => !cell.IsMine && cell.AdjacentMines > 0);
+        session.Game.Reveal(numberedCell.Row, numberedCell.Column);
+
+        var screen = MinesweeperGuiProjection.Build(session);
+        var projectedCell = screen.Find($"cell-{numberedCell.Row}-{numberedCell.Column}");
+
+        Assert.AreEqual(
+            MinesweeperIntentNames.ChordCell,
+            projectedCell.Find($"cell-{numberedCell.Row}-{numberedCell.Column}-chord").Properties["onClickCommand"]);
+        Assert.IsFalse(screen.Find("cell-0-0").Children.Any(child => child.Id.EndsWith("-chord", StringComparison.Ordinal)));
+    }
+
+    [TestMethod]
     public void PresentationChangesUpdateGuiMetadataWithoutChangingCellIdentity()
     {
         var session = MinesweeperSession.Create(new BoardConfiguration(4, 3, 2), seed: 42);
