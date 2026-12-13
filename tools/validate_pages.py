@@ -114,6 +114,17 @@ def main() -> int:
     if "ReferenceEquals(session, ownedSession)" not in authorizer_source:
         print("ERROR: browser-local authorizer must remain bound to its owned session", file=sys.stderr)
         return 1
+    required_flag_controls = (
+        'ToggleFlagAction',
+        'Place flag',
+        'Remove flag',
+        '(_removeFlagAction && cell?.State != CellState.Flagged)',
+        '(!_removeFlagAction && cell?.State == CellState.Flagged)',
+    )
+    for control_contract in required_flag_controls:
+        if control_contract not in browser_source:
+            print(f"ERROR: Mine Keeper flag action contract is incomplete: {control_contract}", file=sys.stderr)
+            return 1
     if '<base href="./" />' not in game_html:
         print("ERROR: Mine Keeper must use a relative base path for GitHub Pages subdirectory hosting", file=sys.stderr)
         return 1
