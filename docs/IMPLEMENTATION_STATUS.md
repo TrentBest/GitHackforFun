@@ -81,3 +81,8 @@ Source: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGa
 - A chord is one accepted domain mutation and advances the game revision once, regardless of how many safe cells it reveals. A rejected/mismatched chord does not advance the revision.
 - Added the `ChordCell` semantic intent, authorization-gated dispatcher path, and double-click gesture in Mine Keeper. This keeps browser gesture handling outside the game rules and preserves the existing session-authorizer boundary.
 - Added core rule, revision, intent translation, and authorized dispatch tests. CI results are pending for the current development candidate.
+
+
+## Pages deployment guard — 2026-12-12
+
+Pushes to `development` build and validate the Pages artifact but do not publish it. The deploy job now runs only for an explicitly dispatched workflow, retaining the existing development-branch restriction and pinned CiAi adapter. This keeps ordinary implementation commits from silently publishing a new public experience; deployment remains a separate, deliberate action.
