@@ -42,11 +42,12 @@
                 </div>
                 <div class="actions">
                     <button type="button" class='mode-button @(_flagMode ? "selected" : "")' aria-pressed="@_flagMode" @onclick="ToggleMode">@(_flagMode ? "⚑ Flag mode on" : "⌖ Reveal mode")</button>
+                    <button type="button" class='flag-action-button @(!_removeFlagAction ? "selected" : "")' aria-pressed="@(!_removeFlagAction)" @onclick="ToggleFlagAction">@(_removeFlagAction ? "⌫ Remove flag" : "⚑ Place flag")</button>
                     <button type="button" class="reset-button" @onclick="ResetSurvey">↻ Reset field</button>
                 </div>
             </div>
 
-            <p class="instructions">Select a tile to reveal it. Double-click a revealed number to clear its unflagged neighbors when your hazard marks match its count. Right-click to mark a hazard, or switch to Flag mode for touch screens. The first accepted reveal is safe.</p>
+            <p class="instructions">Reveal mode is the default. Switch to Flag mode, then use the Place flag / Remove flag action button to choose exactly what a tile tap does. Place flag is the default flag action; Remove flag only clears an existing marker. Right-click remains a quick flag/unflag shortcut. Double-click a revealed number to clear its hidden neighbors when adjacent hazard marks match its count. The first accepted reveal is safe.</p>
 
             <div class="board-scroll" tabindex="0" aria-label="Scrollable survey board">
                 <div class="board" role="group" aria-label='@($"{_difficulty} survey board, {_session.Game.Configuration.Width} columns by {_session.Game.Configuration.Height} rows")' style='@($"--columns: {_session.Game.Configuration.Width}; grid-template-columns: repeat({_session.Game.Configuration.Width}, minmax(2rem, 1fr));")'>
@@ -100,6 +101,7 @@
     private IMinesweeperIntentAuthorizer _authorizer = default!;
     private string _difficulty = "Surveyor";
     private bool _flagMode;
+    private bool _removeFlagAction;
     private string _message = "Survey link established. Your first reveal is protected.";
     private string SessionShortId => _session.SessionId.ToString("N")[..8].ToUpperInvariant();
     private string StatusLabel => _session.Game.Status switch
@@ -131,6 +133,7 @@
         _session = CreateSession(difficulty);
         _authorizer = new LocalSessionAuthorizer(_session);
         _flagMode = false;
+        _removeFlagAction = false;
         _message = $"{difficulty} field initialized. New local session established.";
     }
 
@@ -138,6 +141,7 @@
     {
         _session.Game.Reset();
         _flagMode = false;
+        _removeFlagAction = false;
         _message = "Field reset to its original seeded layout. Session identity preserved.";
     }
 
@@ -147,10 +151,31 @@
         _message = _flagMode ? "Flag mode armed. Select a tile to mark or clear a hazard." : "Reveal mode active.";
     }
 
+    private void ToggleFlagAction()
+    {
+        _removeFlagAction = !_removeFlagAction;
+        _message = _removeFlagAction
+            ? "Remove flag action selected. Only marked tiles will be cleared."
+            : "Place flag action selected. Hidden tiles can now be marked.";
+    }
+
     private void HandleCell(int row, int column, bool contextFlag)
     {
         if (_session.Game.Status != GameStatus.InProgress)
             return;
+
+        var cell = _session.Game.GetCells().FirstOrDefault(candidate =>
+            candidate.Row == row && candidate.Column == column);
+        var explicitFlagAction = _flagMode && !contextFlag;
+        if (explicitFlagAction &&
+            ((_removeFlagAction && cell?.State != CellState.Flagged) ||
+             (!_removeFlagAction && cell?.State == CellState.Flagged)))
+        {
+            _message = _removeFlagAction
+                ? "No flag on that tile. Choose a marked tile to remove its flag."
+                : "That tile is already marked. Choose an unmarked tile to place a flag.";
+            return;
+        }
 
         var action = contextFlag || _flagMode
             ? MinesweeperInputAction.ToggleFlag
