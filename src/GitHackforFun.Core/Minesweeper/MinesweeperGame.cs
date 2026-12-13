@@ -168,6 +168,56 @@ public sealed class MinesweeperGame
         if (Status != GameStatus.InProgress || _states[row, column] != CellState.Hidden)
             return Array.Empty<CellSnapshot>();
 
+        _revision++;
+        return RevealCore(row, column);
+    }
+
+    /// <summary>
+    /// Reveals the hidden neighbors of an already revealed numbered cell when the adjacent
+    /// flag count matches its displayed hazard count. One chord is one accepted game mutation.
+    /// Incorrectly placed flags can expose a mine and end the game, as in classic Minesweeper.
+    /// </summary>
+    public IReadOnlyList<CellSnapshot> Chord(int row, int column)
+    {
+        ValidateCoordinates(row, column);
+        if (Status != GameStatus.InProgress ||
+            _states[row, column] != CellState.Revealed ||
+            _adjacentMines[row, column] == 0)
+            return Array.Empty<CellSnapshot>();
+
+        var adjacentFlags = 0;
+        var targets = new List<(int Row, int Column)>();
+        for (var dr = -1; dr <= 1; dr++)
+        for (var dc = -1; dc <= 1; dc++)
+        {
+            if (dr == 0 && dc == 0) continue;
+            var neighborRow = row + dr;
+            var neighborColumn = column + dc;
+            if (!InBounds(neighborRow, neighborColumn)) continue;
+
+            if (_states[neighborRow, neighborColumn] == CellState.Flagged)
+                adjacentFlags++;
+            else if (_states[neighborRow, neighborColumn] == CellState.Hidden)
+                targets.Add((neighborRow, neighborColumn));
+        }
+
+        if (adjacentFlags != _adjacentMines[row, column] || targets.Count == 0)
+            return Array.Empty<CellSnapshot>();
+
+        _revision++;
+        var changed = new List<CellSnapshot>();
+        foreach (var target in targets)
+        {
+            if (Status != GameStatus.InProgress) break;
+            if (_states[target.Row, target.Column] != CellState.Hidden) continue;
+            changed.AddRange(RevealCore(target.Row, target.Column));
+        }
+
+        return changed.AsReadOnly();
+    }
+
+    private IReadOnlyList<CellSnapshot> RevealCore(int row, int column)
+    {
         if (!_hasRevealed)
         {
             _hasRevealed = true;
@@ -175,7 +225,6 @@ public sealed class MinesweeperGame
                 RelocateFirstRevealMine(row, column);
         }
 
-        _revision++;
         var changed = new List<CellSnapshot>();
         if (_mines[row, column])
         {
