@@ -164,8 +164,7 @@
         if (_session.Game.Status != GameStatus.InProgress)
             return;
 
-        var cell = _session.Game.GetCells().FirstOrDefault(candidate =>
-            candidate.Row == row && candidate.Column == column);
+        var cell = _session.Game.GetCell(row, column);
         var explicitFlagAction = _flagMode && !contextFlag;
         if (explicitFlagAction &&
             ((_removeFlagAction && cell?.State != CellState.Flagged) ||
