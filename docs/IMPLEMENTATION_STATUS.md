@@ -1,13 +1,13 @@
 # GitHackforFun — Current Implementation Status
 
-> Authoritative snapshot for `development`, updated 2026-12-13. Use the linked source and workflow runs as the verification record.
+> Authoritative snapshot for `development`, updated 2026-12-14. Use the linked source and workflow runs as the verification record.
 
 ## Repository and governance
 
 - Repository: [TrentBest/GitHackforFun](https://github.com/TrentBest/GitHackforFun)
 - Default/reference branch: `master` (unchanged)
 - Active implementation branch: `development`
-- Latest code/documentation candidate verified by Core and Renderer/Visualize CI: `e2d908a7e563c7fe5b2c7781ed363cb6527b0115`. Subsequent commits in this pass only refresh documentation and StoryBuilder coordination.
+- Latest feature implementation candidate verified by Core, Renderer/Visualize, and Pages build/validation: `1f31508c0351d8ede4cbdabd5923912ba00e617e`. The current `development` head is `4554b3b2796f77149aa09e470b0cdd2337d5adf0`, a Sith Policy evidence-only refresh commit; it contains no game or browser-client code changes.
 - Branch inventory: `development`, `master`, `FSM_AbstractionBuildout`.
 - `FSM_AbstractionBuildout` is an ancestor of `development` and contains no commits unique to it; `development` is 184 commits ahead. Sith Policy run [48946229453](https://github.com/TrentBest/GitHackforFun/actions/runs/48946229453) fails because the repository has three branches instead of the required two. The extra branch has not been deleted; cleanup remains an owner action.
 - No release, package publication, `master` change, secret change, or branch deletion was performed.
@@ -42,10 +42,7 @@ Source: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGa
 
 ## Verification evidence
 
-- Core, GUI.Core, FSM_UserIO adapter, and dispatcher suite: **33/33 passed** in [Core Tests run 48946229452](https://github.com/TrentBest/GitHackforFun/actions/runs/48946229452), on commit `e2d908a7e563c7fe5b2c7781ed363cb6527b0115`.
-- Renderer / Visualize integration: **2/2 passed** in [run 48946229478](https://github.com/TrentBest/GitHackforFun/actions/runs/48946229478), on commit `e2d908a7e563c7fe5b2c7781ed363cb6527b0115`.
-- Pages build, artifact validation, artifact upload, and CiAi deployment of the playable browser client: **success** in [run 48484216493](https://github.com/TrentBest/GitHackforFun/actions/runs/48484216493), deploying candidate `9495410446387a8be1bbc2466857e32b08591c33` to [trentbest.github.io/GitHackforFun](https://trentbest.github.io/GitHackforFun/) and the game at [/minekeeper/](https://trentbest.github.io/GitHackforFun/minekeeper/).
-- Sith Policy: failed in [run 48946229453](https://github.com/TrentBest/GitHackforFun/actions/runs/48946229453) solely because the third branch remains.
+undefined
 
 ## Not implemented or not verified
 
@@ -100,3 +97,15 @@ The Pages validation script now checks that the browser-local authorizer explici
 ## Explicit flag-action controls — 2026-12-13
 
 Mine Keeper now separates the input mode from the flag operation. Reveal mode remains the normal board-tap behavior. In Flag mode, the dedicated flag-action control defaults to **Place flag** and toggles to **Remove flag** when selected. Place refuses to overwrite an already flagged tile; Remove refuses to act on an unflagged tile. Right-click remains a fast context-menu toggle for desktop. Starting a new survey or resetting the current field restores Place flag as the selected flag action. The Pages source validator now guards the action selector and both state preconditions. This is a source-contract check; browser-level automation remains outstanding, and this change has not been deployed.
+
+
+## Verification refresh — 2026-12-14
+
+The current feature candidate `1f31508c0351d8ede4cbdabd5923912ba00e617e` passed:
+- Core / GUI.Core / FSM_UserIO adapter and dispatcher: **39/39** in [run 49181913649](https://github.com/TrentBest/GitHackforFun/actions/runs/49181913649).
+- Renderer / Visualize integration: **2/2** in [run 49181913655](https://github.com/TrentBest/GitHackforFun/actions/runs/49181913655).
+- Pages WebAssembly publish, staging, structural/source validation, and artifact upload: **success** in [run 49181913917](https://github.com/TrentBest/GitHackforFun/actions/runs/49181913917). The deployment job was skipped because this was a push, not an explicitly authorized workflow dispatch.
+
+The current `development` head `4554b3b2796f77149aa09e470b0cdd2337d5adf0` is the Sith Policy workflow's evidence-only commit. Sith Policy [run 49181913740](https://github.com/TrentBest/GitHackforFun/actions/runs/49181913740) correctly reports NON-COMPLIANT because GitHub still lists `FSM_AbstractionBuildout` alongside `development` and `master`. The workflow refreshed the evidence badge/JSON and pushed that evidence commit to `development`; it did not modify game code or publish Pages.
+
+The current explicit Place flag / Remove flag UI is covered by the Pages source-contract validator, not by browser automation. A real-browser suite remains the next verification gate. No new Pages deployment, release, package publication, `master` mutation, secret change, or branch deletion was performed.
