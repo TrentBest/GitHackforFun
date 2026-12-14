@@ -172,3 +172,10 @@ Mine Keeper now exposes classic numbered-cell chord through a double-click on a 
 ## Explicit Map Room flag actions — 2026-12-13
 
 The Map Room now distinguishes **input mode** from **flag operation**. Reveal mode remains the default board-tap behavior. When Flag mode is armed, the flag-action selector defaults to **Place flag** and switches to **Remove flag** on activation; each operation is guarded so it cannot silently perform the opposite action. Right-click remains a direct flag/unflag shortcut. Please update the visitor control legend to describe Reveal / Flag mode, the Place flag ↔ Remove flag selector, right-click toggle, and double-click chord. This is implemented in the browser client source and guarded by Pages validation, but the latest change is not yet browser-automated or deployed.
+
+
+## Flag-action interaction contract — 2026-12-14
+
+The current Map Room exposes two independent choices: **Reveal / Flag mode** determines what a board tap requests, while **Place flag / Remove flag** determines the operation when Flag mode is active. Place flag is the default; Remove flag is a distinct, guarded operation that only clears an existing marker. Right-click remains a desktop toggle shortcut. New survey and reset return the selector to Place flag. Please reflect this distinction in the Map Room control legend rather than describing the selector as a generic flag toggle.
+
+The feature candidate passed Core/GUI/UserIO **39/39** ([run 49181913649](https://github.com/TrentBest/GitHackforFun/actions/runs/49181913649)), Renderer/Visualize **2/2** ([run 49181913655](https://github.com/TrentBest/GitHackforFun/actions/runs/49181913655)), and Pages build/validation ([run 49181913917](https://github.com/TrentBest/GitHackforFun/actions/runs/49181913917)). The Pages deployment job was skipped; no new publication is implied. The browser interaction itself is still not covered by real-browser automation, so label that verification honestly.
