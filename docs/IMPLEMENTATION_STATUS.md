@@ -1,13 +1,13 @@
 # GitHackforFun — Current Implementation Status
 
-> Authoritative snapshot for `development`, updated 2026-12-14. Use the linked source and workflow runs as the verification record.
+> Authoritative snapshot for `development`, updated 2026-12-16. Use the linked source and workflow runs as the verification record.
 
 ## Repository and governance
 
 - Repository: [TrentBest/GitHackforFun](https://github.com/TrentBest/GitHackforFun)
 - Default/reference branch: `master` (unchanged)
 - Active implementation branch: `development`
-- Latest feature implementation candidate verified by Core, Renderer/Visualize, and Pages build/validation: `1f31508c0351d8ede4cbdabd5923912ba00e617e`. The current `development` head is `4554b3b2796f77149aa09e470b0cdd2337d5adf0`, a Sith Policy evidence-only refresh commit; it contains no game or browser-client code changes.
+- Latest feature implementation candidate verified by Core, Renderer/Visualize, and Pages build/validation: `1f31508c0351d8ede4cbdabd5923912ba00e617e`. The current `development` head at this evidence refresh is `26451c309518bb5f8e58123894bf32c04b024a02`; it adds a Playwright browser-test project and a dedicated Chromium workflow. The latest game/client behavior change remains the earlier feature candidate `1f31508c0351d8ede4cbdabd5923912ba00e617e`.
 - Branch inventory: `development`, `master`, `FSM_AbstractionBuildout`.
 - `FSM_AbstractionBuildout` is an ancestor of `development` and contains no commits unique to it; `development` is 184 commits ahead. Sith Policy run [48946229453](https://github.com/TrentBest/GitHackforFun/actions/runs/48946229453) fails because the repository has three branches instead of the required two. The extra branch has not been deleted; cleanup remains an owner action.
 - No release, package publication, `master` change, secret change, or branch deletion was performed.
@@ -42,7 +42,10 @@ Source: [MinesweeperGame.cs](../src/GitHackforFun.Core/Minesweeper/MinesweeperGa
 
 ## Verification evidence
 
-undefined
+- Core / GUI / FSM_UserIO on the previous docs head `ba6411d858f0462ed6c1444a6ceb37b1fe27eeb1`: [run 49208305880](https://github.com/TrentBest/GitHackforFun/actions/runs/49208305880) passed.
+- Renderer / Visualize on the same head: [run 49208305888](https://github.com/TrentBest/GitHackforFun/actions/runs/49208305888) passed.
+- The latest candidate checks on `26451c309518bb5f8e58123894bf32c04b024a02` were queued/pending at this refresh: Core [49695057501](https://github.com/TrentBest/GitHackforFun/actions/runs/49695057501), Renderer / Visualize [49695057253](https://github.com/TrentBest/GitHackforFun/actions/runs/49695057253), and browser automation [49695056919](https://github.com/TrentBest/GitHackforFun/actions/runs/49695056919). Do not treat pending checks as passes.
+- The earlier Pages artifact build/validation succeeded on feature candidate `1f31508c0351d8ede4cbdabd5923912ba00e617e`; no Pages deployment has been performed for the latest source changes.
 
 ## Not implemented or not verified
 
@@ -109,3 +112,12 @@ The current feature candidate `1f31508c0351d8ede4cbdabd5923912ba00e617e` passed:
 The current `development` head `4554b3b2796f77149aa09e470b0cdd2337d5adf0` is the Sith Policy workflow's evidence-only commit. Sith Policy [run 49181913740](https://github.com/TrentBest/GitHackforFun/actions/runs/49181913740) correctly reports NON-COMPLIANT because GitHub still lists `FSM_AbstractionBuildout` alongside `development` and `master`. The workflow refreshed the evidence badge/JSON and pushed that evidence commit to `development`; it did not modify game code or publish Pages.
 
 The current explicit Place flag / Remove flag UI is covered by the Pages source-contract validator, not by browser automation. A real-browser suite remains the next verification gate. No new Pages deployment, release, package publication, `master` mutation, secret change, or branch deletion was performed.
+
+
+## Real-browser verification gate — 2026-12-16
+
+- Added `tests/GitHackforFun.MineKeeper.BrowserTests`, a separate .NET 10 MSTest project using Microsoft.Playwright 1.56.0, and `.github/workflows/minekeeper-browser-tests.yml`.
+- The first browser suite covers explicit Place/Remove flag behavior, rejection when the requested operation does not match the tile state, reset/new-survey restoration of Place flag, and native keyboard activation at a mobile viewport.
+- The first Chromium workflow run is [49695056919](https://github.com/TrentBest/GitHackforFun/actions/runs/49695056919); it was pending at this documentation refresh. This is an authored browser gate, not yet verified browser behavior.
+- Chord success/mismatch, win/loss, deployed Pages subpath navigation, and broader accessibility/responsive coverage remain future browser-test additions. The existing source validator is not a substitute for these tests.
+- No new Pages deployment was performed. The current public client remains the older authorized deployment; the new source and tests are not live.
