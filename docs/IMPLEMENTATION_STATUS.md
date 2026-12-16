@@ -7,7 +7,7 @@
 - Repository: [TrentBest/GitHackforFun](https://github.com/TrentBest/GitHackforFun)
 - Default/reference branch: `master` (unchanged)
 - Active implementation branch: `development`
-- Latest feature implementation candidate verified by Core, Renderer/Visualize, and Pages build/validation: `1f31508c0351d8ede4cbdabd5923912ba00e617e`. The current `development` head at this evidence refresh is `26451c309518bb5f8e58123894bf32c04b024a02`; it adds a Playwright browser-test project and a dedicated Chromium workflow. The latest game/client behavior change remains the earlier feature candidate `1f31508c0351d8ede4cbdabd5923912ba00e617e`.
+- Latest feature implementation candidate verified by Core, Renderer/Visualize, and Pages build/validation: `1f31508c0351d8ede4cbdabd5923912ba00e617e`. The Playwright browser-test project and dedicated Chromium workflow were introduced in `26451c309518bb5f8e58123894bf32c04b024a02`. Subsequent commits refresh evidence and StoryBuilder handoff documentation; the latest game/client behavior change remains feature candidate `1f31508c0351d8ede4cbdabd5923912ba00e617e`.
 - Branch inventory: `development`, `master`, `FSM_AbstractionBuildout`.
 - `FSM_AbstractionBuildout` is an ancestor of `development` and contains no commits unique to it; `development` is 184 commits ahead. Sith Policy run [48946229453](https://github.com/TrentBest/GitHackforFun/actions/runs/48946229453) fails because the repository has three branches instead of the required two. The extra branch has not been deleted; cleanup remains an owner action.
 - No release, package publication, `master` change, secret change, or branch deletion was performed.
