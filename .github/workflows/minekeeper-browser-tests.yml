@@ -1,0 +1,68 @@
+name: Mine Keeper Browser Tests
+
+on:
+  push:
+    branches:
+      - development
+    paths:
+      - "src/GitHackforFun.MineKeeper.Web/**"
+      - "tests/GitHackforFun.MineKeeper.BrowserTests/**"
+      - ".github/workflows/minekeeper-browser-tests.yml"
+  pull_request:
+    branches:
+      - development
+    paths:
+      - "src/GitHackforFun.MineKeeper.Web/**"
+      - "tests/GitHackforFun.MineKeeper.BrowserTests/**"
+      - ".github/workflows/minekeeper-browser-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: minekeeper-browser-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-tests:
+    name: Exercise Mine Keeper in Chromium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out exact candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build browser tests
+        run: dotnet build tests/GitHackforFun.MineKeeper.BrowserTests/GitHackforFun.MineKeeper.BrowserTests.csproj --configuration Release
+
+      - name: Install Playwright Chromium
+        run: pwsh tests/GitHackforFun.MineKeeper.BrowserTests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
+
+      - name: Start the actual Blazor WebAssembly app and run browser tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet run --project src/GitHackforFun.MineKeeper.Web/GitHackforFun.MineKeeper.Web.csproj --configuration Release --no-launch-profile --urls http://127.0.0.1:5178 > "$RUNNER_TEMP/minekeeper-web.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:5178/ > /dev/null; then
+              break
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then
+              cat "$RUNNER_TEMP/minekeeper-web.log"
+              exit 1
+            fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:5178/ > /dev/null
+          MINEKEEPER_BASE_URL=http://127.0.0.1:5178/ dotnet test tests/GitHackforFun.MineKeeper.BrowserTests/GitHackforFun.MineKeeper.BrowserTests.csproj --configuration Release --no-build --logger "console;verbosity=normal"
