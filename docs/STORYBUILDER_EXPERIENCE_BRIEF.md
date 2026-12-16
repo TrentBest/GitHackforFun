@@ -179,3 +179,12 @@ The Map Room now distinguishes **input mode** from **flag operation**. Reveal mo
 The current Map Room exposes two independent choices: **Reveal / Flag mode** determines what a board tap requests, while **Place flag / Remove flag** determines the operation when Flag mode is active. Place flag is the default; Remove flag is a distinct, guarded operation that only clears an existing marker. Right-click remains a desktop toggle shortcut. New survey and reset return the selector to Place flag. Please reflect this distinction in the Map Room control legend rather than describing the selector as a generic flag toggle.
 
 The feature candidate passed Core/GUI/UserIO **39/39** ([run 49181913649](https://github.com/TrentBest/GitHackforFun/actions/runs/49181913649)), Renderer/Visualize **2/2** ([run 49181913655](https://github.com/TrentBest/GitHackforFun/actions/runs/49181913655)), and Pages build/validation ([run 49181913917](https://github.com/TrentBest/GitHackforFun/actions/runs/49181913917)). The Pages deployment job was skipped; no new publication is implied. The browser interaction itself is still not covered by real-browser automation, so label that verification honestly.
+
+
+## Real-browser verification gate — 2026-12-16
+
+GitHackforFun has added a dedicated Playwright + Chromium workflow and browser-test project. The initial suite exercises the real Blazor client for the two-stage flag interaction (Reveal/Flag mode, then Place/Remove operation), opposite-state rejection, reset/new-survey default restoration, and native keyboard activation at a mobile viewport.
+
+The first browser run is [49695056919](https://github.com/TrentBest/GitHackforFun/actions/runs/49695056919); it was pending when this handoff was refreshed. Do not present these browser interactions as newly verified until the workflow succeeds. Chord outcome coverage, win/loss automation, deployed Pages subpath navigation, and expanded accessibility checks remain open.
+
+The Pages client has not been redeployed with the latest source. StoryBuilder owns the visitor journey and Map Room composition; GitHackforFun owns the rules, browser client, and browser-test implementation.
