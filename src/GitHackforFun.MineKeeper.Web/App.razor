@@ -19,7 +19,48 @@
             <p class="provenance">A browser-local game session running the repository's C# <code>GitHackforFun.Core</code> rules through the FSM_UserIO intent and authorization boundary.</p>
         </section>
 
-        <section class='console @TerminalClass' aria-label="Mine Keeper game">
+        <section class="briefing" aria-labelledby="briefing-title">
+            @if (_briefingVisible)
+            {
+                <div class="briefing-frame">
+                    <p class="eyebrow">INCOMING TRANSMISSION · SURVEY DIVISION</p>
+                    <p class="briefing-index">INCIDENT 07 / RECORDING @_briefingStep.ToString("00") / 04</p>
+                    @switch (_briefingStep)
+                    {
+                        case 0:
+                            <h2 id="briefing-title">The settlement has gone dark.</h2>
+                            <p class="briefing-copy">Beneath this fractured moon, an extraction settlement is sealed behind a field of buried charges. Its beacon is fading. The people below are still transmitting.</p>
+                            <p class="briefing-voice">“Survey team, this is Relay Control. We need one safe corridor. You are our last route out.”</p>
+                            break;
+                        case 1:
+                            <h2 id="briefing-title">The old map is gone.</h2>
+                            <p class="briefing-copy">A collapse shifted the ground and destroyed the original survey. The sensor network still answers, but it cannot see the whole field. Probe a sector: its reading reports the number of armed charges in the eight surrounding sectors.</p>
+                            <p class="briefing-voice">One reading. Eight neighboring sectors. Build the map from evidence.</p>
+                            break;
+                        case 2:
+                            <h2 id="briefing-title">A marker is not a disarm.</h2>
+                            <p class="briefing-copy">Unknown ground is hidden. A zero reading confirms clear ground. A number counts nearby hazards. A flag records where you suspect a charge lies—it does not make that charge safe. When your marks match a number, you can clear its remaining neighbors. A false mark can expose a live charge.</p>
+                            <p class="briefing-voice">“Mark what you believe. Trust what the sensors prove.”</p>
+                            break;
+                        default:
+                            <h2 id="briefing-title">There are people waiting.</h2>
+                            <p class="briefing-copy">Every safe sector you verify brings the evacuation corridor closer. Clear the field and the convoy can move. Trigger a charge and the survey ends here. The board is not a puzzle floating in a console: it is the ground beneath the settlement.</p>
+                            <p class="briefing-voice">“We can see your signal. Please tell us there’s a way through.”</p>
+                            break;
+                    }
+                    <div class="briefing-controls">
+                        <button type="button" class="briefing-primary" @onclick="AdvanceBriefing">@(_briefingStep == 3 ? "Enter Map Room" : "Continue transmission")</button>
+                        <a class="briefing-skip" href="#map-room" @onclick="DismissBriefing">Skip briefing · enter survey</a>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <button type="button" class="briefing-replay" @onclick="ReplayBriefing">↻ Replay the incident briefing</button>
+            }
+        </section>
+
+        <section id="map-room" class='console @TerminalClass' aria-label="Mine Keeper game">
             <div class="console-head">
                 <div>
                     <p class="eyebrow">ACTIVE SURVEY</p>
@@ -120,6 +161,8 @@
     private string _difficulty = "Surveyor";
     private bool _flagMode;
     private bool _removeFlagAction;
+    private bool _briefingVisible = true;
+    private int _briefingStep;
     private string _message = "Survey link established. Your first reveal is protected.";
     private string SessionShortId => _session.SessionId.ToString("N")[..8].ToUpperInvariant();
     private (int Row, int Column)? _detonatedCell;
@@ -150,6 +193,22 @@
             _ => new BoardConfiguration(16, 16, 40)
         };
         return MinesweeperSession.Create(configuration, Random.Shared.Next());
+    }
+
+    private void AdvanceBriefing()
+    {
+        if (_briefingStep < 3)
+            _briefingStep++;
+        else
+            DismissBriefing();
+    }
+
+    private void DismissBriefing() => _briefingVisible = false;
+
+    private void ReplayBriefing()
+    {
+        _briefingStep = 0;
+        _briefingVisible = true;
     }
 
     private void NewSurvey(string difficulty)
