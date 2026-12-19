@@ -1,6 +1,6 @@
 # GitHackforFun — Current Implementation Status
 
-> Authoritative snapshot for `development`, updated 2026-12-16. Use the linked source and workflow runs as the verification record.
+> Authoritative snapshot for `development`, updated 2026-12-19. Use the linked source and workflow runs as the verification record.
 
 ## Repository and governance
 
@@ -159,3 +159,12 @@ The browser-local Map Room now opens with a four-beat, skippable/replayable in-w
 - This is an implemented client-side narrative cold-open, not a cinematic video, 3D scene, voice performance, or root Pages redesign. The static root Observatory remains a separate site experience.
 - Source commits: [App.razor briefing](https://github.com/TrentBest/GitHackforFun/commit/724e4c063ebb7381bb8c7b0dd84d17ca604b8253) and [briefing styles](https://github.com/TrentBest/GitHackforFun/commit/d3efc47130b1d644c23a06621b63edfd9e28c868). CI and browser verification for these commits are not yet established.
 
+
+
+## Hermit observation seam — 2026-12-19
+
+- Added `GitHackforFun.UserIO.MinesweeperObservationProjector`, a versioned (`1.0.0`) read-only projection over the existing authoritative Core session.
+- Hidden and flagged cells never disclose mine truth or adjacent counts. Revealed safe cells disclose their visible number; mines are disclosed only after Core has exposed them on loss. The DTO uses stable string names for game status and cell state, and carries session ID/revision so a future host can bind proposals to the observed state.
+- Added four MSTest cases for hidden, flagged, revealed-safe, and terminal-loss information boundaries. Core/Renderer/Sith workflow runs were queued or pending at this update; no test pass is claimed yet.
+- The next host integration must provide session ownership, participant authentication/authorization, expected-revision checks, action-ID deduplication, cancellation/reconciliation, and post-action observation. The browser-local Pages client remains local single-player; no remote API or Hermit gameplay is claimed.
+- Coordination: [GitHackforFun #8](https://github.com/TrentBest/GitHackforFun/issues/8), [Hermit #19](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/19), and StoryBuilder's existing visitor-journey work in [#36](https://github.com/TrentBest/StoryBuilder/issues/36).
