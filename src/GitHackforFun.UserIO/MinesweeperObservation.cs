@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using GitHackforFun.Core.Minesweeper;
 
 namespace GitHackforFun.UserIO;
@@ -21,10 +22,15 @@ public sealed class MinesweeperCellObservation
         }
     }
 
+    [JsonPropertyName("row")]
     public int Row { get; }
+    [JsonPropertyName("column")]
     public int Column { get; }
+    [JsonPropertyName("state")]
     public string State { get; }
+    [JsonPropertyName("isMine")]
     public bool? IsMine { get; }
+    [JsonPropertyName("adjacentMines")]
     public int? AdjacentMines { get; }
 }
 
@@ -51,16 +57,27 @@ public sealed class MinesweeperObservation
             .ToArray());
     }
 
+    [JsonPropertyName("contractVersion")]
     public string ContractVersion => CurrentContractVersion;
+    [JsonPropertyName("gameType")]
     public string GameType => "minesweeper";
+    [JsonPropertyName("sessionId")]
     public Guid SessionId { get; }
+    [JsonPropertyName("revision")]
     public long Revision { get; }
+    [JsonPropertyName("width")]
     public int Width { get; }
+    [JsonPropertyName("height")]
     public int Height { get; }
+    [JsonPropertyName("mineCount")]
     public int MineCount { get; }
+    [JsonPropertyName("flagCount")]
     public int FlagCount { get; }
+    [JsonPropertyName("remainingSafeCells")]
     public int RemainingSafeCells { get; }
+    [JsonPropertyName("status")]
     public string Status { get; }
+    [JsonPropertyName("cells")]
     public IReadOnlyList<MinesweeperCellObservation> Cells { get; }
 }
 
