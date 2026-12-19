@@ -137,3 +137,12 @@ The current explicit Place flag / Remove flag UI is covered by the Pages source-
 - The presentation respects prefers-reduced-motion, retains an accessible live announcement, and does not depend on audio. Reset and new-survey actions clear the remembered detonation coordinate.
 - Source changes: src/GitHackforFun.MineKeeper.Web/App.razor and wwwroot/app.css. The two commits are [6b76656](https://github.com/TrentBest/GitHackforFun/commit/6b76656d564265eff8d071f6ba379bb05e91f02f) and [dfbdc13](https://github.com/TrentBest/GitHackforFun/commit/dfbdc13ae01f89d35f0e258b8813452a2693e882).
 - This is a first presentation pass, not the full cinematic detonation / debris / shockwave effect and not the 3D board. Automated win/loss browser coverage has not yet been added or run. No new Pages deployment has been performed.
+
+
+## Mine Keeper cinematic premise — 2026-12-18
+
+- Defined the narrative premise **The Last Safe Route** for the Mine Keeper cold open: the player is a survey specialist opening an evacuation corridor from a sealed settlement; the surviving network reports adjacent hazard counts because the original mine map was lost.
+- The story teaches Minesweeper through its actual mechanics: unknown sectors, confirmed-clear zero readings, adjacent hazard counts, uncertain flag markers, and evidence-based chord actions.
+- The 75–90 second cinematic, in-world dialogue, win/loss story beats, accessibility rules, and StoryBuilder ownership handoff are documented in [Product Vision](PRODUCT_VISION.md) and [StoryBuilder Experience Brief](STORYBUILDER_EXPERIENCE_BRIEF.md), and coordinated in [StoryBuilder issue #36](https://github.com/TrentBest/StoryBuilder/issues/36).
+- This is a narrative/design specification, not a claim that the full cinematic has been implemented. The browser client remains local single-player. The first-pass Core-driven victory/loss presentation is present in source but has not yet been browser-verified or newly deployed. The richer cinematic scene, 3D unfolding, FPS traversal, and team Beacon Run remain planned.
+- StoryBuilder owns script, pacing, and Pages composition; GitHackforFun owns game rules, authoritative state, and client integration. No deployment, package publication, release, branch deletion, or master change was performed.
