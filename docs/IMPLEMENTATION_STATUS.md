@@ -128,3 +128,12 @@ The current explicit Place flag / Remove flag UI is covered by the Pages source-
 - Added the reference and its implementation constraints to [Experience Architecture](EXPERIENCE_ARCHITECTURE.md). This is a design/documentation alignment only; no Bunnies code or Three.js dependency was copied.
 - Mine Keeper's dimensional transition, 3D board, orbit/pan/zoom camera, and camera-facing number labels remain planned. The authoritative game session and stable cell identity remain the source-of-truth requirement.
 - No game source, package, `master`, branch inventory, or Pages deployment was changed by this reference-alignment step. Existing browser-test and CI evidence above remains as recorded; this documentation commit does not establish feature verification.
+
+
+## Terminal-state presentation implementation — 2026-12-18
+
+- The browser client now presents an explicit victory banner when Core reports GameStatus.Won, with a staggered safe-cell illumination flourish. The board remains fully revealed by Core; the animation changes presentation only.
+- When Core reports GameStatus.Lost, the client presents a containment-breach banner, highlights the directly triggered mine (or an exposed mine after a chord), and applies a brief board-impact / mine-flash treatment.
+- The presentation respects prefers-reduced-motion, retains an accessible live announcement, and does not depend on audio. Reset and new-survey actions clear the remembered detonation coordinate.
+- Source changes: src/GitHackforFun.MineKeeper.Web/App.razor and wwwroot/app.css. The two commits are [6b76656](https://github.com/TrentBest/GitHackforFun/commit/6b76656d564265eff8d071f6ba379bb05e91f02f) and [dfbdc13](https://github.com/TrentBest/GitHackforFun/commit/dfbdc13ae01f89d35f0e258b8813452a2693e882).
+- This is a first presentation pass, not the full cinematic detonation / debris / shockwave effect and not the 3D board. Automated win/loss browser coverage has not yet been added or run. No new Pages deployment has been performed.
