@@ -168,3 +168,13 @@ The browser-local Map Room now opens with a four-beat, skippable/replayable in-w
 - Added four MSTest cases for hidden, flagged, revealed-safe, and terminal-loss information boundaries. Core/Renderer/Sith workflow runs were queued or pending at this update; no test pass is claimed yet.
 - The next host integration must provide session ownership, participant authentication/authorization, expected-revision checks, action-ID deduplication, cancellation/reconciliation, and post-action observation. The browser-local Pages client remains local single-player; no remote API or Hermit gameplay is claimed.
 - Coordination: [GitHackforFun #8](https://github.com/TrentBest/GitHackforFun/issues/8), [Hermit #19](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/19), and StoryBuilder's existing visitor-journey work in [#36](https://github.com/TrentBest/StoryBuilder/issues/36).
+
+
+## Hermit proposal-to-dispatch bridge — 2026-12-19
+
+- Added `MinesweeperParticipantActionProposal` and `MinesweeperParticipantActionDispatcher` in UserIO. The wire DTO matches Hermit's proposal envelope and nested `payload: { row, column }`.
+- The adapter rejects unsupported contract versions, wrong session IDs, stale revisions, unsupported actions, and out-of-board coordinates. It requires both a host-supplied participant authorizer and the existing FSM_UserIO intent authorizer.
+- Supported proposals map to the existing reveal, flag-toggle, and chord semantic intents. The action is applied only by the existing C# Core game through `MinesweeperIntentDispatcher`; the result carries a fresh redacted observation.
+- The session mutation gate serializes the revision check, authorizer checks, semantic dispatch, and observation for callers using these dispatchers. Hosts must route all mutations through this boundary and durably deduplicate `actionId` before dispatch; the in-process adapter does not provide durable idempotency, transport, identity, persistence, or cancellation.
+- Added deterministic tests for JSON round-trip, applied actions, stale revisions, wrong sessions, participant denial, intent-policy denial, unsupported actions, and terminal sessions. CI and Pages runs are pending; no pass/deployment claim is made until they complete.
+- This is a usable in-process action bridge, not yet a connected Hermit runtime or visitor-facing “Hermit takes a turn” experience.
