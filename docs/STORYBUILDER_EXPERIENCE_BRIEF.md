@@ -188,3 +188,8 @@ GitHackforFun has added a dedicated Playwright + Chromium workflow and browser-t
 The first browser run is [49695056919](https://github.com/TrentBest/GitHackforFun/actions/runs/49695056919); it was pending when this handoff was refreshed. Do not present these browser interactions as newly verified until the workflow succeeds. Chord outcome coverage, win/loss automation, deployed Pages subpath navigation, and expanded accessibility checks remain open.
 
 The Pages client has not been redeployed with the latest source. StoryBuilder owns the visitor journey and Map Room composition; GitHackforFun owns the rules, browser client, and browser-test implementation.
+
+
+## Terminal-state storytelling — 2026-12-18
+
+The current browser client now has a first-pass terminal presentation: victory receives a completion banner and staggered illumination of the safe cells already revealed by Core; loss receives a containment-breach banner, a highlighted detonated mine, and a brief board-impact effect. Reduced-motion settings suppress the motion while preserving the status announcement and final board. This is implemented in source but has not yet received dedicated browser win/loss automation or a new Pages deployment. Treat it as a first visual pass, not the final cinematic detonation. The 3D board remains planned.
