@@ -125,6 +125,16 @@ public static class MinesweeperParticipantActionDispatcher
         ArgumentNullException.ThrowIfNull(participantAuthorizer);
         ArgumentNullException.ThrowIfNull(intentAuthorizer);
 
+        return session.ExecuteAtomically(() =>
+            DispatchCore(session, proposal, participantAuthorizer, intentAuthorizer));
+    }
+
+    private static MinesweeperParticipantDispatchResult DispatchCore(
+        MinesweeperSession session,
+        MinesweeperParticipantActionProposal proposal,
+        IMinesweeperParticipantAuthorizer participantAuthorizer,
+        IMinesweeperIntentAuthorizer intentAuthorizer)
+    {
         if (proposal.ContractVersion != MinesweeperObservation.CurrentContractVersion)
             return Result(session, proposal, MinesweeperParticipantDispatchStatus.Unsupported);
         if (proposal.SessionId != session.SessionId)
