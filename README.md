@@ -65,6 +65,12 @@ The repository contains:
 
 The legacy WPF FSM scaffolding is incomplete; several callbacks still throw NotImplementedException. No working multiplayer transport, replicated match state, or authority recovery exists. No AnyApp, WebApp, or MyVR integration is yet verified. The development branch now contains the static Pages source, the Blazor WebAssembly Mine Keeper client, a structural/accessibility/artifact/status validator, and a CiAi-backed deployment workflow. Browser-local single-player gameplay is implemented; canonical WebApp hosting, dimensional unfolding, FPS traversal, and multiplayer remain unverified or planned. See [Implementation Status](docs/IMPLEMENTATION_STATUS.md) and [Workshop Integration](docs/WORKSHOP_INTEGRATION.md) for the source-backed inventory.
 
+## Mine Keeper 3D direction and stable links
+
+The existing playable Mine Keeper URL remains **https://trentbest.github.io/GitHackforFun/minekeeper/**. It is not being renamed or redirected while the crane-operator 3D experience is developed. The proposed cinematic and interaction contract is documented in [Mine Keeper: The Crane Operator](docs/MINE_KEEPER_3D_EXPERIENCE.md) and tracked in [issue #10](https://github.com/TrentBest/GitHackforFun/issues/10). This is a design proposal, not a claim that the crane, avatar rig, or 3D host is implemented.
+
+The Map Room and Observatory also link to the separate [Capsule Clinic Experience](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/tree/development/experiences/CapsuleClinic). That link is intentionally to its canonical Experience overview: its current browser sample is a local ASP.NET Core host, not a public GitHub Pages game. No Capsule Clinic code is copied into this repository.
+
 ## Architecture and coordination
 
 - [Product Vision](docs/PRODUCT_VISION.md)
