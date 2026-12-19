@@ -232,3 +232,13 @@ The original visual map is gone. The survey grid is all that remains: a damaged 
 - Keep all fiction distinct from capability status. The playable browser client is local single-player; dimensional unfolding, FPS traversal, and team Beacon Run remain planned.
 - Audio, voice acting, particles, and hero assets are optional enhancements. The story must remain understandable with captions and without sound. Respect reduced motion, keyboard access, mobile layout, and skip controls.
 - StoryBuilder owns script, pacing, scene composition, and Pages continuity. GitHackforFun owns the game rules, state hooks, and client integration. The cinematic may never manufacture a win, loss, mine location, or live telemetry.
+
+
+## Implemented Map Room cold-open — 2026-12-19
+
+GitHackforFun has added a first playable narrative layer to the browser-local Map Room. On entry, a four-beat transmission introduces the settlement emergency, explains the eight-neighbor sensor model, makes clear that flags are hypotheses rather than disarmed charges, and connects safe-sector verification to the evacuation corridor.
+
+The player may advance, skip directly to the live board, or replay the briefing. It is presentation-only: no synthetic board, no fake game outcomes, and no changes to Core state or intent authorization. This is a text-led cold-open with restrained CSS treatment—not yet the full cinematic scene, 3D unfolding, FPS traversal, or a root Pages replacement. Please review its pacing and narrative continuity against the broader Hollow Signal visitor journey in issue #36.
+
+Source: [App.razor](https://github.com/TrentBest/GitHackforFun/commit/724e4c063ebb7381bb8c7b0dd84d17ca604b8253), [app.css](https://github.com/TrentBest/GitHackforFun/commit/d3efc47130b1d644c23a06621b63edfd9e28c868).
+
