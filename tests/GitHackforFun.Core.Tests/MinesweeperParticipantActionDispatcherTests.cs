@@ -52,7 +52,7 @@ public sealed class MinesweeperParticipantActionDispatcherTests
         var intent = new TestIntentAuthorizer(true);
         var proposal = new MinesweeperParticipantActionProposal(
             MinesweeperObservation.CurrentContractVersion, "action-wrong-session",
-            Guid.NewGuid(), 0, "hermit", "reveal-cell", 0, 0);
+            Guid.NewGuid(), 0, "hermit", "reveal-cell", new MinesweeperParticipantActionPayload(0, 0));
 
         var result = MinesweeperParticipantActionDispatcher.Dispatch(session, proposal, participant, intent);
 
@@ -106,7 +106,6 @@ public sealed class MinesweeperParticipantActionDispatcherTests
         Assert.AreEqual(MinesweeperParticipantDispatchStatus.Unsupported, unsupportedResult.Status);
         Assert.AreEqual(0, participant.CallCount);
 
-        var mine = session.Game.GetCells().First(cell => cell.IsMine);
         var terminalSession = MinesweeperSession.Create(
             new BoardConfiguration(8, 8, 10), seed: 123, ensureFirstRevealSafe: false);
         var terminalMine = terminalSession.Game.GetCells().First(cell => cell.IsMine);
@@ -117,7 +116,6 @@ public sealed class MinesweeperParticipantActionDispatcherTests
         Assert.AreEqual(MinesweeperParticipantDispatchStatus.Rejected, terminalResult.Status);
         Assert.AreEqual("Lost", terminalResult.Observation.Status);
         Assert.IsTrue(terminalResult.Observation.Cells.Any(cell => cell.IsMine == true));
-        Assert.IsNotNull(mine);
     }
 
     private static MinesweeperSession CreateSession() =>
@@ -136,8 +134,7 @@ public sealed class MinesweeperParticipantActionDispatcherTests
             expectedRevision ?? session.Game.Revision,
             "hermit",
             actionType,
-            row,
-            column);
+            new MinesweeperParticipantActionPayload(row, column));
 
     private sealed class TestParticipantAuthorizer : IMinesweeperParticipantAuthorizer
     {
