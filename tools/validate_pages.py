@@ -131,6 +131,17 @@ def main() -> int:
     if 'src="_framework/blazor.webassembly.js"' not in game_html:
         print("ERROR: Mine Keeper must load its local Blazor WebAssembly bootstrap", file=sys.stderr)
         return 1
+    # Preserve the established playable route and keep the sibling Capsule Clinic discoverable.
+    if 'href="minekeeper/"' not in source:
+        print("ERROR: Observatory must retain its stable Mine Keeper route", file=sys.stderr)
+        return 1
+    capsule_link = "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/tree/development/experiences/CapsuleClinic"
+    if capsule_link not in source or capsule_link not in browser_source:
+        print("ERROR: Observatory and Map Room must link to the separate Capsule Clinic Experience", file=sys.stderr)
+        return 1
+    if 'href="../"' not in browser_source:
+        print("ERROR: Mine Keeper must retain its return path to the Observatory", file=sys.stderr)
+        return 1
     inspector = SiteInspector()
     inspector.feed(source)
     inspector.close()
