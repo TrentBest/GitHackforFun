@@ -19,7 +19,7 @@
             <p class="provenance">A browser-local game session running the repository's C# <code>GitHackforFun.Core</code> rules through the FSM_UserIO intent and authorization boundary.</p>
         </section>
 
-        <section class="console" aria-label="Mine Keeper game">
+        <section class='console @TerminalClass' aria-label="Mine Keeper game">
             <div class="console-head">
                 <div>
                     <p class="eyebrow">ACTIVE SURVEY</p>
@@ -27,6 +27,23 @@
                 </div>
                 <div class='status-pill @(_session.Game.Status switch { GameStatus.Won => "won", GameStatus.Lost => "lost", _ => "active" })' aria-live="polite"><span class="status-dot"></span>@StatusLabel</div>
             </div>
+
+            @if (_session.Game.Status == GameStatus.Won)
+            {
+                <div class="terminal-banner victory" role="status" aria-live="polite">
+                    <span class="terminal-mark" aria-hidden="true">✦</span>
+                    <div><p class="eyebrow">EXTRACTION CONFIRMED</p><h3>FIELD SECURED</h3><p>Every safe sector is clear. The signal is yours again.</p></div>
+                    <span class="terminal-stamp">SURVEY COMPLETE</span>
+                </div>
+            }
+            else if (_session.Game.Status == GameStatus.Lost)
+            {
+                <div class="terminal-banner detonation" role="status" aria-live="polite">
+                    <span class="terminal-mark" aria-hidden="true">✹</span>
+                    <div><p class="eyebrow">CONTAINMENT BREACHED</p><h3>HAZARD DETONATED</h3><p>The triggered charge is marked. The remaining field is now exposed.</p></div>
+                    <span class="terminal-stamp">SURVEY LOST</span>
+                </div>
+            }
 
             <div class="readouts" aria-label="Game counters">
                 <div class="readout"><span>HAZARD MARKS</span><strong>@_session.Game.FlagCount.ToString("00")</strong></div>
@@ -56,6 +73,7 @@
                         <button @key="(cell.Row, cell.Column)"
                                 type="button"
                                 class="@CellClass(cell)"
+                                style="@CellStyle(cell)"
                                 aria-label="@CellLabel(cell)"
                                 aria-disabled="@(cell.State == CellState.Revealed || _session.Game.Status != GameStatus.InProgress)"
                                 disabled="@(cell.State == CellState.Revealed || _session.Game.Status != GameStatus.InProgress)"
@@ -104,6 +122,13 @@
     private bool _removeFlagAction;
     private string _message = "Survey link established. Your first reveal is protected.";
     private string SessionShortId => _session.SessionId.ToString("N")[..8].ToUpperInvariant();
+    private (int Row, int Column)? _detonatedCell;
+    private string TerminalClass => _session.Game.Status switch
+    {
+        GameStatus.Won => "won",
+        GameStatus.Lost => "lost",
+        _ => string.Empty
+    };
     private string StatusLabel => _session.Game.Status switch
     {
         GameStatus.Won => "FIELD SECURED",
@@ -129,6 +154,7 @@
 
     private void NewSurvey(string difficulty)
     {
+        _detonatedCell = null;
         _difficulty = difficulty;
         _session = CreateSession(difficulty);
         _authorizer = new LocalSessionAuthorizer(_session);
@@ -139,6 +165,7 @@
 
     private void ResetSurvey()
     {
+        _detonatedCell = null;
         _session.Game.Reset();
         _flagMode = false;
         _removeFlagAction = false;
