@@ -150,3 +150,13 @@ The dispatcher does not capture physical input or authenticate a caller. Those r
 The Pages candidate now includes a static, accessible narrative/Observatory introduction and a separate browser-local Blazor WebAssembly Mine Keeper client under `/minekeeper/`. The client instantiates the existing GitHackforFun.Core rules in WebAssembly, routes pointer/touch actions through GitHackforFun.UserIO semantic intent and dispatch, and uses a session-bound local authorizer. It is a real local single-player game, but not the canonical WebApp host adapter, ASP.NET Core server, or FSM_COS RuntimeAssembly execution path. The root Pages illustration remains illustrative; launch the actual game at `/minekeeper/`. FPS traversal, dimensional transition, and multiplayer remain planned.
 
 A future WebApp host must consume the same host-neutral session/command contracts, supply browser input and authorization policy, and present actual GUI/Renderer output. It must not reproduce Minesweeper rules in JavaScript or create a second game session. The Pages narrative can evolve with that implementation, but status labels must continue to follow executable evidence.
+
+## Concept-level 3D experience reference — SingularityBunnies
+
+The owner identifies the SingularityBunnies `development` Pages exhibit as the preferred current proof-of-concept for an inhabitable 3D Workshop experience: [SingularityBunnies field station](https://github.com/TrentBest/SingularityBunnies/tree/development/site).
+
+Use it as an experience-composition reference, not as an implementation dependency. The useful qualities are a full-viewport world, a clear first-person spatial frame, restrained telemetry, contextual interaction prompts, a deliberate entry moment, and enough working interaction to sell the concept before hero-level asset fidelity. Mine Keeper should reach that concept threshold with simple but coherent geometry, clear depth and lighting, reliable cell hit targets, camera controls, and readable camera-facing number labels. Fidelity can then improve in measured stages.
+
+Do not copy the Bunnies exhibit's Three.js implementation or add a competing renderer. Mine Keeper's 3D adapter must be built against verified Workshop Renderer / Visualize / host contracts. Its spatial board remains a projection of the existing authoritative Minesweeper session; presentation quality, camera motion, and dimensional transitions cannot fork or mutate game state.
+
+**Status:** reference and design direction only. Mine Keeper's dimensional unfolding, spatial camera, and 3D board are still planned until source implementation and tests prove otherwise.
