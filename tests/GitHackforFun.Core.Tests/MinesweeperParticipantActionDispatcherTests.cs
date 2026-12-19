@@ -15,6 +15,13 @@ public sealed class MinesweeperParticipantActionDispatcherTests
         var participant = new TestParticipantAuthorizer(true);
         var intent = new TestIntentAuthorizer(true);
         var proposal = Proposal(session, "reveal-cell", cell.Row, cell.Column);
+        var json = System.Text.Json.JsonSerializer.Serialize(proposal);
+        StringAssert.Contains(json, "\"payload\":{\"row\":");
+        var roundTrip = System.Text.Json.JsonSerializer.Deserialize<MinesweeperParticipantActionProposal>(json);
+        Assert.IsNotNull(roundTrip);
+        Assert.AreEqual(proposal.SessionId, roundTrip.SessionId);
+        Assert.AreEqual(proposal.Row, roundTrip.Row);
+        Assert.AreEqual(proposal.Column, roundTrip.Column);
 
         var result = MinesweeperParticipantActionDispatcher.Dispatch(session, proposal, participant, intent);
 
