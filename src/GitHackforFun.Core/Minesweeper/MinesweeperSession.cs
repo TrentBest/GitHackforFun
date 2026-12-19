@@ -8,6 +8,8 @@ namespace GitHackforFun.Core.Minesweeper;
 /// </summary>
 public sealed class MinesweeperSession
 {
+    private readonly object _sync = new();
+
     private MinesweeperSession(MinesweeperGame game)
     {
         Game = game ?? throw new ArgumentNullException(nameof(game));
@@ -20,6 +22,14 @@ public sealed class MinesweeperSession
 
     public static MinesweeperSession Create(BoardConfiguration configuration, int seed, bool ensureFirstRevealSafe = true) =>
         new(MinesweeperGame.Create(configuration, seed, ensureFirstRevealSafe));
+
+    /// <summary>Runs a synchronous session operation under the session's mutation gate.</summary>
+    internal TResult ExecuteAtomically<TResult>(Func<TResult> operation)
+    {
+        ArgumentNullException.ThrowIfNull(operation);
+        lock (_sync)
+            return operation();
+    }
 
     /// <summary>
     /// Selects the presentation of the existing game. Animation, interpolation, camera motion,
