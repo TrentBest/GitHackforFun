@@ -160,3 +160,8 @@ Use it as an experience-composition reference, not as an implementation dependen
 Do not copy the Bunnies exhibit's Three.js implementation or add a competing renderer. Mine Keeper's 3D adapter must be built against verified Workshop Renderer / Visualize / host contracts. Its spatial board remains a projection of the existing authoritative Minesweeper session; presentation quality, camera motion, and dimensional transitions cannot fork or mutate game state.
 
 **Status:** reference and design direction only. Mine Keeper's dimensional unfolding, spatial camera, and 3D board are still planned until source implementation and tests prove otherwise.
+
+
+## Terminal-state presentation contract
+
+The browser presentation observes the authoritative terminal state after an authorized Core mutation. A win may animate the already-revealed safe cells as a completion flourish; a loss may identify the triggering mine and animate the board response. These effects do not reveal cells, change mine truth, alter counters, or synthesize terminal state. The detonation coordinate is presentation metadata only and is cleared when the current session is reset or replaced. Reduced-motion users receive the same final state and live announcement without motion. This first pass uses CSS effects; a richer physical debris / shockwave treatment remains future work.
