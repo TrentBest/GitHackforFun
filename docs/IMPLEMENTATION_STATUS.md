@@ -146,3 +146,16 @@ The current explicit Place flag / Remove flag UI is covered by the Pages source-
 - The 75–90 second cinematic, in-world dialogue, win/loss story beats, accessibility rules, and StoryBuilder ownership handoff are documented in [Product Vision](PRODUCT_VISION.md) and [StoryBuilder Experience Brief](STORYBUILDER_EXPERIENCE_BRIEF.md), and coordinated in [StoryBuilder issue #36](https://github.com/TrentBest/StoryBuilder/issues/36).
 - This is a narrative/design specification, not a claim that the full cinematic has been implemented. The browser client remains local single-player. The first-pass Core-driven victory/loss presentation is present in source but has not yet been browser-verified or newly deployed. The richer cinematic scene, 3D unfolding, FPS traversal, and team Beacon Run remain planned.
 - StoryBuilder owns script, pacing, and Pages composition; GitHackforFun owns game rules, authoritative state, and client integration. No deployment, package publication, release, branch deletion, or master change was performed.
+
+
+## Mine Keeper incident briefing — 2026-12-19
+
+The browser-local Map Room now opens with a four-beat, skippable/replayable in-world incident briefing in `src/GitHackforFun.MineKeeper.Web/App.razor`. It establishes the sealed settlement and fading beacon, explains the damaged survey network and eight-neighbor readings, distinguishes suspected hazard markers from disarmed charges, and gives the player the evacuation-corridor stakes before entering the live board.
+
+- **Continue transmission** advances through the four authored beats; **Enter Map Room** closes the briefing on the final beat.
+- **Skip briefing · enter survey** jumps directly to the live Map Room; the briefing can be replayed afterward.
+- The playable board remains the existing Core-owned Minesweeper session. The briefing does not create a fake board, mutate game state, fabricate an outcome, or change authorization.
+- The presentation uses semantic headings, ordinary buttons/links, responsive layout, and reduced-motion-aware animation. It has no audio dependency.
+- This is an implemented client-side narrative cold-open, not a cinematic video, 3D scene, voice performance, or root Pages redesign. The static root Observatory remains a separate site experience.
+- Source commits: [App.razor briefing](https://github.com/TrentBest/GitHackforFun/commit/724e4c063ebb7381bb8c7b0dd84d17ca604b8253) and [briefing styles](https://github.com/TrentBest/GitHackforFun/commit/d3efc47130b1d644c23a06621b63edfd9e28c868). CI and browser verification for these commits are not yet established.
+
