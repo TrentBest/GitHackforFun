@@ -125,3 +125,12 @@ GitHackforFun now exposes a versioned, read-only participant observation through
 - Four regression tests cover hidden, flagged, revealed-safe, and loss observations. Their CI run is pending at this documentation update.
 - Hermit's existing provider-neutral proposal envelope is the intended proposal shape. The agreed game-specific actions map to the existing FSM_UserIO semantic names: `reveal-cell` → `githackforfun.minesweeper.reveal-cell`, `toggle-flag` → `githackforfun.minesweeper.toggle-flag`, and `chord-cell` → `githackforfun.minesweeper.chord-cell`. The host must bind the participant to the session, authorize every action, compare `expectedRevision` before dispatch, deduplicate `actionId`, invoke the existing dispatcher, and return a fresh observation. Hermit must not mark an action verified until that authoritative observation confirms the resulting revision and state.
 - Integration work is tracked in [GitHackforFun #8](https://github.com/TrentBest/GitHackforFun/issues/8) and [Hermit #19](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/19). This is the observation seam only; Hermit cannot yet play the live browser-local session.
+
+
+## Hermit proposal-to-dispatch bridge — 2026-12-19
+
+GitHackforFun now also supplies `MinesweeperParticipantActionDispatcher` in UserIO. It accepts the versioned Hermit proposal DTO (`contractVersion`, `actionId`, `sessionId`, `expectedRevision`, `participantId`, `actionType`, and nested `payload.row/column`), verifies contract/session/revision, asks a required participant authorizer, translates the three supported action types into the existing FSM_UserIO semantic intents, and then calls the existing intent dispatcher with its separate required policy authorizer. The result includes a fresh redacted observation.
+
+The compare-and-dispatch sequence, semantic dispatcher, and observation projection share the session's internal synchronous mutation gate. This prevents two calls through these dispatchers from interleaving their revision check and mutation. All host mutations must use the same dispatcher boundary; direct mutation through the public Core game object bypasses that gate and is not a supported remote-host path.
+
+This is still an in-process adapter, not a network/session host. The host must authenticate the principal, bind the participant to the correct session, durably deduplicate `actionId` before dispatch, own session lifecycle/persistence, and reconcile the returned observation before reporting `verified`. No remote gameplay or Hermit turn is claimed.
