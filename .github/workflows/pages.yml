@@ -70,8 +70,7 @@ jobs:
           path: site
 
   deploy:
-    if: github.event_name == 'workflow_dispatch'
-    name: Deploy through CiAi's pinned Pages adapter
+    name: Deploy validated development experience through CiAi's pinned Pages adapter
     needs: build
     permissions:
       pages: write
