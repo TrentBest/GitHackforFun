@@ -96,3 +96,42 @@ See [Experience Architecture](EXPERIENCE_ARCHITECTURE.md) for mode flow, ownersh
 ## Definition of done
 
 A feature is complete only when behavior is implemented, tests or reproducible verification exist, documentation describes actual behavior, and the showcase demonstrates that same behavior. Planned hosts and multiplayer must be clearly distinguished from verified integrations.
+
+
+## Cinematic premise — why the field must be swept
+
+The player is not solving an arbitrary puzzle. They are the last available survey specialist assigned to open an evacuation corridor from a sealed extraction settlement beneath a fractured moon. A collapse has severed the surface route. The settlement's emergency beacon is fading, and the only surviving route crosses an abandoned, unstable minefield.
+
+The original visual map is gone. The survey grid is all that remains: a damaged sensor network that can probe one sector at a time and report how many armed charges lie in the eight neighboring sectors. A blank sector is unknown, a revealed zero is confirmed clear ground, a number is a measured hazard count, and a flag is the surveyor's warning marker—not proof that the charge has been disarmed. The player must reason from incomplete evidence, avoid triggering a mine, and clear every safe sector needed to certify the route.
+
+### Short cinematic: “The Last Safe Route” (target 75–90 seconds)
+
+1. **Silence / the signal.** Fade up from black on the fractured moon. A distant settlement beacon pulses once, then falters. Dust drifts across an abandoned extraction field. Radio static resolves into the emergency operator: “Survey team, if you can hear me, the lower settlement is still sealed. We have one corridor left.”
+2. **The assignment.** The camera arrives at a battered survey console. The operator explains that the old mine map was lost in the collapse. The network can no longer identify individual charges; it can only count hazards around each probe. “One reading. Eight surrounding sectors. That's all the ground will tell us.”
+3. **Teach by doing.** The player is invited to probe a sector. The first safe reading illuminates neighboring sectors. A number appears with a subtle sensor pulse; a calm diegetic annotation explains that the number is the count of adjacent charges. An empty reading blooms outward to show confirmed clear ground. No long tutorial interrupts play.
+4. **The warning.** A hazard marker is placed on a suspected sector. The operator says: “Mark what you believe. Don't mistake a marker for certainty.” If the player uses a numbered-cell chord, the system demonstrates that the surrounding count must match the markers; a wrong assumption can expose a live charge. This is a gameplay explanation, not a scripted fake failure.
+5. **The stakes.** The beacon weakens. A short transmission from the settlement: “We can see your signal. Please tell us there's a way through.” The player now understands that every reveal is evidence and every flag is a hypothesis.
+6. **Payoff.** On a real Core-confirmed win, the already-cleared board receives its completion illumination and the evacuation beacon steadies: “Corridor certified. Move the convoy.” On a real loss, the actual triggered mine is identified, the containment-breach treatment plays, and the operator falls silent before the post-loss board settles. Neither outcome is pre-scripted or fabricated by the cinematic.
+7. **The larger reveal.** The survey grid holds on screen. The camera draws back; the map is framed as a model of the extraction field. StoryBuilder can then lead into the future dimensional-unfolding chapter: the very same board becoming the mine itself. That chapter remains visibly planned until the same-session 3D transition exists.
+
+### In-world language and interaction copy
+
+- Opening transmission: “Survey team, this is Relay Control. The lower settlement is sealed. The old route is gone. We need one safe corridor through the extraction field.”
+- Console instruction: “Probe a sector. The reading reports armed charges in its eight neighboring sectors.”
+- Number annotation: “Adjacent hazard count.”
+- Flag annotation: “Suspected charge — marked, not disarmed.”
+- Empty-cell annotation: “No adjacent charges detected. Clear ground confirmed.”
+- Chord hint: “When the marks match the reading, clear the remaining neighboring sectors. A false mark can cost the route.”
+- Win transmission: “All safe sectors verified. Corridor certified. Convoy, proceed.”
+- Loss transmission: “Charge triggered. Survey terminated. Hold the corridor.”
+- Transition tease: “This was never just a grid. It is the ground beneath your feet.”
+
+### Cinematic production and implementation rules
+
+- The cinematic should be a short, skippable, replayable cold open, with a direct “Enter the Map Room” path and a skip-to-game path. It must not block a returning player from starting a survey.
+- Use the playable board as the tutorial surface. Explain one rule at the moment the player encounters it; avoid a wall of instructions.
+- The first safe probe is already protected by the Core rule. Do not simulate a dangerous first click or invent a special cinematic-only board.
+- Victory/loss cues must subscribe to actual Core terminal state. Current source has a first-pass victory banner/illumination and loss banner/detonated-mine impact treatment; these are implemented in source but not yet browser-verified or deployed. The richer radio/scene payoff is a design target, not an existing feature.
+- Keep all fiction distinct from capability status. The playable browser client is local single-player; dimensional unfolding, FPS traversal, and team Beacon Run remain planned.
+- Audio, voice acting, particles, and hero assets are optional enhancements. The story must remain understandable with captions and without sound. Respect reduced motion, keyboard access, mobile layout, and skip controls.
+- StoryBuilder owns script, pacing, scene composition, and Pages continuity. GitHackforFun owns the game rules, state hooks, and client integration. The cinematic may never manufacture a win, loss, mine location, or live telemetry.
