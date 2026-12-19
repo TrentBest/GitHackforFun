@@ -26,7 +26,7 @@ public sealed class MinesweeperSession
     /// <summary>Runs a synchronous session operation under the session's mutation gate.</summary>
     internal TResult ExecuteAtomically<TResult>(Func<TResult> operation)
     {
-        ArgumentNullException.ThrowIfNull(operation);
+        if (operation is null) throw new ArgumentNullException(nameof(operation));
         lock (_sync)
             return operation();
     }
