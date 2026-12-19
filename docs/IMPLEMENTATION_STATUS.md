@@ -121,3 +121,10 @@ The current explicit Place flag / Remove flag UI is covered by the Pages source-
 - The first Chromium workflow run is [49695056919](https://github.com/TrentBest/GitHackforFun/actions/runs/49695056919); it was pending at this documentation refresh. This is an authored browser gate, not yet verified browser behavior.
 - Chord success/mismatch, win/loss, deployed Pages subpath navigation, and broader accessibility/responsive coverage remain future browser-test additions. The existing source validator is not a substitute for these tests.
 - No new Pages deployment was performed. The current public client remains the older authorized deployment; the new source and tests are not live.
+
+## 3D experience reference alignment — 2026-12-18
+
+- Reviewed the SingularityBunnies `development` Pages exhibit as the owner's preferred concept-level 3D reference: [field station](https://github.com/TrentBest/SingularityBunnies/tree/development/site). Its full-viewport spatial world, first-person framing, contextual prompts, restrained telemetry, and deliberate entry sequence are useful experience lessons.
+- Added the reference and its implementation constraints to [Experience Architecture](EXPERIENCE_ARCHITECTURE.md). This is a design/documentation alignment only; no Bunnies code or Three.js dependency was copied.
+- Mine Keeper's dimensional transition, 3D board, orbit/pan/zoom camera, and camera-facing number labels remain planned. The authoritative game session and stable cell identity remain the source-of-truth requirement.
+- No game source, package, `master`, branch inventory, or Pages deployment was changed by this reference-alignment step. Existing browser-test and CI evidence above remains as recorded; this documentation commit does not establish feature verification.
