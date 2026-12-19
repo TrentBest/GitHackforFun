@@ -208,6 +208,9 @@
             : MinesweeperInputAction.RevealCell;
         var request = MinesweeperIntentAdapter.Translate(action, row, column);
         var result = MinesweeperIntentDispatcher.Dispatch(_session, request, _authorizer);
+        if (result.Status == MinesweeperDispatchStatus.Applied && action == MinesweeperInputAction.RevealCell && _session.Game.Status == GameStatus.Lost)
+            _detonatedCell = (row, column);
+
         _message = result.Status switch
         {
             MinesweeperDispatchStatus.Applied when action == MinesweeperInputAction.ToggleFlag => "Hazard marker updated.",
@@ -227,6 +230,13 @@
 
         var request = MinesweeperIntentAdapter.Translate(MinesweeperInputAction.ChordCell, row, column);
         var result = MinesweeperIntentDispatcher.Dispatch(_session, request, _authorizer);
+        if (result.Status == MinesweeperDispatchStatus.Applied && _session.Game.Status == GameStatus.Lost)
+        {
+            var exposedMine = _session.Game.GetCells().FirstOrDefault(cell => cell.IsMine && cell.State == CellState.Revealed);
+            if (exposedMine is not null)
+                _detonatedCell = (exposedMine.Row, exposedMine.Column);
+        }
+
         _message = result.Status switch
         {
             MinesweeperDispatchStatus.Applied when _session.Game.Status == GameStatus.Won => "All safe ground cleared. The extraction field is secure.",
@@ -241,8 +251,11 @@
     private string DifficultyClass(string value) =>
         _difficulty == value ? "difficulty-button active" : "difficulty-button";
 
+    private static string CellStyle(CellSnapshot cell) => $"--row: {cell.Row}; --column: {cell.Column};";
+
     private string CellClass(CellSnapshot cell)
     {
+        if (_detonatedCell == (cell.Row, cell.Column)) return "cell revealed mine detonated";
         if (cell.State == CellState.Flagged) return "cell flagged";
         if (cell.State == CellState.Hidden) return "cell hidden";
         if (cell.IsMine) return "cell revealed mine";
