@@ -182,3 +182,12 @@ footer a { color: var(--cyan); text-decoration: none; font-size: .82rem; }
     from { opacity: .35; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
+
+/* Sibling Experience navigation: keep Mine Keeper's stable playable route intact. */
+.experience-nav { display: flex; align-items: center; gap: 1rem; }
+.experience-nav a { color: var(--cyan); font-size: .78rem; text-decoration: none; white-space: nowrap; }
+.experience-nav a:hover { color: #c0ffff; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 720px) {
+    .experience-nav { align-items: flex-start; flex-direction: column; gap: .35rem; }
+}
