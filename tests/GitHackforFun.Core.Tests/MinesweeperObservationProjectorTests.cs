@@ -22,6 +22,11 @@ public sealed class MinesweeperObservationProjectorTests
         Assert.AreEqual(session.Game.Configuration.MineCount, observation.MineCount);
         Assert.AreEqual(session.Game.Configuration.Width * session.Game.Configuration.Height, observation.Cells.Count);
         Assert.AreEqual("InProgress", observation.Status);
+        var json = System.Text.Json.JsonSerializer.Serialize(observation);
+        StringAssert.Contains(json, "\"contractVersion\":\"1.0.0\"");
+        StringAssert.Contains(json, "\"gameType\":\"minesweeper\"");
+        StringAssert.Contains(json, "\"isMine\":null");
+        StringAssert.Contains(json, "\"adjacentMines\":null");
         Assert.IsTrue(observation.Cells.All(cell =>
             cell.State == "Hidden" &&
             cell.IsMine is null &&
