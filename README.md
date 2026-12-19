@@ -81,7 +81,7 @@ GitHackforFun owns game rules and game-specific composition. StoryBuilder owns s
 
 - Work on development; master remains the published reference.
 - The extra `FSM_AbstractionBuildout` branch is stale and contains no commits unique to `development`; the repository still has three branches instead of exactly `master` and `development`. It has not been deleted; branch cleanup remains a manual owner action, and its presence keeps Sith Policy failing.
-- The chord-enabled Mine Keeper client was deployed through the pinned CiAi workflow in [run 49072502275](https://github.com/TrentBest/GitHackforFun/actions/runs/49072502275), an already-started push run from before the manual-dispatch deployment gate was committed. The follow-on gated Pages build [run 49072505953](https://github.com/TrentBest/GitHackforFun/actions/runs/49072505953) validated successfully and skipped deployment. Future publication requires explicit workflow dispatch.
+- The chord-enabled Mine Keeper client was deployed through the pinned CiAi workflow in [run 49072502275](https://github.com/TrentBest/GitHackforFun/actions/runs/49072502275). As of 2026-12-19, the owner has authorized automatic Pages publication for validated pushes to `development`; the workflow packages the exact pushed candidate and deploys it through the pinned CiAi adapter. Manual dispatch remains restricted to `development`. NuGet publication and `master` mutation remain outside this authorization.
 - Validate behavior before promoting a capability from planned to implemented/verified.
 
 **AI elbow grease and Jazz hands.**
