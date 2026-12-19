@@ -13,14 +13,17 @@ public sealed class MinesweeperObservationProjectorTests
         var session = CreateSession();
         var observation = MinesweeperObservationProjector.Observe(session);
 
+        Assert.AreEqual("1.0.0", observation.ContractVersion);
+        Assert.AreEqual("minesweeper", observation.GameType);
         Assert.AreEqual(session.SessionId, observation.SessionId);
         Assert.AreEqual(session.Game.Revision, observation.Revision);
         Assert.AreEqual(session.Game.Configuration.Width, observation.Width);
         Assert.AreEqual(session.Game.Configuration.Height, observation.Height);
         Assert.AreEqual(session.Game.Configuration.MineCount, observation.MineCount);
         Assert.AreEqual(session.Game.Configuration.Width * session.Game.Configuration.Height, observation.Cells.Count);
+        Assert.AreEqual("InProgress", observation.Status);
         Assert.IsTrue(observation.Cells.All(cell =>
-            cell.State == CellState.Hidden &&
+            cell.State == "Hidden" &&
             cell.IsMine is null &&
             cell.AdjacentMines is null));
     }
@@ -36,7 +39,7 @@ public sealed class MinesweeperObservationProjectorTests
         var flagged = observation.Cells.Single(cell =>
             cell.Row == mine.Row && cell.Column == mine.Column);
 
-        Assert.AreEqual(CellState.Flagged, flagged.State);
+        Assert.AreEqual("Flagged", flagged.State);
         Assert.IsNull(flagged.IsMine);
         Assert.IsNull(flagged.AdjacentMines);
         Assert.AreEqual(1, observation.FlagCount);
@@ -53,11 +56,11 @@ public sealed class MinesweeperObservationProjectorTests
         var revealed = observation.Cells.Single(cell =>
             cell.Row == safe.Row && cell.Column == safe.Column);
 
-        Assert.AreEqual(CellState.Revealed, revealed.State);
+        Assert.AreEqual("Revealed", revealed.State);
         Assert.AreEqual(false, revealed.IsMine);
         Assert.AreEqual(safe.AdjacentMines, revealed.AdjacentMines);
         Assert.IsTrue(observation.Cells
-            .Where(cell => cell.State != CellState.Revealed)
+            .Where(cell => cell.State != "Revealed")
             .All(cell => cell.IsMine is null && cell.AdjacentMines is null));
     }
 
@@ -72,11 +75,11 @@ public sealed class MinesweeperObservationProjectorTests
         var observation = MinesweeperObservationProjector.Observe(session);
         var exposedMines = observation.Cells.Where(cell => cell.IsMine == true).ToArray();
 
-        Assert.AreEqual(GameStatus.Lost, observation.Status);
+        Assert.AreEqual("Lost", observation.Status);
         Assert.AreEqual(session.Game.Configuration.MineCount, exposedMines.Length);
-        Assert.IsTrue(exposedMines.All(cell => cell.State == CellState.Revealed));
+        Assert.IsTrue(exposedMines.All(cell => cell.State == "Revealed"));
         Assert.IsTrue(observation.Cells
-            .Where(cell => cell.State != CellState.Revealed)
+            .Where(cell => cell.State != "Revealed")
             .All(cell => cell.IsMine is null && cell.AdjacentMines is null));
     }
 
