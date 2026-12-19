@@ -12,6 +12,23 @@ public interface IMinesweeperParticipantAuthorizer
     bool IsAuthorized(MinesweeperSession session, MinesweeperParticipantActionProposal proposal);
 }
 
+/// <summary>Game-specific JSON payload for a Mine Keeper action.</summary>
+public sealed class MinesweeperParticipantActionPayload
+{
+    public MinesweeperParticipantActionPayload(int row, int column)
+    {
+        if (row < 0) throw new ArgumentOutOfRangeException(nameof(row));
+        if (column < 0) throw new ArgumentOutOfRangeException(nameof(column));
+        Row = row;
+        Column = column;
+    }
+
+    [JsonPropertyName("row")]
+    public int Row { get; }
+    [JsonPropertyName("column")]
+    public int Column { get; }
+}
+
 /// <summary>
 /// Versioned, data-only action proposal matching Hermit's provider-neutral proposal envelope
 /// plus the Mine Keeper-specific row/column payload.
@@ -25,8 +42,7 @@ public sealed class MinesweeperParticipantActionProposal
         long expectedRevision,
         string participantId,
         string actionType,
-        int row,
-        int column)
+        MinesweeperParticipantActionPayload payload)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(contractVersion);
         ArgumentException.ThrowIfNullOrWhiteSpace(actionId);
@@ -34,8 +50,7 @@ public sealed class MinesweeperParticipantActionProposal
         ArgumentException.ThrowIfNullOrWhiteSpace(actionType);
         if (sessionId == Guid.Empty) throw new ArgumentException("Session id cannot be empty.", nameof(sessionId));
         if (expectedRevision < 0) throw new ArgumentOutOfRangeException(nameof(expectedRevision));
-        if (row < 0) throw new ArgumentOutOfRangeException(nameof(row));
-        if (column < 0) throw new ArgumentOutOfRangeException(nameof(column));
+        Payload = payload ?? throw new ArgumentNullException(nameof(payload));
 
         ContractVersion = contractVersion;
         ActionId = actionId;
@@ -43,8 +58,6 @@ public sealed class MinesweeperParticipantActionProposal
         ExpectedRevision = expectedRevision;
         ParticipantId = participantId;
         ActionType = actionType;
-        Row = row;
-        Column = column;
     }
 
     [JsonPropertyName("contractVersion")]
@@ -60,26 +73,11 @@ public sealed class MinesweeperParticipantActionProposal
     [JsonPropertyName("actionType")]
     public string ActionType { get; }
     [JsonPropertyName("payload")]
-    public MinesweeperParticipantActionPayload Payload => new(Row, Column);
+    public MinesweeperParticipantActionPayload Payload { get; }
     [JsonIgnore]
-    public int Row { get; }
+    public int Row => Payload.Row;
     [JsonIgnore]
-    public int Column { get; }
-}
-
-/// <summary>Game-specific JSON payload for a Mine Keeper action.</summary>
-public sealed class MinesweeperParticipantActionPayload
-{
-    internal MinesweeperParticipantActionPayload(int row, int column)
-    {
-        Row = row;
-        Column = column;
-    }
-
-    [JsonPropertyName("row")]
-    public int Row { get; }
-    [JsonPropertyName("column")]
-    public int Column { get; }
+    public int Column => Payload.Column;
 }
 
 public enum MinesweeperParticipantDispatchStatus
