@@ -90,6 +90,6 @@ public static class MinesweeperObservationProjector
     public static MinesweeperObservation Observe(MinesweeperSession session)
     {
         ArgumentNullException.ThrowIfNull(session);
-        return new MinesweeperObservation(session);
+        return session.ExecuteAtomically(() => new MinesweeperObservation(session));
     }
 }
