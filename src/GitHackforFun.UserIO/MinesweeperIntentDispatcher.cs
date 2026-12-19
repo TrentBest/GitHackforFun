@@ -54,6 +54,14 @@ public static class MinesweeperIntentDispatcher
         ArgumentNullException.ThrowIfNull(request);
         ArgumentNullException.ThrowIfNull(authorizer);
 
+        return session.ExecuteAtomically(() => DispatchCore(session, request, authorizer));
+    }
+
+    private static MinesweeperDispatchResult DispatchCore(
+        MinesweeperSession session,
+        MinesweeperIntentRequest request,
+        IMinesweeperIntentAuthorizer authorizer)
+    {
         var action = request.Intent.Name switch
         {
             MinesweeperIntentNames.RevealCell => MinesweeperInputAction.RevealCell,
