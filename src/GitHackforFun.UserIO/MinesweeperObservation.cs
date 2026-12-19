@@ -12,7 +12,7 @@ public sealed class MinesweeperCellObservation
     {
         Row = cell.Row;
         Column = cell.Column;
-        State = cell.State;
+        State = cell.State.ToString();
 
         if (cell.State == CellState.Revealed)
         {
@@ -23,17 +23,19 @@ public sealed class MinesweeperCellObservation
 
     public int Row { get; }
     public int Column { get; }
-    public CellState State { get; }
+    public string State { get; }
     public bool? IsMine { get; }
     public int? AdjacentMines { get; }
 }
 
 /// <summary>
-/// Safe observation contract for external participants such as Hermit.
+/// Versioned, safe observation contract for external participants such as Hermit.
 /// It exposes the same live session/revision and player-visible board, never hidden mine truth.
 /// </summary>
 public sealed class MinesweeperObservation
 {
+    public const string CurrentContractVersion = "1.0.0";
+
     internal MinesweeperObservation(MinesweeperSession session)
     {
         SessionId = session.SessionId;
@@ -43,12 +45,14 @@ public sealed class MinesweeperObservation
         MineCount = session.Game.Configuration.MineCount;
         FlagCount = session.Game.FlagCount;
         RemainingSafeCells = session.Game.RemainingSafeCells;
-        Status = session.Game.Status;
+        Status = session.Game.Status.ToString();
         Cells = Array.AsReadOnly(session.Game.GetCells()
             .Select(cell => new MinesweeperCellObservation(cell))
             .ToArray());
     }
 
+    public string ContractVersion => CurrentContractVersion;
+    public string GameType => "minesweeper";
     public Guid SessionId { get; }
     public long Revision { get; }
     public int Width { get; }
@@ -56,7 +60,7 @@ public sealed class MinesweeperObservation
     public int MineCount { get; }
     public int FlagCount { get; }
     public int RemainingSafeCells { get; }
-    public GameStatus Status { get; }
+    public string Status { get; }
     public IReadOnlyList<MinesweeperCellObservation> Cells { get; }
 }
 
