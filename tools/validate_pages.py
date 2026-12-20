@@ -7,6 +7,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 import sys
 
+from validate_renderer_policy import main as validate_renderer_policy
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -84,6 +86,9 @@ class SiteInspector(HTMLParser):
 
 
 def main() -> int:
+    if validate_renderer_policy() != 0:
+        return 1
+
     if not ENTRY.is_file():
         print(f"ERROR: missing Pages entry point: {ENTRY}", file=sys.stderr)
         return 1
