@@ -2,7 +2,7 @@
 
 **Status:** owner-directed architecture contract; implementation is staged and must be reported honestly.  
 **Protected player entry:** https://trentbest.github.io/GitHackforFun/minekeeper/  
-**Game owner:** GitHackforFun. **Narrative/composition:** StoryBuilder. **Holiday Sudoku owner:** TheSingularityWorkshop.Experiences. **Serialization owner:** TheSingularityWorkshop.FSM_Serialization.
+**Game owner:** GitHackforFun. **Narrative/composition:** StoryBuilder. **Holiday Sudoku owner:** TheSingularityWorkshop.Experiences. **Serialization primitive:** TheSingularityWorkshop.FSM_Serialization; Mine Keeper owns its domain snapshot schema and persistence lifecycle.
 
 ## 1. The familiar link is permanent
 
@@ -51,7 +51,7 @@ Do not imply that Holiday Sudoku has launched inside GitHackforFun. Do not pass 
 
 The player should be able to leave for another Experience and later return to the same Mine Keeper match. On returning to `/minekeeper/`, resume the most recently saved valid match automatically when possible; show a clear recovery status and provide a safe new-game path if the save is missing, invalid, unsupported, or corrupt.
 
-Use the shared, versioned serialization contract owned by [TheSingularityWorkshop.FSM_Serialization](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization). Do not create a competing GitHackforFun-specific serialization framework.
+Use the byte-stream and representation primitives provided by [TheSingularityWorkshop.FSM_Serialization](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization) where they fit. **Mine Keeper owns the meaning and versioned domain snapshot format**; FSM_Serialization is not a persistence framework, schema registry, or generic object-graph serializer. Do not invent a competing low-level byte-stream framework.
 
 Before implementing, inspect the current development contract and coordinate with its owner. The persisted envelope must be validated for schema/version, game identity, session identity, integrity, and supported state before restoration. Persist only what is required to reconstruct the authoritative game session; never trust presentation-only or external billboard payloads as game state. Define migration/unsupported-version behavior explicitly. Do not claim durable resume until round-trip, corruption, version mismatch, and reload tests pass.
 
