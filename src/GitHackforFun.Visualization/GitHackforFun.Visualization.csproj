@@ -7,14 +7,17 @@
     <WorkshopSourceRoot Condition="'$(WorkshopSourceRoot)' == '' and Exists('$(MSBuildThisFileDirectory)../../../TheSingularityWorkshop.Renderer/TheSingularityWorkshop.Renderer.csproj')">$(MSBuildThisFileDirectory)../../../</WorkshopSourceRoot>
     <WorkshopSourceRoot Condition="'$(WorkshopSourceRoot)' == ''">$(MSBuildThisFileDirectory)../../_dependencies</WorkshopSourceRoot>
     <WorkshopRendererVisualizeAdapterProjectPath>$(WorkshopSourceRoot)/TheSingularityWorkshop.Visualize/integrations/RendererAdapter/TheSingularityWorkshop.Renderer.VisualizeAdapter.csproj</WorkshopRendererVisualizeAdapterProjectPath>
+    <WorkshopVisualizeGpuProjectPath>$(WorkshopSourceRoot)/TheSingularityWorkshop.Visualize/src/GPU/TheSingularityWorkshop.Visualize.GPU.csproj</WorkshopVisualizeGpuProjectPath>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../GitHackforFun.Core/GitHackforFun.Core.csproj" />
     <ProjectReference Include="$(WorkshopRendererVisualizeAdapterProjectPath)"
                       AdditionalProperties="WorkshopSourceRoot=$(WorkshopSourceRoot);WorkshopUseRepositorySources=true" />
+    <ProjectReference Include="$(WorkshopVisualizeGpuProjectPath)"
+                      AdditionalProperties="WorkshopSourceRoot=$(WorkshopSourceRoot);WorkshopUseRepositorySources=true" />
   </ItemGroup>
   <Target Name="ValidateRendererVisualizeSources" BeforeTargets="ResolveReferences"
-          Condition="!Exists('$(WorkshopRendererVisualizeAdapterProjectPath)')">
-    <Error Text="GitHackforFun.Visualization requires TheSingularityWorkshop.Visualize source at '$(WorkshopRendererVisualizeAdapterProjectPath)' and its pinned Renderer/FSM_API/ProtocolAi/MicroBundleDomain source dependencies. Check out the source contract or set WorkshopSourceRoot to their common parent." />
+          Condition="!Exists('$(WorkshopRendererVisualizeAdapterProjectPath)') or !Exists('$(WorkshopVisualizeGpuProjectPath)')">
+    <Error Text="GitHackforFun.Visualization requires TheSingularityWorkshop.Visualize adapter and GPU source projects at '$(WorkshopRendererVisualizeAdapterProjectPath)' and '$(WorkshopVisualizeGpuProjectPath)', plus their pinned Renderer/FSM_API/ProtocolAi/MicroBundleDomain source dependencies. Check out the source contract or set WorkshopSourceRoot to their common parent." />
   </Target>
 </Project>
