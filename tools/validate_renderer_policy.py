@@ -13,11 +13,11 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCAN_ROOTS = (ROOT / "site", ROOT / "src", ROOT / "tools", ROOT / ".github")
+SCAN_ROOTS = (ROOT, ROOT / "tests")
 SOURCE_SUFFIXES = {
     ".html", ".htm", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx",
     ".json", ".jsonc", ".cs", ".razor", ".csproj", ".props", ".targets",
-    ".css", ".xml", ".yml", ".yaml",
+    ".css", ".xml", ".yml", ".yaml", ".lock",
 }
 FORBIDDEN = re.compile(
     r"""
@@ -56,7 +56,7 @@ def main() -> int:
                 continue
             # Ignore build output; the Pages validator checks the published app
             # bootstrap and the source dependency graph is checked here.
-            if any(part in {"bin", "obj", ".git"} for part in path.parts):
+            if any(part in {"bin", "obj", ".git", "node_modules"} for part in path.parts):
                 continue
             try:
                 source = path.read_text(encoding="utf-8")
