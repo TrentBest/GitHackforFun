@@ -165,3 +165,18 @@ Do not copy the Bunnies exhibit's Three.js implementation or add a competing ren
 ## Terminal-state presentation contract
 
 The browser presentation observes the authoritative terminal state after an authorized Core mutation. A win may animate the already-revealed safe cells as a completion flourish; a loss may identify the triggering mine and animate the board response. These effects do not reveal cells, change mine truth, alter counters, or synthesize terminal state. The detonation coordinate is presentation metadata only and is cleared when the current session is reset or replaced. Reduced-motion users receive the same final state and live announcement without motion. This first pass uses CSS effects; a richer physical debris / shockwave treatment remains future work.
+
+
+## Owner direction correction — player entry, primary presentation, and cross-Experience continuity (2026-12-20)
+
+This section supersedes earlier wording in this document wherever it describes 3D as an optional/opt-in preview or treats the familiar 2D board as the required default presentation.
+
+- The permanent public entry remains `https://trentbest.github.io/GitHackforFun/minekeeper/`. It is the established link used by an existing family player. Preserve it; do not redirect, rename, or require a new URL.
+- The intended primary presentation is immersive Workshop-native 3D tabletop/world space. A GUI control lets the player switch to a clean 2D presentation and back. Both are first-class projections of the same authoritative session and semantic actions.
+- The existing 2D browser client remains playable during development, but its current existence does not make the future 3D presentation optional. The one-shot Visualize browser frame preview is integration evidence only, not a live 3D scene.
+- Contextual Workshop information may later appear as diegetic environmental content (for example, a distant billboard), rather than intrusive banner advertising. The proposed every-ten-plays cadence is aspirational and not a first-slice requirement.
+- A link to Holiday Sudoku must explicitly identify that it leaves GitHackforFun Pages for the separate TheSingularityWorkshop.Experiences Pages Experience. Ask first. Save and confirm the Mine Keeper match before navigating; if save fails or the player declines, remain in Mine Keeper.
+- Mine Keeper owns its domain snapshot schema and persistence lifecycle. FSM_Serialization supplies byte-stream/representation primitives, not a persistence framework or generic schema registry. Resume the last valid match on return only after a validated, tested round trip.
+- Holiday Sudoku retains its own rules and session. Only the generic tabletop presentation vocabulary may be reused.
+
+See [Player Continuity and Contextual Navigation](PLAYER_CONTINUITY_AND_CONTEXTUAL_NAVIGATION.md) for the detailed contract and ownership split.
