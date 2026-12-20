@@ -31,6 +31,9 @@ FORBIDDEN = re.compile(
         ["']three(?:\.js)?["']\s*:
       | <PackageReference\b[^>]*\bInclude\s*=\s*["']three(?:\.js)?["']
     )
+    | (?:                            # direct global renderer API usage
+        \bTHREE\s*\.
+    )
     | (?:                            # common hosted distribution URLs
         https?://(?:unpkg\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)/[^\s"'<>]*\bthree(?:\.(?:module|min))?\.js
     )
