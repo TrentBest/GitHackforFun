@@ -85,9 +85,8 @@ jobs:
           MSBUILDDISABLENODEREUSE: 1
         run: >-
           dotnet run --project tools/MineKeeperBrowserSubmission/MineKeeperBrowserSubmission.csproj
-          --configuration Release --no-restore --
+          --configuration Release -p:BuildInParallel=false -p:UseSharedCompilation=false --
           _dependencies/TheSingularityWorkshop.Visualize/artifacts/minekeeper-browser-submission.json
-          -m:1
 
       - name: Install Playwright Chromium for the Visualize browser host
         working-directory: _dependencies/TheSingularityWorkshop.Visualize
