@@ -9,6 +9,7 @@ on:
       - "src/GitHackforFun.MineKeeper.Web/**"
       - "src/GitHackforFun.Core/**"
       - "src/GitHackforFun.UserIO/**"
+      - "tools/MineKeeperBrowserSubmission/**"
       - "tools/validate_pages.py"
       - "tools/validate_renderer_policy.py"
       - ".github/workflows/pages.yml"
