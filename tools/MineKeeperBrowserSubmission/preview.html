@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Mine Keeper — Visualize preview</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #090f18; color: #e8eef7; }
+    body { max-width: 76rem; margin: 0 auto; padding: 1.5rem; }
+    a { color: #8bd5ff; }
+    .panel { border: 1px solid #344357; border-radius: .75rem; padding: 1rem; background: #111c2a; }
+    canvas { display: block; width: 100%; height: min(68vh, 42rem); min-height: 20rem; background: #03070d; border-radius: .5rem; }
+    #status { min-height: 3em; white-space: pre-wrap; }
+    .muted { color: #b7c5d8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Mine Keeper — Visualize browser preview</h1>
+    <p class="muted">An opt-in, one-frame browser rendering proof from a real Mine Keeper Core session. This is not yet the persistent crane-operator scene. The permanent 2D game remains available at <a href="../">Mine Keeper</a>.</p>
+    <section class="panel" aria-labelledby="preview-heading">
+      <h2 id="preview-heading">Workshop Visualize / WebGPU</h2>
+      <p id="status" role="status" aria-live="polite">Loading the authoritative Mine Keeper frame…</p>
+      <canvas id="scene" aria-label="Rendered Mine Keeper board preview"></canvas>
+      <p class="muted">The board snapshot is generated during the Pages build by the C# Core exporter and consumed by the pinned Visualize browser parser and WebGPU backend.</p>
+    </section>
+  </main>
+  <script type="module">
+    import { parseVisualizerBrowserSubmission } from "./browser-submission.mjs";
+    import { createVisualizerWebGpuBackend } from "./browser-webgpu-backend.mjs";
+
+    const status = document.querySelector("#status");
+    const canvas = document.querySelector("#scene");
+    let backend;
+
+    try {
+      if (!navigator.gpu) throw new Error("WebGPU is unavailable in this browser. The permanent 2D game is still available above.");
+      const response = await fetch("./minekeeper-browser-submission.json", { cache: "no-store" });
+      if (!response.ok) throw new Error(`Could not load the Mine Keeper frame (HTTP ${response.status}).`);
+      const submission = parseVisualizerBrowserSubmission(await response.json());
+      const adapter = await navigator.gpu.requestAdapter();
+      if (!adapter) throw new Error("No WebGPU adapter is available in this browser.");
+      const device = await adapter.requestDevice();
+      const context = canvas.getContext("webgpu");
+      if (!context) throw new Error("This browser could not create a WebGPU canvas context.");
+      const format = navigator.gpu.getPreferredCanvasFormat();
+      const width = Math.max(1, Math.floor(canvas.clientWidth * devicePixelRatio));
+      const height = Math.max(1, Math.floor(canvas.clientHeight * devicePixelRatio));
+      canvas.width = width;
+      canvas.height = height;
+      context.configure({ device, format, alphaMode: "opaque" });
+      backend = createVisualizerWebGpuBackend({ device, context, format });
+      const result = backend.render(submission);
+      status.textContent = `Rendered ${result.drawCalls} ordered cell commands / ${result.indexCount} indices.\nCore session: ${result.sourceId}\nCore revision: ${result.sourceRevision}\nThis is a one-shot frame; gameplay remains authoritative in the 2D Core experience.`;
+    } catch (error) {
+      status.textContent = `Preview unavailable: ${error.message}\nOpen the permanent 2D Mine Keeper game to continue playing.`;
+    }
+  </script>
+</body>
+</html>
