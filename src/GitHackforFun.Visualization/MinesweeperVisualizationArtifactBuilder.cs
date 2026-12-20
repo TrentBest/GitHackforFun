@@ -1,4 +1,6 @@
 using System.Numerics;
+using System.Security.Cryptography;
+using System.Text;
 using GitHackforFun.Core.Minesweeper;
 using TheSingularityWorkshop.Renderer;
 using TheSingularityWorkshop.Renderer.VisualizeAdapter;
@@ -18,8 +20,8 @@ public sealed record MinesweeperVisualizationArtifact(
     TimeSpan? GpuExecutionTime);
 
 /// <summary>
-/// Produces a deterministic board artifact by composing Renderer frame decisions with the existing
-/// Visualize RendererFrameAdapter and static SVG backend. It does not implement a renderer itself.
+/// Produces deterministic board artifacts and Visualize browser submissions from the same
+/// Renderer frame and resource catalog. It does not implement a renderer itself.
 /// </summary>
 public static class MinesweeperVisualizationArtifactBuilder
 {
@@ -28,6 +30,7 @@ public static class MinesweeperVisualizationArtifactBuilder
     private const ulong FlaggedMaterialId = 102;
     private const ulong RevealedMaterialId = 103;
     private const ulong MineMaterialId = 104;
+    private const ulong JavaScriptSafeIntegerMask = 0x001F_FFFF_FFFF_FFFFUL;
 
     public static async Task<MinesweeperVisualizationArtifact> BuildSvgAsync(
         MinesweeperSession session,
@@ -37,32 +40,7 @@ public static class MinesweeperVisualizationArtifactBuilder
     {
         ArgumentNullException.ThrowIfNull(session);
 
-        var game = session.Game;
-        using var computation = new RendererComputationMachine(
-            new RendererComputationContext(
-                $"GitHackforFun.Minesweeper.{session.SessionId:D}",
-                RepresentationTarget.Interactive));
-
-        var representation = computation.Advance();
-        if (representation != RepresentationTarget.Interactive)
-            throw new InvalidOperationException($"Renderer selected unexpected representation '{representation}'.");
-
-        var rendererRepresentation = MapRepresentation(representation);
-        var commands = BuildCommands(game, rendererRepresentation);
-        var renderView = new RenderView(
-            new Vector3(0, 0, -4),
-            Matrix4x4.Identity,
-            Matrix4x4.Identity);
-        var renderFrame = new RenderFrame(
-            renderView,
-            commands,
-            session.SessionId.ToString("D"),
-            game.Revision);
-
-        // The shared adapter preserves command order, transforms, representation, entity identity,
-        // and source provenance. This catalog intentionally uses the adapter's explicit identity ID map.
-        var adaptedFrame = new RendererFrameAdapter().AdaptWithProvenance(renderFrame);
-        var resources = BuildResources();
+        var (adaptedFrame, resources, representation) = BuildFrame(session);
         string? svg = null;
 
         await using var backend = new SvgVisualizerBackend(
@@ -83,10 +61,61 @@ public static class MinesweeperVisualizationArtifactBuilder
             result.GpuExecutionTime);
     }
 
+    /// <summary>
+    /// Exports the exact Renderer-selected Mine Keeper frame and Visualize resource catalog
+    /// through Visualize's versioned browser-submission contract.
+    /// </summary>
+    public static string BuildBrowserSubmissionJson(MinesweeperSession session)
+    {
+        ArgumentNullException.ThrowIfNull(session);
+
+        var (adaptedFrame, resources, _) = BuildFrame(session);
+        var sourceId = adaptedFrame.SourceId
+            ?? throw new InvalidOperationException("Renderer source provenance was not preserved.");
+        var sourceRevisionId = adaptedFrame.SourceRevisionId
+            ?? $"{sourceId}:{adaptedFrame.SourceRevision}";
+        var provenance = new VisualizerFrameProvenance(
+            sourceId,
+            adaptedFrame.SourceRevision,
+            sourceRevisionId);
+
+        return VisualizerFrameSubmissionExporter.Export(adaptedFrame.Frame, resources, provenance);
+    }
+
+    private static (RendererVisualizerFrame Frame, VisualizerResourceCatalog Resources, RepresentationTarget Representation)
+        BuildFrame(MinesweeperSession session)
+    {
+        var game = session.Game;
+        using var computation = new RendererComputationMachine(
+            new RendererComputationContext(
+                $"GitHackforFun.Minesweeper.{session.SessionId:D}",
+                RepresentationTarget.Interactive));
+
+        var representation = computation.Advance();
+        if (representation != RepresentationTarget.Interactive)
+            throw new InvalidOperationException($"Renderer selected unexpected representation '{representation}'.");
+
+        var rendererRepresentation = MapRepresentation(representation);
+        var commands = BuildCommands(session, rendererRepresentation);
+        var renderView = new RenderView(
+            new Vector3(0, 0, -4),
+            Matrix4x4.Identity,
+            Matrix4x4.Identity);
+        var renderFrame = new RenderFrame(
+            renderView,
+            commands,
+            session.SessionId.ToString("D"),
+            game.Revision);
+
+        var adaptedFrame = new RendererFrameAdapter().AdaptWithProvenance(renderFrame);
+        return (adaptedFrame, BuildResources(), representation);
+    }
+
     private static IReadOnlyList<RenderDrawCommand> BuildCommands(
-        MinesweeperGame game,
+        MinesweeperSession session,
         RendererRepresentation representation)
     {
+        var game = session.Game;
         var width = game.Configuration.Width;
         var height = game.Configuration.Height;
         var cellWidth = 1.8f / width;
@@ -109,10 +138,18 @@ public static class MinesweeperVisualizationArtifactBuilder
                 firstIndex: 0,
                 baseVertex: 0,
                 representation,
-                entity: new RenderEntityId((ulong)(cell.Row * width + cell.Column + 1))));
+                entity: new RenderEntityId(GetStableCellEntityId(session.SessionId, cell.Row, cell.Column))));
         }
 
         return commands;
+    }
+
+    private static ulong GetStableCellEntityId(Guid sessionId, int row, int column)
+    {
+        var identity = Encoding.UTF8.GetBytes($"{sessionId:N}:{row}:{column}");
+        var digest = SHA256.HashData(identity);
+        var value = BitConverter.ToUInt64(digest, 0) & JavaScriptSafeIntegerMask;
+        return value == 0 ? 1UL : value;
     }
 
     private static VisualizerResourceCatalog BuildResources()
