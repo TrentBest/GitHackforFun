@@ -10,6 +10,7 @@ on:
       - "src/GitHackforFun.Core/**"
       - "src/GitHackforFun.UserIO/**"
       - "tools/validate_pages.py"
+      - "tools/validate_renderer_policy.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
