@@ -40,7 +40,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: TrentBest/TheSingularityWorkshop.Visualize
-          ref: 69a75030f6bef8b08aa670fa81489840e696793f
+          ref: 36d9c7cf16bcc0f26ccafc353202ef956c92b4c3
           path: _dependencies/TheSingularityWorkshop.Visualize
           persist-credentials: false
 
