@@ -51,6 +51,46 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      - name: Check out pinned Renderer source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Renderer
+          ref: a3a8b91a987a024282b518f71d164fb3c9f89844
+          path: _dependencies/TheSingularityWorkshop.Renderer
+          persist-credentials: false
+
+      - name: Check out pinned Visualize source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Visualize
+          ref: 36d9c7cf16bcc0f26ccafc353202ef956c92b4c3
+          path: _dependencies/TheSingularityWorkshop.Visualize
+          persist-credentials: false
+
+      - name: Check out pinned FSM_API source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: TrentBest/FSM_API
+          ref: deda57c20bf747ea7647a6f8a4e2ad0841729c1f
+          path: _dependencies/FSM_API
+          persist-credentials: false
+
+      - name: Check out pinned ProtocolAi source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: TrentBest/TheSingularityWorkshop.ProtocolAi
+          ref: fe471d2fd13f43a511cad41ddb7e4a7997670fe8
+          path: _dependencies/TheSingularityWorkshop.ProtocolAi
+          persist-credentials: false
+
+      - name: Check out pinned MicroBundleDomain source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: TrentBest/TheSingularityWorkshop.MicroBundleDomain
+          ref: 45a355251591ad2c679cbaa019e3ad5e322f7409
+          path: _dependencies/TheSingularityWorkshop.MicroBundleDomain
+          persist-credentials: false
+
       - name: Publish the C# browser client
         run: dotnet publish src/GitHackforFun.MineKeeper.Web/GitHackforFun.MineKeeper.Web.csproj --configuration Release --output "$RUNNER_TEMP/minekeeper-publish"
 
@@ -60,6 +100,24 @@ jobs:
           set -euo pipefail
           mkdir -p site/minekeeper
           cp -a "$RUNNER_TEMP/minekeeper-publish/wwwroot/." site/minekeeper/
+
+      - name: Export a real Mine Keeper session for the opt-in Visualize preview
+        env:
+          MSBUILDDISABLENODEREUSE: 1
+        run: >-
+          dotnet run --project tools/MineKeeperBrowserSubmission/MineKeeperBrowserSubmission.csproj
+          --configuration Release -p:BuildInParallel=false -p:UseSharedCompilation=false --
+          "$RUNNER_TEMP/minekeeper-publish/wwwroot/visualize-preview/minekeeper-browser-submission.json"
+
+      - name: Stage the pinned Visualize browser host beside the Mine Keeper preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          preview="$RUNNER_TEMP/minekeeper-publish/wwwroot/visualize-preview"
+          mkdir -p "$preview"
+          cp tools/MineKeeperBrowserSubmission/preview.html "$preview/index.html"
+          cp _dependencies/TheSingularityWorkshop.Visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-submission.mjs "$preview/"
+          cp _dependencies/TheSingularityWorkshop.Visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-webgpu-backend.mjs "$preview/"
 
       - name: Validate content, accessibility landmarks, browser artifact, and status disclosures
         run: python3 tools/validate_pages.py
