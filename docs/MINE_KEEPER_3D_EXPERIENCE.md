@@ -41,7 +41,7 @@ Do not move the avatar for pointer hover. Only accepted player actions cause mea
 
 This is a presentation of the existing session, not a second game. 2D and 3D must share session ID, cell identities, revision, revealed values, flags and terminal state. The 3D scene never generates hazards or decides outcomes.
 
-Use Workshop Renderer / Visualize and existing host composition contracts. No Three.js or parallel production renderer. Keep the current static Pages / Blazor WebAssembly route intact. Develop 3D behind a separate opt-in entry point; never redirect /minekeeper/ to unfinished work.
+Use Workshop Renderer / Visualize and existing host composition contracts. No Three.js or parallel production renderer. Keep the current static Pages / Blazor WebAssembly route intact. The immersive 3D tabletop is the intended primary presentation, with an in-experience GUI control for switching to quiet 2D and back. Do not make 3D an optional side route. Preserve the established /minekeeper/ entry point throughout development; do not redirect it to unfinished work. See [Player Continuity and Contextual Navigation](PLAYER_CONTINUITY_AND_CONTEXTUAL_NAVIGATION.md) for the current owner-directed requirements.
 
 ## Capsule Clinic sibling
 
