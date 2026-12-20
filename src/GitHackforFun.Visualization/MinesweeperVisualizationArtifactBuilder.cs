@@ -5,6 +5,7 @@ using GitHackforFun.Core.Minesweeper;
 using TheSingularityWorkshop.Renderer;
 using TheSingularityWorkshop.Renderer.VisualizeAdapter;
 using TheSingularityWorkshop.Visualize;
+using TheSingularityWorkshop.Visualize.GPU;
 
 namespace GitHackforFun.Visualization;
 
