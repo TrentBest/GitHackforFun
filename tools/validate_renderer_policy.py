@@ -32,7 +32,7 @@ FORBIDDEN = re.compile(
       | <PackageReference\b[^>]*\bInclude\s*=\s*["']three(?:\.js)?["']
     )
     | (?:                            # common hosted distribution URLs
-        https?://(?:unpkg\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)/[^\s"'<>]*\bthree(?:\.module)?\.js
+        https?://(?:unpkg\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)/[^\s"'<>]*\bthree(?:\.(?:module|min))?\.js
     )
     """,
     re.IGNORECASE | re.VERBOSE,
