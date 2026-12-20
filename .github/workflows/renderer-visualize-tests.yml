@@ -80,3 +80,33 @@ jobs:
         env:
           MSBUILDDISABLENODEREUSE: 1
         run: dotnet test tests/GitHackforFun.Visualization.Tests/GitHackforFun.Visualization.Tests.csproj --configuration Release --logger "console;verbosity=normal" -m:1 /p:BuildInParallel=false /p:UseSharedCompilation=false
+      - name: Export the real Mine Keeper session through Renderer and Visualize
+        env:
+          MSBUILDDISABLENODEREUSE: 1
+        run: >-
+          dotnet run --project tools/MineKeeperBrowserSubmission/MineKeeperBrowserSubmission.csproj
+          --configuration Release --no-restore --
+          _dependencies/TheSingularityWorkshop.Visualize/artifacts/minekeeper-browser-submission.json
+          -m:1
+
+      - name: Install Playwright Chromium for the Visualize browser host
+        working-directory: _dependencies/TheSingularityWorkshop.Visualize
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Submit the Mine Keeper session to Visualize WebGPU in Chromium
+        env:
+          VISUALIZE_ROOT: ${{ github.workspace }}/_dependencies/TheSingularityWorkshop.Visualize
+          PLAYWRIGHT_MODULE_PATH: ${{ github.workspace }}/_dependencies/TheSingularityWorkshop.Visualize/node_modules/playwright/index.mjs
+          MINEKEEPER_BROWSER_PROOF_DIR: ${{ github.workspace }}/artifacts/minekeeper-browser-proof
+        run: node tools/MineKeeperBrowserSubmission/browser-webgpu-smoke.mjs
+
+      - name: Upload Mine Keeper Visualize browser pixel evidence
+        uses: actions/upload-artifact@c2acdedd35a8824a1552c7137f8c18288c3ea469
+        with:
+          name: minekeeper-visualize-webgpu-browser-proof
+          path: |
+            artifacts/minekeeper-browser-proof/
+            _dependencies/TheSingularityWorkshop.Visualize/artifacts/minekeeper-browser-submission.json
+          if-no-files-found: error
