@@ -12,7 +12,9 @@ if (!string.IsNullOrEmpty(outputDirectory))
 // This is an actual authoritative Mine Keeper session, not a hand-authored
 // Visualizer fixture. Reveal and flag operations mutate this same Core session.
 var session = MinesweeperSession.Create(new BoardConfiguration(9, 9, 10), seed: 42017);
-var revealed = session.Game.Reveal(4, 4);
+var revealTarget = session.Game.GetCells().FirstOrDefault(cell => !cell.IsMine && cell.AdjacentMines > 0)
+    ?? throw new InvalidOperationException("The seeded Mine Keeper board has no safe numbered cell for a deterministic reveal.");
+var revealed = session.Game.Reveal(revealTarget.Row, revealTarget.Column);
 if (revealed.Count == 0)
     throw new InvalidOperationException("The seeded Mine Keeper session did not accept its initial reveal.");
 
