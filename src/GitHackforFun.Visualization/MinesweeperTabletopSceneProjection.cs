@@ -95,7 +95,7 @@ public sealed record MinesweeperTabletopSceneProjection(
             CoordinateFrame,
             "metres",
             entities,
-            BuildResourceManifest(game.Revision),
+            BuildResourceManifest(),
             $"{session.SessionId:D}:{game.Revision}");
 
         return new MinesweeperTabletopSceneProjection(snapshot, BuildResources());
@@ -159,7 +159,7 @@ public sealed record MinesweeperTabletopSceneProjection(
         _ => throw new ArgumentOutOfRangeException(nameof(cell))
     };
 
-    private static IReadOnlyList<RenderSceneResource> BuildResourceManifest(long sourceRevision) =>
+    private static IReadOnlyList<RenderSceneResource> BuildResourceManifest() =>
     [
         new(new RenderResourceId(QuadGeometry), RenderSceneResourceKind.Geometry, 0),
         new(new RenderResourceId(CubeGeometry), RenderSceneResourceKind.Geometry, 0),
